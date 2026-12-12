@@ -25,18 +25,18 @@ export const THEME_META: Record<ThemeId, ThemeMeta> = {
   exterior: {
     id: "exterior",
     shortCode: "I",
-    langBadge: "EN",
+    langBadge: "EN / TH",
     name: {
       en: "The Exterior",
       th: "The Exterior (เปลือกนอก)",
       th_heart: "The Exterior (ภาพลักษณ์ภายนอก)",
     },
     subtitle: {
-      en: "Personality & Form · Classical Fresco",
-      th: "บุคลิกภาพและโครงสร้าง · โหมดภาษาอังกฤษ",
-      th_heart: "ตัวตนด้านที่คนทั่วไปเห็น · สไตล์เรอเนซองส์",
+      en: "Personality & Form · EN / TH",
+      th: "บุคลิกภาพและโครงสร้าง · เลือก EN / TH ได้",
+      th_heart: "ตัวตนด้านที่คนทั่วไปเห็น · เลือก EN / TH ได้",
     },
-    roleLabel: "EN · Exterior",
+    roleLabel: "EN / TH · Exterior",
   },
   creator: {
     id: "creator",
@@ -48,27 +48,27 @@ export const THEME_META: Record<ThemeId, ThemeMeta> = {
       th_heart: "The Creator (สมองและตรรกะ)",
     },
     subtitle: {
-      en: "Mind & Systems · Surreal Eclipse Garden",
-      th: "ตรรกะ ระบบเกม และภาพสเก็ตช์ · จันทรุปราคา",
-      th_heart: "ฝั่งความคิดและการวิเคราะห์ระบบ",
+      en: "Mind & Systems · Thai Only (TH)",
+      th: "ตรรกะ ระบบเกม และภาพสเก็ตช์ · ภาษาไทย",
+      th_heart: "ฝั่งความคิดและการวิเคราะห์ระบบ · ภาษาไทย",
     },
     roleLabel: "TH · Creator",
   },
   realme: {
     id: "realme",
     shortCode: "III",
-    langBadge: "TH♥",
+    langBadge: "IS",
     name: {
       en: "The Real Me",
       th: "The Real Me (ตัวตนจริง)",
       th_heart: "The Real Me (เสียงในใจ)",
     },
     subtitle: {
-      en: "Heart & Raw Impulse · Cyberpunk Collage",
-      th: "อารมณ์และความดิบ · Cyberpunk Collage",
-      th_heart: "ตัวตนข้างในที่แท้จริง · Cyberpunk (รอแก้เป็นภาษาอีสาน)",
+      en: "Heart & Raw Impulse · Isan Only (IS)",
+      th: "อารมณ์และความดิบ · ภาษาอีสาน (IS)",
+      th_heart: "ตัวตนข้างในที่แท้จริง · ภาษาอีสาน (IS)",
     },
-    roleLabel: "TH♥ · Real Me",
+    roleLabel: "IS · Real Me",
   },
 };
 
@@ -151,38 +151,44 @@ export interface BeyondItem {
 export const SITE_PROFILE = {
   nickname: "Katib",
   fullName: "Itsada Jiangphukhaio",
-  email: "katib.itsada@example.com", // แก้เป็นอีเมลจริงของคุณที่นี่
+  email: "katibpbk@gmail.com",
   location: {
     en: "Bangkok, Thailand",
     th: "กรุงเทพฯ, ประเทศไทย",
+    th_heart: "กรุงเทพฯ, ประเทศไทย",
   },
   statusBadge: {
     en: "THE CREATION OF KATIB // ACT I: THE EXTERIOR",
     th: "THE CREATOR // โหมดตรรกะและโครงสร้างความคิด",
-    th_heart: "THE REAL ME // ตัวตนข้างในใต้แสงไฟฉาย (Placeholder อีสาน)",
+    th_heart: "THE REAL ME // เสียงในใจ (IS)",
   },
   heroGreeting: {
-    en: "HI! I'm Katib",
-    th: "สวัสดี — นี่คือระบบคิดของ Katib",
-    th_heart: "หวัดดี... นี่แหละ Katib ตัวจริง",
+    en: "Hello I'm Katib Itsada Jiangphukhaio",
+    th: "สวัสดี ฉัน กะติบ อิษฎา เจียงภูเขียว",
+    th_heart: "หวัดดีจ้า ชั้น กะติบ",
   },
   heroRoles: [
-    { en: "Game Designer", th: "นักออกแบบระบบเกม", th_heart: "ออกแบบเกม" },
-    { en: "Character Designer", th: "นักออกแบบตัวละคร", th_heart: "ปั้นตัวละคร" },
-    { en: "Interactive Media", th: "สื่อเชิงโต้ตอบ", th_heart: "สื่ออินเทอร์แอคทีฟ" },
+    { en: "Game Designer", th: "Game Designer", th_heart: "Game Designer" },
+    { en: "Game Artist", th: "Game Artist", th_heart: "Game Artist" },
+    { en: "Character Designer", th: "Character Designer", th_heart: "Character Designer" },
   ] as LocalizedText[],
   heroBio: {
-    en: "First-year Games & Interactive Media student — crafting refined characters, cohesive worlds, and thoughtful playable systems.",
-    th: "นักศึกษาปี 1 สาขา Games & Interactive Media — วิเคราะห์โครงสร้างเกม ออกแบบซิลลูเอตตัวละคร และเชื่อมตรรกะระบบเข้ากับงานภาพ",
-    th_heart: "นักศึกษาปี 1 Games & Interactive Media — ชอบวาดตัวละคร คิดเกมประหลาดๆ และคุยกับตัวเองตอนตีสอง (แก้เป็นภาษาอีสานได้ตรงนี้)",
+    en: "",
+    th: "",
+    th_heart: "",
+  },
+  resumeSummary: {
+    en: "First-year Games & Interactive Media student specializing in Game Design, Game Art, and Character Design.",
+    th: "นักศึกษาปี 1 สาขา Games & Interactive Media เชี่ยวชาญด้าน Game Design, Game Artist และ Character Design",
+    th_heart: "นักศึกษาปี 1 สาขา Games & Interactive Media — Game Designer, Game Artist, Character Designer",
   },
   heroAvatar: "/images/hero-avatar.jpg",
   socials: [
-    { label: "Instagram", href: "https://instagram.com", key: "instagram" },
-    { label: "ArtStation", href: "https://artstation.com", key: "artstation" },
-    { label: "itch.io", href: "https://itch.io", key: "itch" },
-    { label: "GitHub", href: "https://github.com", key: "github" },
-    { label: "Email", href: "mailto:katib.itsada@example.com", key: "email" },
+    { label: "Instagram", href: "https://www.instagram.com/katib_b_", key: "instagram" },
+    { label: "ArtStation", href: "https://www.artstation.com/polarisstrange5", key: "artstation" },
+    { label: "Plooming", href: "#", key: "plooming" }, // ใส่ลิงก์ Plooming ของคุณตรงนี้
+    { label: "GitHub", href: "https://github.com/katibB5", key: "github" },
+    { label: "Email", href: "mailto:katibpbk@gmail.com", key: "email" },
   ],
   resumePdfUrl: "/resume.pdf",
 };

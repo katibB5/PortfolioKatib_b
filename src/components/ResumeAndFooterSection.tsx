@@ -15,7 +15,7 @@ import {
   Check,
   Instagram,
   Github,
-  Gamepad2,
+  Sparkles,
   Palette,
 } from "lucide-react";
 import {
@@ -65,7 +65,7 @@ function ResumePagePreview({ page }: { page: 1 | 2 }) {
               {lang === "en" ? "Profile" : "แนะนำตัว"}
             </div>
             <p className="text-[11px] sm:text-xs text-[var(--text-secondary)] leading-relaxed">
-              {t(SITE_PROFILE.heroBio)}
+              {t(SITE_PROFILE.resumeSummary)}
             </p>
           </div>
 
@@ -212,8 +212,8 @@ export default function ResumeAndFooterSection() {
         return <Instagram className="w-5 h-5" />;
       case "artstation":
         return <Palette className="w-5 h-5" />;
-      case "itch":
-        return <Gamepad2 className="w-5 h-5" />;
+      case "plooming":
+        return <Sparkles className="w-5 h-5" />;
       case "github":
         return <Github className="w-5 h-5" />;
       default:

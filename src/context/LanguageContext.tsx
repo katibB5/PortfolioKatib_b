@@ -10,6 +10,7 @@ import React, {
 } from "react";
 
 export type ThemeId = "exterior" | "creator" | "realme";
+export type ExteriorLang = "en" | "th";
 export type Lang = "en" | "th" | "th_heart";
 
 export interface LocalizedText {
@@ -23,27 +24,17 @@ export interface ThemeTransitionState {
   to: ThemeId;
 }
 
-export const THEME_TO_LANG: Record<ThemeId, Lang> = {
-  exterior: "en",
-  creator: "th",
-  realme: "th_heart",
-};
-
-export const LANG_TO_THEME: Record<Lang, ThemeId> = {
-  en: "exterior",
-  th: "creator",
-  th_heart: "realme",
-};
-
 interface ThemeLanguageContextType {
   theme: ThemeId;
   lang: Lang;
+  exteriorLang: ExteriorLang;
   hasEntered: boolean;
   visitedThemes: ThemeId[];
   isMuted: boolean;
   transition: ThemeTransitionState | null;
   markEntered: () => void;
   switchTheme: (next: ThemeId) => void;
+  setExteriorLang: (nextLang: ExteriorLang) => void;
   setLang: (lang: Lang) => void;
   toggleLang: () => void;
   toggleMute: () => void;
@@ -56,6 +47,7 @@ const ThemeLanguageContext = createContext<
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeId>("exterior");
+  const [exteriorLang, setExteriorLangState] = useState<ExteriorLang>("en");
   const [hasEntered, setHasEntered] = useState<boolean>(false);
   const [visitedThemes, setVisitedThemes] = useState<ThemeId[]>(["exterior"]);
   const [isMuted, setIsMuted] = useState<boolean>(true);
@@ -66,19 +58,25 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const midTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const endTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const lang = THEME_TO_LANG[theme];
+  // Theme 1 (exterior) supports EN or TH; Theme 2 (creator) is TH only; Theme 3 (realme) is IS (th_heart) only
+  const lang: Lang =
+    theme === "exterior"
+      ? exteriorLang
+      : theme === "creator"
+      ? "th"
+      : "th_heart";
 
   // Sync data-theme & html lang attribute
   useEffect(() => {
     const html = document.documentElement;
     html.setAttribute("data-theme", theme);
-    html.lang = theme === "exterior" ? "en" : "th";
+    html.lang = lang === "en" ? "en" : "th";
     if (theme === "exterior") {
       html.classList.remove("dark");
     } else {
       html.classList.add("dark");
     }
-  }, [theme]);
+  }, [theme, lang]);
 
   useEffect(() => {
     return () => {
@@ -118,17 +116,41 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     [theme]
   );
 
+  const setExteriorLang = useCallback(
+    (nextLang: ExteriorLang) => {
+      setExteriorLangState(nextLang);
+      if (theme !== "exterior") {
+        switchTheme("exterior");
+      }
+    },
+    [theme, switchTheme]
+  );
+
   const setLang = useCallback(
     (nextLang: Lang) => {
-      switchTheme(LANG_TO_THEME[nextLang]);
+      if (nextLang === "en") {
+        setExteriorLang("en");
+      } else if (nextLang === "th") {
+        if (theme === "exterior") {
+          setExteriorLangState("th");
+        } else {
+          switchTheme("creator");
+        }
+      } else {
+        switchTheme("realme");
+      }
     },
-    [switchTheme]
+    [theme, setExteriorLang, switchTheme]
   );
 
   const toggleLang = useCallback(() => {
-    const order: ThemeId[] = ["exterior", "creator", "realme"];
-    const next = order[(order.indexOf(theme) + 1) % order.length];
-    switchTheme(next);
+    if (theme === "exterior") {
+      setExteriorLangState((prev) => (prev === "en" ? "th" : "en"));
+    } else {
+      const order: ThemeId[] = ["exterior", "creator", "realme"];
+      const next = order[(order.indexOf(theme) + 1) % order.length];
+      switchTheme(next);
+    }
   }, [theme, switchTheme]);
 
   const markEntered = useCallback(() => {
@@ -154,12 +176,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       value={{
         theme,
         lang,
+        exteriorLang,
         hasEntered,
         visitedThemes,
         isMuted,
         transition,
         markEntered,
         switchTheme,
+        setExteriorLang,
         setLang,
         toggleLang,
         toggleMute,

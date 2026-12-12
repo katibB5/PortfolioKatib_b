@@ -245,7 +245,7 @@ export default function CreationCover() {
                       III. The Real Me
                     </div>
                     <div className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
-                      Heart & Raw Impulse · Cyberpunk Collage (TH♥)
+                      Heart & Raw Impulse · Cyberpunk Collage (IS)
                     </div>
                   </div>
                 </button>

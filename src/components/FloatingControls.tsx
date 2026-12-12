@@ -9,10 +9,22 @@ import { THEME_META } from "@/data/portfolio";
 const THEMES: ThemeId[] = ["exterior", "creator", "realme"];
 
 export default function FloatingControls() {
-  const { theme, hasEntered, switchTheme, isMuted, toggleMute, t } = useTheme();
+  const {
+    theme,
+    lang,
+    exteriorLang,
+    hasEntered,
+    switchTheme,
+    setExteriorLang,
+    isMuted,
+    toggleMute,
+    t,
+  } = useTheme();
   const [chibiOpen, setChibiOpen] = useState(false);
 
   if (!hasEntered) return null;
+
+  const activeLangCode = lang === "en" ? "EN" : lang === "th" ? "TH" : "IS";
 
   return (
     <>
@@ -47,7 +59,7 @@ export default function FloatingControls() {
         </button>
       </div>
 
-      {/* FLOATING CHIBI THEME SWITCHER WIDGET (Bottom-Right — Blocking/Wireframe Placeholder) */}
+      {/* FLOATING CHIBI THEME & LANGUAGE SWITCHER (Bottom-Right) */}
       <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
         <AnimatePresence>
           {chibiOpen && (
@@ -56,7 +68,7 @@ export default function FloatingControls() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.94 }}
               transition={{ duration: 0.2 }}
-              className="theme-glass rounded-3xl p-3 w-64 border border-[var(--border-strong)] shadow-2xl"
+              className="theme-glass rounded-3xl p-3 w-72 border border-[var(--border-strong)] shadow-2xl"
             >
               <div className="flex items-center justify-between px-2 pb-2 mb-2 border-b border-[var(--border-subtle)]">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-1)] flex items-center gap-1">
@@ -73,10 +85,80 @@ export default function FloatingControls() {
                 </button>
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {THEMES.map((id) => {
                   const meta = THEME_META[id];
                   const active = theme === id;
+
+                  // Theme 1 (The Exterior) has 2 selectable languages: EN & TH
+                  if (id === "exterior") {
+                    return (
+                      <div
+                        key={id}
+                        className={`px-3 py-2.5 rounded-2xl transition-all border ${
+                          active
+                            ? "bg-[var(--accent-1-soft)] border-[var(--border-strong)] text-[var(--text-primary)]"
+                            : "border-transparent hover:bg-[var(--surface-subtle)] text-[var(--text-secondary)]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              switchTheme("exterior");
+                              setChibiOpen(false);
+                            }}
+                            className="text-left min-w-0 flex-1"
+                          >
+                            <div className="text-xs font-bold truncate">
+                              {meta.shortCode}. {t(meta.name)}
+                            </div>
+                            <div className="text-[10px] text-[var(--text-muted)] truncate">
+                              {t(meta.subtitle)}
+                            </div>
+                          </button>
+
+                          {/* EN / TH toggle strictly for Theme 1 */}
+                          <div
+                            role="group"
+                            aria-label="Theme 1 language"
+                            className="shrink-0 flex items-center rounded-full bg-[var(--bg-primary)]/70 border border-[var(--border-subtle)] p-0.5 text-[10px] font-mono"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setExteriorLang("en");
+                                setChibiOpen(false);
+                              }}
+                              className={`px-2 py-0.5 rounded-full font-bold transition-all ${
+                                active && exteriorLang === "en"
+                                  ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)]"
+                                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                              }`}
+                            >
+                              EN
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setExteriorLang("th");
+                                setChibiOpen(false);
+                              }}
+                              className={`px-2 py-0.5 rounded-full font-bold transition-all ${
+                                active && exteriorLang === "th"
+                                  ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)]"
+                                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                              }`}
+                            >
+                              TH
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  // Theme 2 (TH only) & Theme 3 (IS only)
                   return (
                     <button
                       key={id}
@@ -85,7 +167,7 @@ export default function FloatingControls() {
                         switchTheme(id);
                         setChibiOpen(false);
                       }}
-                      className={`w-full text-left px-3 py-2 rounded-2xl transition-all flex items-center justify-between gap-2 border ${
+                      className={`w-full text-left px-3 py-2.5 rounded-2xl transition-all flex items-center justify-between gap-2 border ${
                         active
                           ? "bg-[var(--accent-1-soft)] border-[var(--border-strong)] text-[var(--text-primary)]"
                           : "border-transparent hover:bg-[var(--surface-subtle)] text-[var(--text-secondary)]"
@@ -100,7 +182,7 @@ export default function FloatingControls() {
                         </div>
                       </div>
                       <span
-                        className={`shrink-0 px-2 py-0.5 rounded-full font-mono text-[10px] font-bold ${
+                        className={`shrink-0 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold ${
                           active
                             ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)]"
                             : "bg-[var(--surface-subtle)] text-[var(--text-muted)]"
@@ -122,7 +204,7 @@ export default function FloatingControls() {
           whileHover={{ scale: 1.05, y: -2 }}
           whileTap={{ scale: 0.96 }}
           onClick={() => setChibiOpen((prev) => !prev)}
-          aria-label="Open Chibi Theme Switcher"
+          aria-label="Open Chibi Theme and Language Switcher"
           className="theme-glass spirit-hover group flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full border border-[var(--border-strong)] shadow-xl"
         >
           {/* Chibi Wireframe Avatar Blocking SVG */}
@@ -132,7 +214,6 @@ export default function FloatingControls() {
               className="w-8 h-8 text-[var(--accent-1)]"
               fill="none"
             >
-              {/* Chibi Head Wireframe */}
               <circle
                 cx="20"
                 cy="16"
@@ -141,7 +222,6 @@ export default function FloatingControls() {
                 strokeWidth="1.6"
                 strokeDasharray={theme === "creator" ? "3 2" : undefined}
               />
-              {/* Persona-specific eyes / crown */}
               {theme === "exterior" && (
                 <>
                   <path
@@ -178,7 +258,6 @@ export default function FloatingControls() {
                   />
                 </>
               )}
-              {/* Chibi Body Wireframe */}
               <path
                 d="M12 34 C12 27, 28 27, 28 34"
                 stroke="currentColor"
@@ -193,7 +272,7 @@ export default function FloatingControls() {
               CHIBI · THEME & LANG
             </div>
             <div className="font-display font-bold text-xs text-[var(--text-primary)]">
-              {THEME_META[theme].shortCode}. {THEME_META[theme].langBadge}
+              {THEME_META[theme].shortCode}. {activeLangCode}
             </div>
           </div>
         </motion.button>
