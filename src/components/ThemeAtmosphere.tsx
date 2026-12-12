@@ -37,9 +37,10 @@ export default function ThemeAtmosphere() {
     return () => unsub();
   }, [theme, scrollYProgress]);
 
-  // Theme 3: Flashlight cursor mask position (tracks mouse + touch smoothly)
+  // Theme 3: Flashlight cursor mask position + [F] key toggle (default ON)
   const flashlightBgRef = useRef<HTMLDivElement>(null);
   const flashlightVeilRef = useRef<HTMLDivElement>(null);
+  const [flashlightOn, setFlashlightOn] = useState(true);
   const [ripple, setRipple] = useState<{ x: number; y: number; id: number } | null>(
     null
   );
@@ -71,15 +72,33 @@ export default function ThemeAtmosphere() {
       setRipple({ x: e.clientX, y: e.clientY, id: Date.now() });
     };
 
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key.toLowerCase() === "f") {
+        setFlashlightOn((prev) => !prev);
+      }
+    };
+
     window.addEventListener("mousemove", handleMove, { passive: true });
     window.addEventListener("touchmove", handleTouch, { passive: true });
     window.addEventListener("touchstart", handleTouch, { passive: true });
     window.addEventListener("click", handleClick, { passive: true });
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("mousemove", handleMove);
       window.removeEventListener("touchmove", handleTouch);
       window.removeEventListener("touchstart", handleTouch);
       window.removeEventListener("click", handleClick);
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [theme]);
 
@@ -200,10 +219,10 @@ export default function ThemeAtmosphere() {
     );
   }
 
-  // Theme 3: The Real Me — Dark Purple Theme + Warm White-Yellow Flashlight Veil
+  // Theme 3: The Real Me — Dark Purple Theme + Softly Diffused Warm White-Yellow Flashlight ([F] Toggle)
   return (
     <>
-      {/* Background texture revealed inside warm white-yellow flashlight cone */}
+      {/* Softly diffused background texture revealed when flashlight is ON */}
       <div
         ref={flashlightBgRef}
         aria-hidden="true"
@@ -213,26 +232,28 @@ export default function ThemeAtmosphere() {
             "--my": "45vh",
           } as React.CSSProperties
         }
-        className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+        className={`fixed inset-0 pointer-events-none z-0 overflow-hidden transition-opacity duration-300 ${
+          flashlightOn ? "opacity-100" : "opacity-0"
+        }`}
       >
         <div
           className="absolute inset-0 realme-flicker"
           style={{
             backgroundImage: `
-              radial-gradient(circle 330px at var(--mx) var(--my), rgba(255, 246, 209, 0.26), rgba(255, 224, 130, 0.14) 46%, transparent 74%),
-              repeating-linear-gradient(0deg, rgba(255, 243, 196, 0.05) 0px, rgba(255, 243, 196, 0.05) 1px, transparent 1px, transparent 28px),
-              repeating-linear-gradient(90deg, rgba(176, 38, 255, 0.05) 0px, rgba(176, 38, 255, 0.05) 1px, transparent 1px, transparent 56px),
-              repeating-linear-gradient(-75deg, rgba(255, 238, 173, 0.09) 0px, rgba(255, 238, 173, 0.09) 1px, transparent 1px, transparent 22px)
+              radial-gradient(circle 540px at var(--mx) var(--my), rgba(255, 248, 218, 0.2), rgba(255, 232, 158, 0.09) 34%, rgba(176, 38, 255, 0.04) 62%, transparent 100%),
+              repeating-linear-gradient(0deg, rgba(255, 243, 196, 0.04) 0px, rgba(255, 243, 196, 0.04) 1px, transparent 1px, transparent 28px),
+              repeating-linear-gradient(90deg, rgba(176, 38, 255, 0.04) 0px, rgba(176, 38, 255, 0.04) 1px, transparent 1px, transparent 56px),
+              repeating-linear-gradient(-75deg, rgba(255, 238, 173, 0.07) 0px, rgba(255, 238, 173, 0.07) 1px, transparent 1px, transparent 22px)
             `,
             WebkitMaskImage:
-              "radial-gradient(circle 320px at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0) 80%)",
+              "radial-gradient(circle 520px at var(--mx) var(--my), rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 35%, rgba(0,0,0,0.18) 65%, rgba(0,0,0,0) 100%)",
             maskImage:
-              "radial-gradient(circle 320px at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0) 80%)",
+              "radial-gradient(circle 520px at var(--mx) var(--my), rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 35%, rgba(0,0,0,0.18) 65%, rgba(0,0,0,0) 100%)",
           }}
         />
       </div>
 
-      {/* FOREGROUND DARKNESS VEIL (10% brighter ambient + warm white-yellow flashlight beam) */}
+      {/* FOREGROUND DARKNESS VEIL — Ultra-smooth feathered light diffusion (NO hard circle edge) */}
       <div
         ref={flashlightVeilRef}
         aria-hidden="true"
@@ -240,36 +261,44 @@ export default function ThemeAtmosphere() {
           {
             "--mx": "50vw",
             "--my": "45vh",
-            background:
-              "radial-gradient(circle 270px at var(--mx) var(--my), rgba(255, 249, 224, 0.14) 0%, rgba(255, 234, 168, 0.06) 36%, rgba(6, 3, 14, 0.76) 66%, rgba(4, 2, 10, 0.86) 100%)",
+            background: flashlightOn
+              ? "radial-gradient(circle 540px at var(--mx) var(--my), rgba(255, 249, 224, 0.11) 0%, rgba(255, 238, 180, 0.05) 14%, rgba(16, 10, 26, 0.14) 30%, rgba(8, 4, 18, 0.48) 52%, rgba(5, 2, 12, 0.74) 74%, rgba(4, 2, 10, 0.86) 100%)"
+              : "rgba(4, 2, 10, 0.88)",
           } as React.CSSProperties
         }
-        className="fixed inset-0 pointer-events-none z-30"
+        className="fixed inset-0 pointer-events-none z-30 transition-[background] duration-300"
       >
-        {/* Warm white-yellow flashlight beam rim */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(circle 280px at var(--mx) var(--my), rgba(255, 248, 214, 0.07) 0%, transparent 56%, rgba(255, 236, 179, 0.18) 70%, transparent 86%)",
-          }}
-        />
-
-        {/* Warm white-yellow puddle ripple on click */}
-        {ripple && (
+        {/* Warm white-yellow puddle ripple on click (when flashlight is on) */}
+        {flashlightOn && ripple && (
           <motion.div
             key={ripple.id}
-            initial={{ scale: 0.2, opacity: 0.75 }}
+            initial={{ scale: 0.2, opacity: 0.55 }}
             animate={{ scale: 2.6, opacity: 0 }}
             transition={{ duration: 0.85, ease: "easeOut" }}
             style={{
               left: ripple.x - 45,
               top: ripple.y - 45,
             }}
-            className="fixed w-[90px] h-[90px] rounded-full border border-[#fff3c4]/85 shadow-[0_0_26px_rgba(255,236,179,0.65)]"
+            className="fixed w-[90px] h-[90px] rounded-full border border-[#fff3c4]/55 blur-[1px]"
           />
         )}
       </div>
+
+      {/* Subtle [F] Flashlight Toggle Hint Pill (bottom-center, clickable too) */}
+      <button
+        type="button"
+        onClick={() => setFlashlightOn((prev) => !prev)}
+        className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 theme-glass px-3.5 py-1.5 rounded-full border border-[var(--border-subtle)] hover:border-[var(--border-strong)] font-mono text-[10px] tracking-widest uppercase text-[var(--text-secondary)] hover:text-[#fff3c4] flex items-center gap-2 transition-all"
+      >
+        <span
+          className={`w-2 h-2 rounded-full transition-all ${
+            flashlightOn
+              ? "bg-[#fff3c4] shadow-[0_0_10px_#ffeaa8]"
+              : "bg-slate-600"
+          }`}
+        />
+        <span>[F] FLASHLIGHT {flashlightOn ? "ON" : "OFF"}</span>
+      </button>
     </>
   );
 }
