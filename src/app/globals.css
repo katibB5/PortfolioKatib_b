@@ -1,0 +1,368 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+ * 3-PERSONA DESIGN TOKENS — "THE CREATION OF KATIB"
+ * Theme 1: [data-theme="exterior"]  — Fresco / Renaissance / Neoclassicism (EN)
+ * Theme 2: [data-theme="creator"]   — Surrealism / Scribble / Thai Ghost + Green Garden + Lunar Eclipse (TH)
+ * Theme 3: [data-theme="realme"]    — Lowbrow / Digital Collage / Cyberpunk Black + Neon Pink + Electric Blue/Purple (TH_HEART)
+ * ============================================================================ */
+
+:root,
+[data-theme="exterior"] {
+  --font-display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Thai", system-ui, sans-serif;
+  --font-thai: "Noto Sans Thai", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --bg-primary: #faf7f2;
+  --bg-secondary: #f2ece1;
+  --bg-elevated: #ffffff;
+  --surface-glass: rgba(255, 253, 248, 0.84);
+  --surface-card: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(248, 243, 234, 0.94));
+  --surface-subtle: rgba(180, 152, 98, 0.09);
+
+  --text-primary: #241f1a;
+  --text-secondary: #534a40;
+  --text-muted: #7c7163;
+
+  --accent-1: #b89146;
+  --accent-1-fg: #ffffff;
+  --accent-1-soft: rgba(184, 145, 70, 0.13);
+  --accent-2: #8b7b9e;
+  --accent-2-soft: rgba(139, 123, 158, 0.14);
+
+  --border-subtle: rgba(164, 138, 92, 0.24);
+  --border-strong: rgba(184, 145, 70, 0.55);
+  --shadow-card: 0 12px 32px rgba(96, 78, 48, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-card-hover: 0 18px 44px rgba(138, 108, 52, 0.16), 0 0 0 1px rgba(184, 145, 70, 0.4);
+  --shadow-accent: 0 10px 26px rgba(184, 145, 70, 0.26);
+
+  --selection-bg: rgba(184, 145, 70, 0.24);
+  --selection-text: #241f1a;
+
+  --gradient-headline: linear-gradient(130deg, #2b231b 0%, #8f6b2c 48%, #b89146 78%, #6e5b7b 100%);
+  --gradient-progress: linear-gradient(90deg, #c9a760, #e6d5b8, #9c89b8, #b89146);
+  --divider-gradient: linear-gradient(90deg, transparent 0%, rgba(184, 145, 70, 0.42) 30%, rgba(139, 123, 158, 0.35) 70%, transparent 100%);
+
+  --scrollbar-track: #f2ece1;
+  --scrollbar-thumb: linear-gradient(180deg, #c9a760, #9c89b8);
+}
+
+[data-theme="creator"] {
+  --font-display: "Caveat", "Sriracha", "Noto Sans Thai", cursive, sans-serif;
+  --font-sans: "Noto Sans Thai", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-thai: "Noto Sans Thai", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --bg-primary: #061009;
+  --bg-secondary: #0b1b10;
+  --bg-elevated: #0f2416;
+  --surface-glass: rgba(8, 22, 12, 0.8);
+  --surface-card: linear-gradient(155deg, rgba(13, 32, 18, 0.9), rgba(6, 16, 9, 0.94));
+  --surface-subtle: rgba(57, 255, 118, 0.08);
+
+  --text-primary: #e8f7ec;
+  --text-secondary: #b4d4bd;
+  --text-muted: #78a385;
+
+  --accent-1: #32e875;
+  --accent-1-fg: #041208;
+  --accent-1-soft: rgba(50, 232, 117, 0.14);
+  --accent-2: #c9f26b;
+  --accent-2-soft: rgba(201, 242, 107, 0.14);
+
+  --border-subtle: rgba(102, 217, 138, 0.24);
+  --border-strong: rgba(50, 232, 117, 0.62);
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(126, 255, 164, 0.09);
+  --shadow-card-hover: 0 18px 46px rgba(0, 0, 0, 0.7), 0 0 28px rgba(50, 232, 117, 0.2);
+  --shadow-accent: 0 0 26px rgba(50, 232, 117, 0.36);
+
+  --selection-bg: rgba(50, 232, 117, 0.28);
+  --selection-text: #e8f7ec;
+
+  --gradient-headline: linear-gradient(125deg, #c9f26b 0%, #32e875 48%, #7fffb0 80%, #22c55e 100%);
+  --gradient-progress: linear-gradient(90deg, #15803d, #32e875, #c9f26b, #22c55e);
+  --divider-gradient: linear-gradient(90deg, transparent 0%, rgba(50, 232, 117, 0.45) 35%, rgba(201, 242, 107, 0.38) 70%, transparent 100%);
+
+  --scrollbar-track: #061009;
+  --scrollbar-thumb: linear-gradient(180deg, #32e875, #166534);
+}
+
+[data-theme="realme"] {
+  --font-display: "Syne", "Space Grotesk", "Noto Sans Thai", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Thai", system-ui, sans-serif;
+  --font-thai: "Noto Sans Thai", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --bg-primary: #06060b;
+  --bg-secondary: #0c0916;
+  --bg-elevated: #141024;
+  --surface-glass: rgba(15, 11, 26, 0.78);
+  --surface-card: linear-gradient(145deg, rgba(22, 15, 36, 0.88), rgba(9, 8, 18, 0.94));
+  --surface-subtle: rgba(255, 46, 147, 0.09);
+
+  --text-primary: #f6f4ff;
+  --text-secondary: #c7c3dc;
+  --text-muted: #908aa8;
+
+  --accent-1: #ff2e93;
+  --accent-1-fg: #ffffff;
+  --accent-1-soft: rgba(255, 46, 147, 0.16);
+  --accent-2: #38bdf8;
+  --accent-2-soft: rgba(56, 189, 248, 0.15);
+
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 46, 147, 0.62);
+  --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-card-hover: 0 16px 46px rgba(0, 0, 0, 0.68), 0 0 28px rgba(255, 46, 147, 0.2), 0 0 36px rgba(56, 189, 248, 0.14);
+  --shadow-accent: 0 0 26px rgba(255, 46, 147, 0.44);
+
+  --selection-bg: rgba(255, 46, 147, 0.34);
+  --selection-text: #ffffff;
+
+  --gradient-headline: linear-gradient(125deg, #ff2e93 0%, #f472b6 38%, #a855f7 70%, #38bdf8 100%);
+  --gradient-progress: linear-gradient(90deg, #ff2e93, #a855f7, #38bdf8);
+  --divider-gradient: linear-gradient(90deg, transparent 0%, rgba(255, 46, 147, 0.48) 30%, rgba(56, 189, 248, 0.45) 70%, transparent 100%);
+
+  --scrollbar-track: #06060b;
+  --scrollbar-thumb: linear-gradient(180deg, rgba(255, 46, 147, 0.7), rgba(56, 189, 248, 0.75));
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar per theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+/* ============================================================================
+ * BANDS & SURFACES (ADAPT AUTOMATICALLY TO ALL 3 THEMES)
+ * ============================================================================ */
+
+.band-primary {
+  position: relative;
+  background-color: var(--bg-primary);
+  transition: background-color 0.45s ease;
+}
+
+.band-secondary {
+  position: relative;
+  background-color: var(--bg-secondary);
+  transition: background-color 0.45s ease;
+}
+
+/* Theme 1: Fresco / Renaissance subtle paper grain + classical column hairline grid */
+[data-theme="exterior"] .band-primary {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(212, 180, 118, 0.12), transparent 65%),
+    linear-gradient(90deg, rgba(184, 145, 70, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 72px 72px;
+}
+[data-theme="exterior"] .band-secondary {
+  background-image:
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(156, 137, 184, 0.11), transparent 65%),
+    radial-gradient(rgba(184, 145, 70, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+}
+[data-theme="exterior"] .hero-shell {
+  background-color: #faf7f2;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% 25%, rgba(232, 213, 178, 0.35), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 82% 75%, rgba(196, 181, 214, 0.25), transparent 65%),
+    radial-gradient(rgba(184, 145, 70, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 30px 30px;
+}
+
+/* Theme 2: Surrealism / Scribble / Lush Green Garden + Dark Shadows */
+[data-theme="creator"] .band-primary {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(50, 232, 117, 0.12), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(201, 242, 107, 0.08), transparent 45%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(50, 232, 117, 0.03) 0px,
+      rgba(50, 232, 117, 0.03) 1px,
+      transparent 1px,
+      transparent 18px
+    );
+}
+[data-theme="creator"] .band-secondary {
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(34, 197, 94, 0.14), transparent 44%),
+    radial-gradient(circle at 15% 85%, rgba(201, 242, 107, 0.08), transparent 42%),
+    radial-gradient(rgba(50, 232, 117, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
+}
+[data-theme="creator"] .hero-shell {
+  background-color: #061009;
+  background-image:
+    radial-gradient(circle at 50% 12%, rgba(50, 232, 117, 0.22), transparent 45%),
+    radial-gradient(ellipse 65% 50% at 20% 75%, rgba(22, 101, 52, 0.32), transparent 65%),
+    radial-gradient(rgba(201, 242, 107, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Theme 3: Lowbrow / Digital Collage / Cyberpunk Black + Neon Pink + Electric Blue/Purple */
+[data-theme="realme"] .band-primary {
+  background-image:
+    radial-gradient(circle at 14% 20%, rgba(255, 46, 147, 0.09), transparent 42%),
+    radial-gradient(circle at 86% 80%, rgba(56, 189, 248, 0.09), transparent 44%),
+    radial-gradient(rgba(255, 46, 147, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+[data-theme="realme"] .band-secondary {
+  background-image:
+    radial-gradient(circle at 84% 16%, rgba(168, 85, 247, 0.13), transparent 42%),
+    radial-gradient(circle at 16% 84%, rgba(255, 46, 147, 0.09), transparent 42%),
+    radial-gradient(rgba(56, 189, 248, 0.13) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+[data-theme="realme"] .hero-shell {
+  background-color: #06060b;
+  background-image:
+    radial-gradient(ellipse 62% 52% at 75% 42%, rgba(255, 46, 147, 0.22), transparent 65%),
+    radial-gradient(ellipse 58% 52% at 22% 40%, rgba(56, 189, 248, 0.16), transparent 65%),
+    radial-gradient(rgba(168, 85, 247, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+/* Frosted Glass & Card Surfaces */
+.theme-glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.theme-card {
+  background: var(--surface-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease, background 0.35s ease;
+}
+
+.theme-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Theme 1: Classical sharper corners & double-line gold feel */
+[data-theme="exterior"] .theme-card {
+  border-radius: 1.25rem;
+}
+
+/* Theme 2: Raw scribble/hand-drawn border + eerie spirit whisper hover */
+[data-theme="creator"] .theme-card {
+  border-style: dashed;
+  border-width: 1.5px;
+  border-radius: 1.5rem 0.65rem 1.75rem 0.85rem;
+}
+
+@keyframes spiritWhisper {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+  }
+  25% {
+    transform: translate3d(-1.5px, -1px, 0) skewX(-0.6deg);
+  }
+  50% {
+    transform: translate3d(1.5px, 0.5px, 0) skewX(0.5deg);
+  }
+  75% {
+    transform: translate3d(-1px, 1px, 0) skewX(-0.3deg);
+  }
+}
+
+[data-theme="creator"] .theme-card:hover,
+[data-theme="creator"] .spirit-hover:hover {
+  animation: spiritWhisper 0.32s ease-in-out;
+  text-shadow: 1px 0 8px rgba(50, 232, 117, 0.35);
+}
+
+/* Theme 3: Cut-out / Collage cyberpunk sharp edge accent */
+[data-theme="realme"] .theme-card {
+  border-radius: 1.5rem;
+}
+
+.text-theme-gradient {
+  background: var(--gradient-headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.theme-divider {
+  height: 1px;
+  background: var(--divider-gradient);
+}
+
+/* Wave motion for Theme 1 Theta Progress Bar */
+@keyframes thetaWave {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.progress-theta-wave {
+  background-size: 220% 100%;
+  animation: thetaWave 5s ease-in-out infinite;
+}
+
+/* Subtle water-ripple / flicker for Theme 3 spotlight */
+@keyframes neonFlicker {
+  0%, 92%, 100% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0.72;
+  }
+  96% {
+    opacity: 0.96;
+  }
+  98% {
+    opacity: 0.78;
+  }
+}
+
+.realme-flicker {
+  animation: neonFlicker 6.5s infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

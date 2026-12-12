@@ -1,0 +1,203 @@
+"use client";
+
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Volume2, VolumeX, Sparkles, X } from "lucide-react";
+import { ThemeId, useTheme } from "@/context/LanguageContext";
+import { THEME_META } from "@/data/portfolio";
+
+const THEMES: ThemeId[] = ["exterior", "creator", "realme"];
+
+export default function FloatingControls() {
+  const { theme, hasEntered, switchTheme, isMuted, toggleMute, t } = useTheme();
+  const [chibiOpen, setChibiOpen] = useState(false);
+
+  if (!hasEntered) return null;
+
+  return (
+    <>
+      {/* CORNER AUDIO MUTE/UNMUTE PLACEHOLDER (Bottom-Left) */}
+      <div className="fixed bottom-5 left-5 z-40">
+        <button
+          type="button"
+          onClick={toggleMute}
+          aria-label={isMuted ? "Unmute ambient audio" : "Mute ambient audio"}
+          title={
+            isMuted
+              ? "Audio: Muted (Placeholder)"
+              : "Audio: Playing Ambient (Placeholder)"
+          }
+          className="theme-glass spirit-hover h-11 px-3.5 rounded-full flex items-center gap-2 text-xs font-mono text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-all"
+        >
+          {isMuted ? (
+            <VolumeX className="w-4 h-4 text-[var(--text-muted)]" />
+          ) : (
+            <Volume2 className="w-4 h-4 text-[var(--accent-1)]" />
+          )}
+          <span className="hidden sm:inline text-[11px]">
+            {isMuted ? "AUDIO OFF" : "AMBIENT ON"}
+          </span>
+          {!isMuted && (
+            <span className="flex items-end gap-0.5 h-3">
+              <span className="w-0.5 h-2 bg-[var(--accent-1)] animate-pulse" />
+              <span className="w-0.5 h-3 bg-[var(--accent-2)] animate-bounce" />
+              <span className="w-0.5 h-1.5 bg-[var(--accent-1)] animate-pulse" />
+            </span>
+          )}
+        </button>
+      </div>
+
+      {/* FLOATING CHIBI THEME SWITCHER WIDGET (Bottom-Right — Blocking/Wireframe Placeholder) */}
+      <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+        <AnimatePresence>
+          {chibiOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 12, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.94 }}
+              transition={{ duration: 0.2 }}
+              className="theme-glass rounded-3xl p-3 w-64 border border-[var(--border-strong)] shadow-2xl"
+            >
+              <div className="flex items-center justify-between px-2 pb-2 mb-2 border-b border-[var(--border-subtle)]">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-1)] flex items-center gap-1">
+                  <Sparkles className="w-3 h-3" />
+                  THEME & LANGUAGE
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setChibiOpen(false)}
+                  aria-label="Close Chibi Switcher"
+                  className="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <div className="space-y-1.5">
+                {THEMES.map((id) => {
+                  const meta = THEME_META[id];
+                  const active = theme === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => {
+                        switchTheme(id);
+                        setChibiOpen(false);
+                      }}
+                      className={`w-full text-left px-3 py-2 rounded-2xl transition-all flex items-center justify-between gap-2 border ${
+                        active
+                          ? "bg-[var(--accent-1-soft)] border-[var(--border-strong)] text-[var(--text-primary)]"
+                          : "border-transparent hover:bg-[var(--surface-subtle)] text-[var(--text-secondary)]"
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold truncate">
+                          {meta.shortCode}. {t(meta.name)}
+                        </div>
+                        <div className="text-[10px] text-[var(--text-muted)] truncate">
+                          {t(meta.subtitle)}
+                        </div>
+                      </div>
+                      <span
+                        className={`shrink-0 px-2 py-0.5 rounded-full font-mono text-[10px] font-bold ${
+                          active
+                            ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)]"
+                            : "bg-[var(--surface-subtle)] text-[var(--text-muted)]"
+                        }`}
+                      >
+                        {meta.langBadge}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Chibi Wireframe Blocking Trigger Button */}
+        <motion.button
+          type="button"
+          whileHover={{ scale: 1.05, y: -2 }}
+          whileTap={{ scale: 0.96 }}
+          onClick={() => setChibiOpen((prev) => !prev)}
+          aria-label="Open Chibi Theme Switcher"
+          className="theme-glass spirit-hover group flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full border border-[var(--border-strong)] shadow-xl"
+        >
+          {/* Chibi Wireframe Avatar Blocking SVG */}
+          <div className="relative w-10 h-10 rounded-full bg-[var(--accent-1-soft)] border border-dashed border-[var(--accent-1)] flex items-center justify-center">
+            <svg
+              viewBox="0 0 40 40"
+              className="w-8 h-8 text-[var(--accent-1)]"
+              fill="none"
+            >
+              {/* Chibi Head Wireframe */}
+              <circle
+                cx="20"
+                cy="16"
+                r="9"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeDasharray={theme === "creator" ? "3 2" : undefined}
+              />
+              {/* Persona-specific eyes / crown */}
+              {theme === "exterior" && (
+                <>
+                  <path
+                    d="M14 6 Q20 2 26 6"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                  />
+                  <circle cx="17" cy="16" r="1.2" fill="currentColor" />
+                  <circle cx="23" cy="16" r="1.2" fill="currentColor" />
+                </>
+              )}
+              {theme === "creator" && (
+                <>
+                  <circle
+                    cx="20"
+                    cy="5"
+                    r="2.5"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                  />
+                  <path
+                    d="M15.5 16 H18.5 M21.5 16 H24.5"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                  />
+                </>
+              )}
+              {theme === "realme" && (
+                <>
+                  <path
+                    d="M15 14 L18 17 M18 14 L15 17 M22 14 L25 17 M25 14 L22 17"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                </>
+              )}
+              {/* Chibi Body Wireframe */}
+              <path
+                d="M12 34 C12 27, 28 27, 28 34"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeDasharray="2 2"
+              />
+            </svg>
+          </div>
+
+          <div className="text-left leading-tight">
+            <div className="font-mono text-[9px] uppercase tracking-wider text-[var(--text-muted)]">
+              CHIBI · THEME & LANG
+            </div>
+            <div className="font-display font-bold text-xs text-[var(--text-primary)]">
+              {THEME_META[theme].shortCode}. {THEME_META[theme].langBadge}
+            </div>
+          </div>
+        </motion.button>
+      </div>
+    </>
+  );
+}
