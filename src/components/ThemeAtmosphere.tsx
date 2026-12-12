@@ -37,8 +37,9 @@ export default function ThemeAtmosphere() {
     return () => unsub();
   }, [theme, scrollYProgress]);
 
-  // Theme 3: Flashlight cursor mask position (smoothly tracks mouse)
-  const flashlightRef = useRef<HTMLDivElement>(null);
+  // Theme 3: Flashlight cursor mask position (tracks mouse + touch smoothly)
+  const flashlightBgRef = useRef<HTMLDivElement>(null);
+  const flashlightVeilRef = useRef<HTMLDivElement>(null);
   const [ripple, setRipple] = useState<{ x: number; y: number; id: number } | null>(
     null
   );
@@ -46,11 +47,24 @@ export default function ThemeAtmosphere() {
   useEffect(() => {
     if (theme !== "realme") return;
 
-    const handleMove = (e: MouseEvent) => {
-      if (flashlightRef.current) {
-        flashlightRef.current.style.setProperty("--mx", `${e.clientX}px`);
-        flashlightRef.current.style.setProperty("--my", `${e.clientY}px`);
+    const updatePoint = (x: number, y: number) => {
+      if (flashlightBgRef.current) {
+        flashlightBgRef.current.style.setProperty("--mx", `${x}px`);
+        flashlightBgRef.current.style.setProperty("--my", `${y}px`);
       }
+      if (flashlightVeilRef.current) {
+        flashlightVeilRef.current.style.setProperty("--mx", `${x}px`);
+        flashlightVeilRef.current.style.setProperty("--my", `${y}px`);
+      }
+    };
+
+    const handleMove = (e: MouseEvent) => {
+      updatePoint(e.clientX, e.clientY);
+    };
+
+    const handleTouch = (e: TouchEvent) => {
+      const pt = e.touches[0];
+      if (pt) updatePoint(pt.clientX, pt.clientY);
     };
 
     const handleClick = (e: MouseEvent) => {
@@ -58,9 +72,13 @@ export default function ThemeAtmosphere() {
     };
 
     window.addEventListener("mousemove", handleMove, { passive: true });
+    window.addEventListener("touchmove", handleTouch, { passive: true });
+    window.addEventListener("touchstart", handleTouch, { passive: true });
     window.addEventListener("click", handleClick, { passive: true });
     return () => {
       window.removeEventListener("mousemove", handleMove);
+      window.removeEventListener("touchmove", handleTouch);
+      window.removeEventListener("touchstart", handleTouch);
       window.removeEventListener("click", handleClick);
     };
   }, [theme]);
@@ -182,59 +200,76 @@ export default function ThemeAtmosphere() {
     );
   }
 
-  // Theme 3: The Real Me — Flashlight Cursor Mask + Gritty Brick/Collage/Rain Layer
+  // Theme 3: The Real Me — Ultra-Dark Purple Flashlight Veil + Hidden Collage/Rain Backdrop
   return (
-    <div
-      ref={flashlightRef}
-      aria-hidden="true"
-      style={
-        {
-          "--mx": "50vw",
-          "--my": "38vh",
-        } as React.CSSProperties
-      }
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
-    >
-      {/* Hidden gritty collage / brick / neon rain texture revealed strictly inside the flashlight cone */}
+    <>
+      {/* Background texture revealed inside flashlight cone (behind content) */}
       <div
-        className="absolute inset-0 realme-flicker"
-        style={{
-          backgroundImage: `
-            radial-gradient(circle 340px at var(--mx) var(--my), rgba(255, 46, 147, 0.22), rgba(56, 189, 248, 0.14) 45%, transparent 74%),
-            repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.045) 0px, rgba(255, 255, 255, 0.045) 1px, transparent 1px, transparent 28px),
-            repeating-linear-gradient(90deg, rgba(255, 46, 147, 0.045) 0px, rgba(255, 46, 147, 0.045) 1px, transparent 1px, transparent 56px),
-            repeating-linear-gradient(-75deg, rgba(56, 189, 248, 0.09) 0px, rgba(56, 189, 248, 0.09) 1px, transparent 1px, transparent 22px)
-          `,
-          WebkitMaskImage:
-            "radial-gradient(circle 330px at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 48%, rgba(0,0,0,0.06) 80%)",
-          maskImage:
-            "radial-gradient(circle 330px at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 48%, rgba(0,0,0,0.06) 80%)",
-        }}
-      />
-
-      {/* Crisp spotlight ring glow */}
-      <div
-        className="absolute inset-0 transition-opacity duration-300"
-        style={{
-          background:
-            "radial-gradient(circle 280px at var(--mx) var(--my), rgba(255, 46, 147, 0.12), rgba(56, 189, 248, 0.06) 45%, transparent 72%)",
-        }}
-      />
-
-      {/* Subtle puddle water-ripple on click */}
-      {ripple && (
-        <motion.div
-          key={ripple.id}
-          initial={{ scale: 0.2, opacity: 0.65 }}
-          animate={{ scale: 2.6, opacity: 0 }}
-          transition={{ duration: 0.85, ease: "easeOut" }}
+        ref={flashlightBgRef}
+        aria-hidden="true"
+        style={
+          {
+            "--mx": "50vw",
+            "--my": "45vh",
+          } as React.CSSProperties
+        }
+        className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+      >
+        <div
+          className="absolute inset-0 realme-flicker"
           style={{
-            left: ripple.x - 45,
-            top: ripple.y - 45,
+            backgroundImage: `
+              radial-gradient(circle 310px at var(--mx) var(--my), rgba(176, 38, 255, 0.28), rgba(126, 34, 206, 0.14) 48%, transparent 74%),
+              repeating-linear-gradient(0deg, rgba(192, 132, 252, 0.05) 0px, rgba(192, 132, 252, 0.05) 1px, transparent 1px, transparent 28px),
+              repeating-linear-gradient(90deg, rgba(176, 38, 255, 0.05) 0px, rgba(176, 38, 255, 0.05) 1px, transparent 1px, transparent 56px),
+              repeating-linear-gradient(-75deg, rgba(192, 132, 252, 0.09) 0px, rgba(192, 132, 252, 0.09) 1px, transparent 1px, transparent 22px)
+            `,
+            WebkitMaskImage:
+              "radial-gradient(circle 300px at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 48%, rgba(0,0,0,0) 80%)",
+            maskImage:
+              "radial-gradient(circle 300px at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 48%, rgba(0,0,0,0) 80%)",
           }}
-          className="fixed w-[90px] h-[90px] rounded-full border border-[#38bdf8]/70 shadow-[0_0_24px_rgba(255,46,147,0.45)]"
         />
-      )}
-    </div>
+      </div>
+
+      {/* FOREGROUND DARKNESS VEIL WITH FLASHLIGHT CUTOUT (z-30: above page sections, below Navbar/Chibi z-40 & Modals z-50) */}
+      <div
+        ref={flashlightVeilRef}
+        aria-hidden="true"
+        style={
+          {
+            "--mx": "50vw",
+            "--my": "45vh",
+            background:
+              "radial-gradient(circle 250px at var(--mx) var(--my), rgba(176, 38, 255, 0.04) 0%, rgba(15, 5, 30, 0.14) 36%, rgba(4, 2, 10, 0.88) 66%, rgba(2, 1, 5, 0.96) 100%)",
+          } as React.CSSProperties
+        }
+        className="fixed inset-0 pointer-events-none z-30"
+      >
+        {/* Subtle neon-purple flashlight ring rim */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle 260px at var(--mx) var(--my), transparent 58%, rgba(176, 38, 255, 0.16) 72%, transparent 86%)",
+          }}
+        />
+
+        {/* Purple puddle water-ripple on click */}
+        {ripple && (
+          <motion.div
+            key={ripple.id}
+            initial={{ scale: 0.2, opacity: 0.7 }}
+            animate={{ scale: 2.6, opacity: 0 }}
+            transition={{ duration: 0.85, ease: "easeOut" }}
+            style={{
+              left: ripple.x - 45,
+              top: ripple.y - 45,
+            }}
+            className="fixed w-[90px] h-[90px] rounded-full border border-[#b026ff]/80 shadow-[0_0_26px_rgba(176,38,255,0.65)]"
+          />
+        )}
+      </div>
+    </>
   );
 }

@@ -42,7 +42,7 @@ export default function HeroSection({}: HeroSectionProps) {
                       ? "radial-gradient(circle, rgba(184,145,70,0.45), rgba(139,123,158,0.28), transparent 72%)"
                       : theme === "creator"
                       ? "radial-gradient(circle, rgba(50,232,117,0.45), rgba(201,242,107,0.22), transparent 72%)"
-                      : "radial-gradient(circle, rgba(255,46,147,0.48), rgba(56,189,248,0.3), transparent 72%)",
+                      : "radial-gradient(circle, rgba(176,38,255,0.52), rgba(192,132,252,0.28), transparent 72%)",
                 }}
               />
 

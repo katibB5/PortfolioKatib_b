@@ -96,38 +96,38 @@
   --font-thai: "Noto Sans Thai", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --bg-primary: #06060b;
-  --bg-secondary: #0c0916;
-  --bg-elevated: #141024;
-  --surface-glass: rgba(15, 11, 26, 0.78);
-  --surface-card: linear-gradient(145deg, rgba(22, 15, 36, 0.88), rgba(9, 8, 18, 0.94));
-  --surface-subtle: rgba(255, 46, 147, 0.09);
+  --bg-primary: #030207;
+  --bg-secondary: #06030e;
+  --bg-elevated: #0d071b;
+  --surface-glass: rgba(12, 6, 24, 0.86);
+  --surface-card: linear-gradient(145deg, rgba(18, 9, 34, 0.92), rgba(6, 3, 14, 0.96));
+  --surface-subtle: rgba(176, 38, 255, 0.11);
 
-  --text-primary: #f6f4ff;
-  --text-secondary: #c7c3dc;
-  --text-muted: #908aa8;
+  --text-primary: #f5f0ff;
+  --text-secondary: #c9bce6;
+  --text-muted: #8f7fb3;
 
-  --accent-1: #ff2e93;
+  --accent-1: #b026ff;
   --accent-1-fg: #ffffff;
-  --accent-1-soft: rgba(255, 46, 147, 0.16);
-  --accent-2: #38bdf8;
-  --accent-2-soft: rgba(56, 189, 248, 0.15);
+  --accent-1-soft: rgba(176, 38, 255, 0.18);
+  --accent-2: #c084fc;
+  --accent-2-soft: rgba(192, 132, 252, 0.16);
 
-  --border-subtle: rgba(255, 255, 255, 0.11);
-  --border-strong: rgba(255, 46, 147, 0.62);
-  --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --shadow-card-hover: 0 16px 46px rgba(0, 0, 0, 0.68), 0 0 28px rgba(255, 46, 147, 0.2), 0 0 36px rgba(56, 189, 248, 0.14);
-  --shadow-accent: 0 0 26px rgba(255, 46, 147, 0.44);
+  --border-subtle: rgba(192, 132, 252, 0.16);
+  --border-strong: rgba(176, 38, 255, 0.72);
+  --shadow-card: 0 12px 38px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(192, 132, 252, 0.1);
+  --shadow-card-hover: 0 16px 48px rgba(0, 0, 0, 0.85), 0 0 32px rgba(176, 38, 255, 0.28), 0 0 44px rgba(147, 51, 234, 0.18);
+  --shadow-accent: 0 0 28px rgba(176, 38, 255, 0.52);
 
-  --selection-bg: rgba(255, 46, 147, 0.34);
+  --selection-bg: rgba(176, 38, 255, 0.4);
   --selection-text: #ffffff;
 
-  --gradient-headline: linear-gradient(125deg, #ff2e93 0%, #f472b6 38%, #a855f7 70%, #38bdf8 100%);
-  --gradient-progress: linear-gradient(90deg, #ff2e93, #a855f7, #38bdf8);
-  --divider-gradient: linear-gradient(90deg, transparent 0%, rgba(255, 46, 147, 0.48) 30%, rgba(56, 189, 248, 0.45) 70%, transparent 100%);
+  --gradient-headline: linear-gradient(125deg, #f3e8ff 0%, #d8b4fe 32%, #b026ff 68%, #7e22ce 100%);
+  --gradient-progress: linear-gradient(90deg, #6b21a8, #b026ff, #e879f9);
+  --divider-gradient: linear-gradient(90deg, transparent 0%, rgba(176, 38, 255, 0.55) 30%, rgba(192, 132, 252, 0.45) 70%, transparent 100%);
 
-  --scrollbar-track: #06060b;
-  --scrollbar-thumb: linear-gradient(180deg, rgba(255, 46, 147, 0.7), rgba(56, 189, 248, 0.75));
+  --scrollbar-track: #030207;
+  --scrollbar-thumb: linear-gradient(180deg, rgba(176, 38, 255, 0.8), rgba(107, 33, 168, 0.9));
 }
 
 html {
@@ -223,27 +223,27 @@ body {
   background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
-/* Theme 3: Lowbrow / Digital Collage / Cyberpunk Black + Neon Pink + Electric Blue/Purple */
+/* Theme 3: Pitch-Dark Neon Purple Cyberpunk Collage */
 [data-theme="realme"] .band-primary {
   background-image:
-    radial-gradient(circle at 14% 20%, rgba(255, 46, 147, 0.09), transparent 42%),
-    radial-gradient(circle at 86% 80%, rgba(56, 189, 248, 0.09), transparent 44%),
-    radial-gradient(rgba(255, 46, 147, 0.11) 1px, transparent 1px);
+    radial-gradient(circle at 14% 20%, rgba(176, 38, 255, 0.1), transparent 42%),
+    radial-gradient(circle at 86% 80%, rgba(126, 34, 206, 0.11), transparent 44%),
+    radial-gradient(rgba(176, 38, 255, 0.14) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 26px 26px;
 }
 [data-theme="realme"] .band-secondary {
   background-image:
-    radial-gradient(circle at 84% 16%, rgba(168, 85, 247, 0.13), transparent 42%),
-    radial-gradient(circle at 16% 84%, rgba(255, 46, 147, 0.09), transparent 42%),
-    radial-gradient(rgba(56, 189, 248, 0.13) 1px, transparent 1px);
+    radial-gradient(circle at 84% 16%, rgba(176, 38, 255, 0.13), transparent 42%),
+    radial-gradient(circle at 16% 84%, rgba(192, 132, 252, 0.08), transparent 42%),
+    radial-gradient(rgba(192, 132, 252, 0.13) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 26px 26px;
 }
 [data-theme="realme"] .hero-shell {
-  background-color: #06060b;
+  background-color: #030207;
   background-image:
-    radial-gradient(ellipse 62% 52% at 75% 42%, rgba(255, 46, 147, 0.22), transparent 65%),
-    radial-gradient(ellipse 58% 52% at 22% 40%, rgba(56, 189, 248, 0.16), transparent 65%),
-    radial-gradient(rgba(168, 85, 247, 0.16) 1px, transparent 1px);
+    radial-gradient(ellipse 62% 52% at 75% 42%, rgba(176, 38, 255, 0.22), transparent 65%),
+    radial-gradient(ellipse 58% 52% at 22% 40%, rgba(126, 34, 206, 0.18), transparent 65%),
+    radial-gradient(rgba(176, 38, 255, 0.16) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 28px 28px;
 }
 
