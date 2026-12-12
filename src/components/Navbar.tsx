@@ -13,9 +13,7 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { id: "projects", label: UI_LABELS.nav.projects },
   { id: "achievements", label: UI_LABELS.nav.achievements },
-  { id: "education", label: UI_LABELS.nav.education },
   { id: "tools", label: UI_LABELS.nav.tools },
-  { id: "how-i-work", label: UI_LABELS.nav.howIWork },
   { id: "beyond", label: UI_LABELS.nav.beyond },
   { id: "resume", label: UI_LABELS.nav.resume },
 ];

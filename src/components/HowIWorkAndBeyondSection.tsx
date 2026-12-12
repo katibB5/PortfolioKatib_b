@@ -2,11 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Workflow, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import {
   BEYOND_ITEMS,
   BeyondItem,
-  HOW_I_WORK,
   INTEREST_PILLS,
   UI_LABELS,
 } from "@/data/portfolio";
@@ -50,7 +49,7 @@ function BeyondPhotoCard({ item }: { item: BeyondItem }) {
         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
       />
 
-      {/* Dark Gradient Overlay for high-contrast story text across all 3 themes */}
+      {/* Dark Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15" />
 
       {/* Top Row: Frosted Year Pill + Circular Org Badge */}
@@ -105,7 +104,6 @@ function BeyondPhotoCard({ item }: { item: BeyondItem }) {
 export default function HowIWorkAndBeyondSection() {
   const { theme, t } = useTheme();
 
-  // Sharp Gamma entrance on bottom sections in Theme 2; calm Theta zoom in Theme 1
   const cardInitial =
     theme === "exterior"
       ? { opacity: 0, scale: 0.96, y: 14 }
@@ -114,124 +112,60 @@ export default function HowIWorkAndBeyondSection() {
       : { opacity: 0, y: 14 };
 
   return (
-    <>
-      {/* HOW I WORK SECTION */}
-      <section
-        id="how-i-work"
-        className="band-primary relative z-10 py-24 px-5 sm:px-8"
-      >
-        <div className="theme-divider absolute top-0 inset-x-0" />
+    <section
+      id="beyond"
+      className="band-secondary relative z-10 py-24 px-5 sm:px-8"
+    >
+      <div className="theme-divider absolute top-0 inset-x-0" />
 
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={cardInitial}
-            whileInView={{ opacity: 1, scale: 1, y: 0, skewX: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: theme === "creator" ? 0.32 : 0.5 }}
-            className="text-center max-w-2xl mx-auto mb-14"
-          >
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-1-soft)] border border-[var(--border-strong)] font-mono text-[11px] uppercase tracking-widest text-[var(--accent-1)] mb-3">
-              <Workflow className="w-3.5 h-3.5" />
-              CREATIVE PROCESS
-            </span>
-            <h2 className="font-display font-bold text-3xl sm:text-5xl text-[var(--text-primary)] tracking-tight">
-              {t(UI_LABELS.howIWork.title)}
-            </h2>
-            <p className="text-[var(--text-secondary)] text-sm sm:text-base mt-2.5">
-              {t(UI_LABELS.howIWork.subtitle)}
-            </p>
-          </motion.div>
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={cardInitial}
+          whileInView={{ opacity: 1, scale: 1, y: 0, skewX: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-2xl mx-auto mb-14"
+        >
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-2-soft)] border border-[var(--border-subtle)] font-mono text-[11px] uppercase tracking-widest text-[var(--accent-2)] mb-3">
+            <Sparkles className="w-3.5 h-3.5" />
+            COMMUNITY & LIFE
+          </span>
+          <h2 className="font-display font-bold text-3xl sm:text-5xl text-[var(--text-primary)] tracking-tight">
+            {t(UI_LABELS.beyond.title)}
+          </h2>
+          <p className="text-[var(--text-secondary)] text-sm sm:text-base mt-2.5">
+            {t(UI_LABELS.beyond.subtitle)}
+          </p>
+        </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {HOW_I_WORK.map((step, idx) => (
-              <motion.div
-                key={step.number}
-                initial={cardInitial}
-                whileInView={{ opacity: 1, scale: 1, y: 0, skewX: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: theme === "creator" ? 0.3 : 0.45,
-                  delay: idx * 0.08,
-                }}
-                className="theme-card rounded-3xl p-7 relative overflow-hidden"
+        {/* 3-Column Full-Bleed Portrait Photo Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {BEYOND_ITEMS.map((item) => (
+            <BeyondPhotoCard key={item.id} item={item} />
+          ))}
+        </div>
+
+        {/* Outside the Calendar Interest Pills */}
+        <div className="mt-14 text-center">
+          <div className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)] mb-4">
+            {t(UI_LABELS.beyond.outsideTitle)}
+          </div>
+          <div className="flex flex-wrap justify-center gap-2.5">
+            {INTEREST_PILLS.map((pill, idx) => (
+              <span
+                key={pill.en}
+                className={`spirit-hover px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all hover:-translate-y-0.5 ${
+                  idx % 2 === 0
+                    ? "bg-[var(--accent-1-soft)] text-[var(--accent-1)] border-[var(--border-strong)]"
+                    : "bg-[var(--accent-2-soft)] text-[var(--accent-2)] border-[var(--border-subtle)]"
+                }`}
               >
-                <div
-                  className={`font-mono font-bold text-4xl mb-4 ${
-                    step.accent === "green"
-                      ? "text-[var(--accent-1)]"
-                      : "text-[var(--accent-2)]"
-                  }`}
-                >
-                  {step.number}
-                </div>
-                <h3 className="font-display font-bold text-xl text-[var(--text-primary)] mb-2.5">
-                  {t(step.title)}
-                </h3>
-                <p className="text-[var(--text-secondary)] text-sm leading-relaxed">
-                  {t(step.description)}
-                </p>
-              </motion.div>
+                ✦ {t(pill)}
+              </span>
             ))}
           </div>
         </div>
-      </section>
-
-      {/* BEYOND THE WORK SECTION */}
-      <section
-        id="beyond"
-        className="band-secondary relative z-10 py-24 px-5 sm:px-8"
-      >
-        <div className="theme-divider absolute top-0 inset-x-0" />
-
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={cardInitial}
-            whileInView={{ opacity: 1, scale: 1, y: 0, skewX: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5 }}
-            className="text-center max-w-2xl mx-auto mb-14"
-          >
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-2-soft)] border border-[var(--border-subtle)] font-mono text-[11px] uppercase tracking-widest text-[var(--accent-2)] mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
-              COMMUNITY & LIFE
-            </span>
-            <h2 className="font-display font-bold text-3xl sm:text-5xl text-[var(--text-primary)] tracking-tight">
-              {t(UI_LABELS.beyond.title)}
-            </h2>
-            <p className="text-[var(--text-secondary)] text-sm sm:text-base mt-2.5">
-              {t(UI_LABELS.beyond.subtitle)}
-            </p>
-          </motion.div>
-
-          {/* 3-Column Full-Bleed Portrait Photo Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {BEYOND_ITEMS.map((item) => (
-              <BeyondPhotoCard key={item.id} item={item} />
-            ))}
-          </div>
-
-          {/* Outside the Calendar Interest Pills */}
-          <div className="mt-14 text-center">
-            <div className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)] mb-4">
-              {t(UI_LABELS.beyond.outsideTitle)}
-            </div>
-            <div className="flex flex-wrap justify-center gap-2.5">
-              {INTEREST_PILLS.map((pill, idx) => (
-                <span
-                  key={pill.en}
-                  className={`spirit-hover px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all hover:-translate-y-0.5 ${
-                    idx % 2 === 0
-                      ? "bg-[var(--accent-1-soft)] text-[var(--accent-1)] border-[var(--border-strong)]"
-                      : "bg-[var(--accent-2-soft)] text-[var(--accent-2)] border-[var(--border-subtle)]"
-                  }`}
-                >
-                  ✦ {t(pill)}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
