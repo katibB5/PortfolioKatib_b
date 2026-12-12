@@ -359,6 +359,41 @@ body {
   animation: neonFlicker 6.5s infinite;
 }
 
+/* Glossy molten-gold shimmer sweep for Creation Cover title */
+@keyframes goldSheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.cover-gold-title {
+  font-family: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  background-image: linear-gradient(
+    110deg,
+    #4d2e12 0%,
+    #9c6a27 20%,
+    #fff4c2 38%,
+    #d6a348 52%,
+    #6b4119 72%,
+    #fff0b5 88%,
+    #523113 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldSheen 5.5s ease-in-out infinite;
+  filter:
+    drop-shadow(0 2px 0 rgba(255, 250, 232, 0.85))
+    drop-shadow(0 5px 14px rgba(56, 33, 12, 0.42));
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

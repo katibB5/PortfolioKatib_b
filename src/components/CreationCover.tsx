@@ -220,22 +220,22 @@ export default function CreationCover() {
             </button>
           </div>
 
-          {/* Big, Bold, Fresco-Harmonized Classical Title: "PORTFOLIO KATIB" */}
-          <div className="pointer-events-none fixed top-7 sm:top-10 inset-x-0 z-30 flex justify-center px-4">
-            <h1
-              className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[0.16em] uppercase text-center"
-              style={{
-                background:
-                  "linear-gradient(180deg, #4b311c 0%, #7d5228 48%, #362011 100%)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                color: "transparent",
-                filter:
-                  "drop-shadow(0 2px 0 rgba(255, 248, 232, 0.85)) drop-shadow(0 6px 18px rgba(58, 36, 18, 0.28))",
+          {/* Glossy, Ornate, Gently Breathing Title: "Portfolio Katib" */}
+          <div className="pointer-events-none fixed top-6 sm:top-9 inset-x-0 z-30 flex justify-center px-4">
+            <motion.h1
+              animate={{
+                scale: [1, 1.045, 1],
+                y: [0, -3, 0],
               }}
+              transition={{
+                duration: 4.2,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="cover-gold-title font-black text-3xl sm:text-5xl lg:text-6xl tracking-[0.12em] text-center will-change-transform"
             >
               Portfolio Katib
-            </h1>
+            </motion.h1>
           </div>
         </motion.section>
       )}

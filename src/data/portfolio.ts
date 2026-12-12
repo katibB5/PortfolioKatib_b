@@ -163,9 +163,9 @@ export const SITE_PROFILE = {
     th_heart: "THE REAL ME // เสียงในใจ (IS)",
   },
   heroGreeting: {
-    en: "Hello I'm Katib Itsada Jiangphukhaio",
-    th: "สวัสดี ฉัน กะติบ อิษฎา เจียงภูเขียว",
-    th_heart: "หวัดดีจ้า ชั้น กะติบ",
+    en: "Hello\nI'm Katib\nItsada Jiangphukhaio",
+    th: "สวัสดี\nฉันกะติบ\nอิษฎา เจียงภูเขียว",
+    th_heart: "หวัดดีงับอ้วง\nกะติบน่าาาา",
   },
   heroRoles: [
     { en: "Game Designer", th: "Game Designer", th_heart: "Game Designer" },
@@ -182,7 +182,12 @@ export const SITE_PROFILE = {
     th: "นักศึกษาปี 1 สาขา Games & Interactive Media เชี่ยวชาญด้าน Game Design, Game Artist และ Character Design",
     th_heart: "นักศึกษาปี 1 สาขา Games & Interactive Media — Game Designer, Game Artist, Character Designer",
   },
-  heroAvatar: "/images/hero-avatar.jpg",
+  heroAvatar: "/images/profile-exterior.jpg",
+  heroAvatars: {
+    exterior: "/images/profile-exterior.jpg",
+    creator: "/images/profile-creator.jpg",
+    realme: "/images/profile-realme.jpg",
+  } as Record<ThemeId, string>,
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/katib_b_", key: "instagram" },
     { label: "ArtStation", href: "https://www.artstation.com/polarisstrange5", key: "artstation" },

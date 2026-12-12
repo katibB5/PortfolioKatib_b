@@ -60,11 +60,13 @@ export default function HeroSection({}: HeroSectionProps) {
                 }`}
               >
                 <img
-                  src={SITE_PROFILE.heroAvatar}
+                  src={SITE_PROFILE.heroAvatars[theme]}
                   alt={`${SITE_PROFILE.nickname} — ${SITE_PROFILE.fullName}`}
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${
+                    theme === "creator" ? "object-center" : "object-top"
+                  }`}
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
               </div>
 
               {/* Floating Micro-Badge 1 */}
@@ -111,9 +113,22 @@ export default function HeroSection({}: HeroSectionProps) {
               ))}
             </div>
 
-            {/* Exact Greeting Headline */}
-            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.15] text-theme-gradient pb-2">
-              {t(SITE_PROFILE.heroGreeting)}
+            {/* Exact Multi-Line Greeting Headline (First & Last Name stay on the same line) */}
+            <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.4rem] tracking-tight leading-[1.2] text-theme-gradient pb-2 space-y-1.5">
+              {t(SITE_PROFILE.heroGreeting)
+                .split("\n")
+                .map((line, i, arr) => (
+                  <span
+                    key={i}
+                    className={`block ${
+                      i === arr.length - 1 && arr.length >= 3
+                        ? "whitespace-nowrap text-[1.75rem] sm:text-4xl lg:text-[3.1rem]"
+                        : ""
+                    }`}
+                  >
+                    {line}
+                  </span>
+                ))}
             </h1>
 
             {/* Optional Bio (only renders if non-empty) */}
