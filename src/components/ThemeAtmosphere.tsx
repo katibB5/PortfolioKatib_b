@@ -200,10 +200,10 @@ export default function ThemeAtmosphere() {
     );
   }
 
-  // Theme 3: The Real Me — Ultra-Dark Purple Flashlight Veil + Hidden Collage/Rain Backdrop
+  // Theme 3: The Real Me — Dark Purple Theme + Warm White-Yellow Flashlight Veil
   return (
     <>
-      {/* Background texture revealed inside flashlight cone (behind content) */}
+      {/* Background texture revealed inside warm white-yellow flashlight cone */}
       <div
         ref={flashlightBgRef}
         aria-hidden="true"
@@ -219,20 +219,20 @@ export default function ThemeAtmosphere() {
           className="absolute inset-0 realme-flicker"
           style={{
             backgroundImage: `
-              radial-gradient(circle 310px at var(--mx) var(--my), rgba(176, 38, 255, 0.28), rgba(126, 34, 206, 0.14) 48%, transparent 74%),
-              repeating-linear-gradient(0deg, rgba(192, 132, 252, 0.05) 0px, rgba(192, 132, 252, 0.05) 1px, transparent 1px, transparent 28px),
+              radial-gradient(circle 330px at var(--mx) var(--my), rgba(255, 246, 209, 0.26), rgba(255, 224, 130, 0.14) 46%, transparent 74%),
+              repeating-linear-gradient(0deg, rgba(255, 243, 196, 0.05) 0px, rgba(255, 243, 196, 0.05) 1px, transparent 1px, transparent 28px),
               repeating-linear-gradient(90deg, rgba(176, 38, 255, 0.05) 0px, rgba(176, 38, 255, 0.05) 1px, transparent 1px, transparent 56px),
-              repeating-linear-gradient(-75deg, rgba(192, 132, 252, 0.09) 0px, rgba(192, 132, 252, 0.09) 1px, transparent 1px, transparent 22px)
+              repeating-linear-gradient(-75deg, rgba(255, 238, 173, 0.09) 0px, rgba(255, 238, 173, 0.09) 1px, transparent 1px, transparent 22px)
             `,
             WebkitMaskImage:
-              "radial-gradient(circle 300px at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 48%, rgba(0,0,0,0) 80%)",
+              "radial-gradient(circle 320px at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0) 80%)",
             maskImage:
-              "radial-gradient(circle 300px at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.65) 48%, rgba(0,0,0,0) 80%)",
+              "radial-gradient(circle 320px at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0) 80%)",
           }}
         />
       </div>
 
-      {/* FOREGROUND DARKNESS VEIL WITH FLASHLIGHT CUTOUT (z-30: above page sections, below Navbar/Chibi z-40 & Modals z-50) */}
+      {/* FOREGROUND DARKNESS VEIL (10% brighter ambient + warm white-yellow flashlight beam) */}
       <div
         ref={flashlightVeilRef}
         aria-hidden="true"
@@ -241,32 +241,32 @@ export default function ThemeAtmosphere() {
             "--mx": "50vw",
             "--my": "45vh",
             background:
-              "radial-gradient(circle 250px at var(--mx) var(--my), rgba(176, 38, 255, 0.04) 0%, rgba(15, 5, 30, 0.14) 36%, rgba(4, 2, 10, 0.88) 66%, rgba(2, 1, 5, 0.96) 100%)",
+              "radial-gradient(circle 270px at var(--mx) var(--my), rgba(255, 249, 224, 0.14) 0%, rgba(255, 234, 168, 0.06) 36%, rgba(6, 3, 14, 0.76) 66%, rgba(4, 2, 10, 0.86) 100%)",
           } as React.CSSProperties
         }
         className="fixed inset-0 pointer-events-none z-30"
       >
-        {/* Subtle neon-purple flashlight ring rim */}
+        {/* Warm white-yellow flashlight beam rim */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle 260px at var(--mx) var(--my), transparent 58%, rgba(176, 38, 255, 0.16) 72%, transparent 86%)",
+              "radial-gradient(circle 280px at var(--mx) var(--my), rgba(255, 248, 214, 0.07) 0%, transparent 56%, rgba(255, 236, 179, 0.18) 70%, transparent 86%)",
           }}
         />
 
-        {/* Purple puddle water-ripple on click */}
+        {/* Warm white-yellow puddle ripple on click */}
         {ripple && (
           <motion.div
             key={ripple.id}
-            initial={{ scale: 0.2, opacity: 0.7 }}
+            initial={{ scale: 0.2, opacity: 0.75 }}
             animate={{ scale: 2.6, opacity: 0 }}
             transition={{ duration: 0.85, ease: "easeOut" }}
             style={{
               left: ripple.x - 45,
               top: ripple.y - 45,
             }}
-            className="fixed w-[90px] h-[90px] rounded-full border border-[#b026ff]/80 shadow-[0_0_26px_rgba(176,38,255,0.65)]"
+            className="fixed w-[90px] h-[90px] rounded-full border border-[#fff3c4]/85 shadow-[0_0_26px_rgba(255,236,179,0.65)]"
           />
         )}
       </div>
