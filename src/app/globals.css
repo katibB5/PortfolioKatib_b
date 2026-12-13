@@ -429,8 +429,22 @@ body {
   }
 }
 
-.cover-gold-title {
+.cover-gold-title,
+.cover-purple-gold-title,
+.cover-gold-green-title,
+.cover-purple-green-title {
   font-family: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldSheen 5.5s ease-in-out infinite;
+  filter:
+    drop-shadow(0 2px 0 rgba(255, 250, 232, 0.85))
+    drop-shadow(0 5px 14px rgba(56, 33, 12, 0.42));
+}
+
+.cover-gold-title {
   background-image: linear-gradient(
     110deg,
     #4d2e12 0%,
@@ -441,14 +455,48 @@ body {
     #fff0b5 88%,
     #523113 100%
   );
-  background-size: 240% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: goldSheen 5.5s ease-in-out infinite;
-  filter:
-    drop-shadow(0 2px 0 rgba(255, 250, 232, 0.85))
-    drop-shadow(0 5px 14px rgba(56, 33, 12, 0.42));
+}
+
+/* After opening Theme 2: Left side glossy metallic Purple, Right side Gold */
+.cover-purple-gold-title {
+  background-image: linear-gradient(
+    125deg,
+    #3b0764 0%,
+    #9333ea 18%,
+    #f5d0fe 32%,
+    #7e22ce 45%,
+    #c89b4b 64%,
+    #fff4c2 80%,
+    #523113 100%
+  );
+}
+
+/* After opening Theme 3: Left side Gold, Right/Bottom-Right glossy metallic Green */
+.cover-gold-green-title {
+  background-image: linear-gradient(
+    125deg,
+    #4d2e12 0%,
+    #b88635 20%,
+    #fff4c2 36%,
+    #9c6a27 48%,
+    #15803d 64%,
+    #bbf7d0 80%,
+    #064e3b 100%
+  );
+}
+
+/* After opening BOTH Theme 2 & Theme 3: Left Purple -> Right/Bottom-Right Green */
+.cover-purple-green-title {
+  background-image: linear-gradient(
+    125deg,
+    #3b0764 0%,
+    #9333ea 18%,
+    #f5d0fe 33%,
+    #6b21a8 48%,
+    #15803d 64%,
+    #bbf7d0 80%,
+    #064e3b 100%
+  );
 }
 
 .no-scrollbar::-webkit-scrollbar {

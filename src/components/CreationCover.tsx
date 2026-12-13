@@ -42,6 +42,16 @@ export default function CreationCover() {
     ? "/images/creation-god-awakened.png"
     : "/images/creation-god.png";
 
+  // Cover title glossy metallic color evolves after visiting Theme 2 (left purple) & Theme 3 (right-bottom green)
+  const titleColorClass =
+    godAwakened && adamAwakened
+      ? "cover-purple-green-title"
+      : godAwakened
+      ? "cover-purple-gold-title"
+      : adamAwakened
+      ? "cover-gold-green-title"
+      : "cover-gold-title";
+
   const enterExterior = () => {
     if (enteredRef.current) return;
     enteredRef.current = true;
@@ -276,7 +286,7 @@ export default function CreationCover() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
-                className="cover-gold-title font-black text-5xl lg:text-[4.8rem] leading-[1.05] tracking-[0.08em] text-center will-change-transform"
+                className={`${titleColorClass} font-black text-5xl lg:text-[4.8rem] leading-[1.05] tracking-[0.08em] text-center will-change-transform`}
               >
                 <span className="block">Portfolio</span>
                 <span className="block">Katib</span>
@@ -306,7 +316,7 @@ export default function CreationCover() {
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="relative z-20 cover-gold-title font-black text-4xl xs:text-5xl leading-[1.08] tracking-[0.08em] text-center mt-4"
+              className={`relative z-20 ${titleColorClass} font-black text-4xl xs:text-5xl leading-[1.08] tracking-[0.08em] text-center mt-4`}
             >
               <span className="block">Portfolio</span>
               <span className="block">Katib</span>
