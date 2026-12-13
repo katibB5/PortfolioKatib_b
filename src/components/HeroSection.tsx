@@ -113,8 +113,8 @@ export default function HeroSection({}: HeroSectionProps) {
               ))}
             </div>
 
-            {/* Exact Multi-Line Greeting Headline (First & Last Name stay on the same line) */}
-            <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.4rem] tracking-tight leading-[1.2] text-theme-gradient pb-2 space-y-1.5">
+            {/* Exact Multi-Line Greeting Headline (First & Last Name stay on one line on every screen width) */}
+            <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-[3.4rem] tracking-tight leading-[1.2] text-theme-gradient pb-2 space-y-1.5 max-w-full">
               {t(SITE_PROFILE.heroGreeting)
                 .split("\n")
                 .map((line, i, arr) => (
@@ -122,7 +122,7 @@ export default function HeroSection({}: HeroSectionProps) {
                     key={i}
                     className={`block ${
                       i === arr.length - 1 && arr.length >= 3
-                        ? "whitespace-nowrap text-[1.75rem] sm:text-4xl lg:text-[3.1rem]"
+                        ? "whitespace-nowrap text-[clamp(1.25rem,5.8vw,3.1rem)]"
                         : ""
                     }`}
                   >

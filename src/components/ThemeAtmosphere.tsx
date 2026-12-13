@@ -284,11 +284,11 @@ export default function ThemeAtmosphere() {
         )}
       </div>
 
-      {/* Subtle [F] Flashlight Toggle Hint Pill (bottom-center, clickable too) */}
+      {/* Subtle [F] Flashlight Toggle Hint Pill (elevated above bottom corner buttons on mobile) */}
       <button
         type="button"
         onClick={() => setFlashlightOn((prev) => !prev)}
-        className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 theme-glass px-3.5 py-1.5 rounded-full border border-[var(--border-subtle)] hover:border-[var(--border-strong)] font-mono text-[10px] tracking-widest uppercase text-[var(--text-secondary)] hover:text-[#fff3c4] flex items-center gap-2 transition-all"
+        className="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 theme-glass px-3.5 py-1.5 rounded-full border border-[var(--border-subtle)] hover:border-[var(--border-strong)] font-mono text-[10px] tracking-widest uppercase text-[var(--text-secondary)] hover:text-[#fff3c4] flex items-center gap-2 transition-all whitespace-nowrap"
       >
         <span
           className={`w-2 h-2 rounded-full transition-all ${

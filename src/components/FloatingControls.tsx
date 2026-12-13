@@ -30,7 +30,7 @@ export default function FloatingControls() {
   return (
     <>
       {/* CORNER AUDIO MUTE/UNMUTE PLACEHOLDER (Bottom-Left) */}
-      <div className="fixed bottom-5 left-5 z-40">
+      <div className="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40">
         <button
           type="button"
           onClick={toggleMute}
@@ -40,7 +40,7 @@ export default function FloatingControls() {
               ? "Audio: Muted (Placeholder)"
               : "Audio: Playing Ambient (Placeholder)"
           }
-          className="theme-glass spirit-hover h-11 px-3.5 rounded-full flex items-center gap-2 text-xs font-mono text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-all"
+          className="theme-glass spirit-hover h-11 w-11 sm:w-auto sm:px-3.5 rounded-full flex items-center justify-center gap-2 text-xs font-mono text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-all"
         >
           {isMuted ? (
             <VolumeX className="w-4 h-4 text-[var(--text-muted)]" />
@@ -61,7 +61,7 @@ export default function FloatingControls() {
       </div>
 
       {/* FLOATING CHIBI THEME & LANGUAGE SWITCHER (Bottom-Right) */}
-      <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+      <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5">
         <AnimatePresence>
           {chibiOpen && (
             <motion.div
@@ -69,7 +69,7 @@ export default function FloatingControls() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.94 }}
               transition={{ duration: 0.2 }}
-              className="theme-glass rounded-3xl p-3 w-72 border border-[var(--border-strong)] shadow-2xl"
+              className="theme-glass rounded-3xl p-3 w-72 max-w-[calc(100vw-2rem)] border border-[var(--border-strong)] shadow-2xl"
             >
               <div className="flex items-center justify-between px-2 pb-2 mb-2 border-b border-[var(--border-subtle)]">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-1)] flex items-center gap-1">
