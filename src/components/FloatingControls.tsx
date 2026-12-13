@@ -150,10 +150,10 @@ export default function FloatingControls() {
                     exit={{ opacity: 0, y: 6, scale: 0.94 }}
                     transition={{ duration: 0.16 }}
                     className={`absolute bottom-full pb-2 z-50 w-52 ${
-                      positionIdx === 2
+                      id === "exterior"
+                        ? "left-1/2 -translate-x-1/2"
+                        : positionIdx === 2
                         ? "right-0"
-                        : positionIdx === 0
-                        ? "left-0 sm:left-1/2 sm:-translate-x-1/2"
                         : "left-1/2 -translate-x-1/2"
                     }`}
                   >
@@ -173,10 +173,10 @@ export default function FloatingControls() {
                         {t(meta.subtitle)}
                       </p>
 
-                      {/* Theme 1 EN / TH Language Switcher INSIDE Chibi 1 hover card */}
+                      {/* Theme 1 EN / TH Language Switcher right next to LANGUAGE text */}
                       {id === "exterior" && (
-                        <div className="mt-2.5 pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
-                          <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                        <div className="mt-2.5 pt-2 border-t border-[var(--border-subtle)] flex items-center justify-center gap-2">
+                          <span className="font-mono text-[10px] font-semibold text-[var(--text-muted)]">
                             LANGUAGE
                           </span>
                           <div
