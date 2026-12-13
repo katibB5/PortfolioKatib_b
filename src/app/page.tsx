@@ -35,7 +35,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] relative transition-colors duration-500">
+    <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] relative overflow-x-clip transition-colors duration-500">
       {/* Safe Background Atmosphere Layer (z-0, never transforms root wrapper) */}
       <ThemeAtmosphere />
 

@@ -10,6 +10,7 @@ import {
   UI_LABELS,
 } from "@/data/portfolio";
 import { useTheme } from "@/context/LanguageContext";
+import BrainwaveSection from "@/components/BrainwaveSection";
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -87,7 +88,7 @@ export default function ProjectsSection({
     >
       <div className="theme-divider absolute top-0 inset-x-0" />
 
-      <div className="max-w-6xl mx-auto">
+      <BrainwaveSection index={1} className="max-w-6xl mx-auto">
         {/* Section Header */}
         <motion.div
           initial={cardInitial}
@@ -363,7 +364,7 @@ export default function ProjectsSection({
             </button>
           </div>
         )}
-      </div>
+      </BrainwaveSection>
     </section>
   );
 }

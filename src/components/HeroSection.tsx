@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useTheme } from "@/context/LanguageContext";
 import { SITE_PROFILE } from "@/data/portfolio";
+import BrainwaveSection from "@/components/BrainwaveSection";
 
 interface HeroSectionProps {
   onOpenCommand?: () => void;
@@ -36,7 +37,7 @@ export default function HeroSection({}: HeroSectionProps) {
 
       <div className="theme-divider absolute top-0 inset-x-0 z-10" />
 
-      <div className="relative z-10 max-w-6xl mx-auto w-full">
+      <BrainwaveSection index={0} className="relative z-10 max-w-6xl mx-auto w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center w-full">
           {/* Right / Mobile-First: Stylized Katib Avatar Frame adapting to all 3 themes */}
           <motion.div
@@ -147,7 +148,7 @@ export default function HeroSection({}: HeroSectionProps) {
             )}
           </motion.div>
         </div>
-      </div>
+      </BrainwaveSection>
     </section>
   );
 }

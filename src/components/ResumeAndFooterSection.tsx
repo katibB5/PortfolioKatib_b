@@ -26,6 +26,7 @@ import {
   UI_LABELS,
 } from "@/data/portfolio";
 import { useTheme } from "@/context/LanguageContext";
+import BrainwaveSection from "@/components/BrainwaveSection";
 
 function ResumePagePreview({ page }: { page: 1 | 2 }) {
   const { t, lang } = useTheme();
@@ -230,7 +231,7 @@ export default function ResumeAndFooterSection() {
       >
         <div className="theme-divider absolute top-0 inset-x-0" />
 
-        <div className="max-w-5xl mx-auto">
+        <BrainwaveSection index={5} className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -292,7 +293,7 @@ export default function ResumeAndFooterSection() {
               </motion.button>
             ))}
           </div>
-        </div>
+        </BrainwaveSection>
       </section>
 
       {/* FULL-SCREEN RESUME ZOOM LIGHTBOX */}
@@ -397,7 +398,7 @@ export default function ResumeAndFooterSection() {
       <footer className="band-secondary relative z-10 pt-20 pb-20 px-5 sm:px-8">
         <div className="theme-divider absolute top-0 inset-x-0" />
 
-        <div className="max-w-3xl mx-auto text-center">
+        <BrainwaveSection index={6} className="max-w-3xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -454,7 +455,7 @@ export default function ResumeAndFooterSection() {
           <p className="mt-8 font-mono text-xs text-[var(--text-muted)]">
             © 2026 {SITE_PROFILE.nickname} — {SITE_PROFILE.fullName}
           </p>
-        </div>
+        </BrainwaveSection>
       </footer>
     </>
   );

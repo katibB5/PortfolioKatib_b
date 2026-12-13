@@ -10,6 +10,7 @@ import {
   UI_LABELS,
 } from "@/data/portfolio";
 import { useTheme } from "@/context/LanguageContext";
+import BrainwaveSection from "@/components/BrainwaveSection";
 
 function BeyondPhotoCard({ item }: { item: BeyondItem }) {
   const { t } = useTheme();
@@ -118,7 +119,7 @@ export default function HowIWorkAndBeyondSection() {
     >
       <div className="theme-divider absolute top-0 inset-x-0" />
 
-      <div className="max-w-6xl mx-auto">
+      <BrainwaveSection index={4} className="max-w-6xl mx-auto">
         <motion.div
           initial={cardInitial}
           whileInView={{ opacity: 1, scale: 1, y: 0, skewX: 0 }}
@@ -165,7 +166,7 @@ export default function HowIWorkAndBeyondSection() {
             ))}
           </div>
         </div>
-      </div>
+      </BrainwaveSection>
     </section>
   );
 }

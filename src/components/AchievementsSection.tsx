@@ -10,6 +10,7 @@ import {
   UI_LABELS,
 } from "@/data/portfolio";
 import { useTheme } from "@/context/LanguageContext";
+import BrainwaveSection from "@/components/BrainwaveSection";
 
 interface AchievementsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -50,7 +51,7 @@ export default function AchievementsSection({
     >
       <div className="theme-divider absolute top-0 inset-x-0" />
 
-      <div className="max-w-6xl mx-auto">
+      <BrainwaveSection index={2} className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
           initial={cardInitial}
@@ -184,7 +185,7 @@ export default function AchievementsSection({
             {t(UI_LABELS.achievements.swipeHint)}
           </span>
         </div>
-      </div>
+      </BrainwaveSection>
     </section>
   );
 }
