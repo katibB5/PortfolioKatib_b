@@ -23,7 +23,7 @@ interface ExteriorDepthWalkProps {
   chambers: DepthChamber[];
 }
 
-const CHAMBER_LOCK_MS = 3000; // 3-second firm hold at each layout before mouse wheel can advance
+const CHAMBER_LOCK_MS = 1300; // 1.3-second firm hold at each layout before mouse wheel can advance
 
 function ChamberLayer({
   chamber,
