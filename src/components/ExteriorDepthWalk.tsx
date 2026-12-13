@@ -451,11 +451,12 @@ function ExteriorDepthCorridor({
         />
       ))}
 
-      {/* Left Neoclassical Roman Numeral Depth Rail (instant jump anytime) */}
+      {/* Unified Left Neoclassical Depth Rail + Chamber Status & Controls */}
       <aside
         aria-label="Gallery Depth Navigation"
-        className="hidden xl:flex fixed left-6 top-1/2 -translate-y-1/2 z-30 flex-col items-start gap-2.5"
+        className="hidden md:flex fixed left-5 top-1/2 -translate-y-1/2 z-30 flex-col items-start gap-2.5"
       >
+        {/* Roman Numeral Chambers I - VII */}
         {chambers.map((c, idx) => {
           const isActive = idx === activeIndex;
           const isVisited = idx < activeIndex;
@@ -485,7 +486,7 @@ function ExteriorDepthCorridor({
                 {c.numeral}
               </span>
               <span
-                className={`text-[10px] font-mono uppercase tracking-wider transition-all duration-300 ${
+                className={`hidden xl:inline text-[10px] font-mono uppercase tracking-wider transition-all duration-300 ${
                   isActive
                     ? "opacity-100 translate-x-0 text-[var(--text-secondary)]"
                     : "opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0 text-[var(--text-muted)]"
@@ -496,75 +497,76 @@ function ExteriorDepthCorridor({
             </button>
           );
         })}
-      </aside>
 
-      {/* Bottom Chamber Lock & Navigation Status Pill */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
-        {/* Previous Chamber Button */}
-        <button
-          type="button"
-          onClick={() => goToChamber(activeIndex - 1, true)}
-          disabled={activeIndex === 0}
-          aria-label="Previous chamber"
-          className="w-7 h-7 rounded-full theme-glass border border-[var(--border-strong)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-1)] disabled:opacity-30 transition-all"
-        >
-          <ChevronUp className="w-3.5 h-3.5" />
-        </button>
+        {/* Subtle Divider */}
+        <div className="w-16 h-px bg-[var(--border-strong)]/60 my-1" />
 
-        {/* Status / 3s Lock Progress Pill */}
-        <div className="relative overflow-hidden px-4 py-1.5 rounded-full theme-glass border border-[var(--border-strong)] font-mono text-[10px] tracking-[0.16em] uppercase text-[var(--text-secondary)] flex items-center gap-2">
-          {/* Smooth 3-second gold lock progress fill */}
-          {isLocked && (
-            <motion.span
-              key={lockKey}
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: CHAMBER_LOCK_MS / 1000, ease: "linear" }}
-              className="absolute inset-0 origin-left bg-[var(--accent-1)]/15 pointer-events-none"
-            />
-          )}
-
-          <span className="relative z-10 font-display font-bold text-[var(--accent-1)]">
-            {currentChamber?.numeral} / VII
-          </span>
-          <span className="relative z-10 opacity-40">·</span>
-          <span className="relative z-10 flex items-center gap-1.5">
-            {canScrollDownInside ? (
-              <>
-                <Mouse className="w-3 h-3 text-[var(--accent-1)]" />
-                <span>{lang === "th" ? "เลื่อนเมาส์" : "Scroll"}</span>
-              </>
-            ) : isLocked ? (
-              <>
-                <Lock className="w-2.5 h-2.5 text-[var(--accent-1)]" />
-                {lang === "th"
-                  ? currentChamber?.labelTh
-                  : currentChamber?.labelEn}
-              </>
-            ) : activeIndex < count - 1 ? (
-              <>
-                <Mouse className="w-3 h-3 text-[var(--accent-1)]" />
-                <span>{lang === "th" ? "เลื่อนเมาส์" : "Scroll"}</span>
-              </>
-            ) : (
-              <span>
-                {lang === "th" ? "สิ้นสุด" : "End"}
-              </span>
+        {/* Status Pill + Prev/Next Buttons grouped cleanly on the left */}
+        <div className="flex flex-col items-start gap-2">
+          <div className="relative overflow-hidden px-3 py-1.5 rounded-full theme-glass border border-[var(--border-strong)] font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--text-secondary)] flex items-center gap-1.5">
+            {/* Smooth 1.3s gold lock progress fill */}
+            {isLocked && (
+              <motion.span
+                key={lockKey}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: CHAMBER_LOCK_MS / 1000, ease: "linear" }}
+                className="absolute inset-0 origin-left bg-[var(--accent-1)]/15 pointer-events-none"
+              />
             )}
-          </span>
-        </div>
 
-        {/* Next Chamber Button */}
-        <button
-          type="button"
-          onClick={() => goToChamber(activeIndex + 1, true)}
-          disabled={activeIndex === count - 1}
-          aria-label="Next chamber"
-          className="w-7 h-7 rounded-full theme-glass border border-[var(--border-strong)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-1)] disabled:opacity-30 transition-all"
-        >
-          <ChevronDown className="w-3.5 h-3.5" />
-        </button>
-      </div>
+            <span className="relative z-10 font-display font-bold text-[var(--accent-1)]">
+              {currentChamber?.numeral}/VII
+            </span>
+            <span className="relative z-10 opacity-40">·</span>
+            <span className="relative z-10 flex items-center gap-1">
+              {canScrollDownInside ? (
+                <>
+                  <Mouse className="w-3 h-3 text-[var(--accent-1)]" />
+                  <span>{lang === "th" ? "เลื่อนเมาส์" : "Scroll"}</span>
+                </>
+              ) : isLocked ? (
+                <>
+                  <Lock className="w-2.5 h-2.5 text-[var(--accent-1)]" />
+                  <span>
+                    {lang === "th"
+                      ? currentChamber?.labelTh
+                      : currentChamber?.labelEn}
+                  </span>
+                </>
+              ) : activeIndex < count - 1 ? (
+                <>
+                  <Mouse className="w-3 h-3 text-[var(--accent-1)]" />
+                  <span>{lang === "th" ? "เลื่อนเมาส์" : "Scroll"}</span>
+                </>
+              ) : (
+                <span>{lang === "th" ? "สิ้นสุด" : "End"}</span>
+              )}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => goToChamber(activeIndex - 1, true)}
+              disabled={activeIndex === 0}
+              aria-label="Previous chamber"
+              className="w-7 h-7 rounded-full theme-glass border border-[var(--border-strong)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-1)] disabled:opacity-30 transition-all"
+            >
+              <ChevronUp className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => goToChamber(activeIndex + 1, true)}
+              disabled={activeIndex === count - 1}
+              aria-label="Next chamber"
+              className="w-7 h-7 rounded-full theme-glass border border-[var(--border-strong)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-1)] disabled:opacity-30 transition-all"
+            >
+              <ChevronDown className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      </aside>
     </div>
   );
 }
