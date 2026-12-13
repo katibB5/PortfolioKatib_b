@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { ThemeId, useTheme } from "@/context/LanguageContext";
@@ -43,22 +43,30 @@ const CHIBI_CONFIG: Record<
     frames: string[];
     loopStartIndex: number;
     hoverGlow: string;
+    inviteAccent: string;
+    inviteGlow: string;
   }
 > = {
   exterior: {
     frames: EXTERIOR_CHIBI_FRAMES,
     loopStartIndex: 4, // Play 1-4 once, loop 5-12
     hoverGlow: "group-hover:drop-shadow-[0_14px_26px_rgba(184,145,70,0.55)]",
+    inviteAccent: "border-[#b89146]/80 text-[#b89146]",
+    inviteGlow: "shadow-[0_6px_18px_rgba(184,145,70,0.35)]",
   },
   creator: {
     frames: CREATOR_CHIBI_FRAMES,
     loopStartIndex: 0, // Loop 1-12
     hoverGlow: "group-hover:drop-shadow-[0_14px_26px_rgba(50,232,117,0.5)]",
+    inviteAccent: "border-[#32e875]/80 text-[#32e875]",
+    inviteGlow: "shadow-[0_6px_18px_rgba(50,232,117,0.35)]",
   },
   realme: {
     frames: REALME_CHIBI_FRAMES,
     loopStartIndex: 5, // Play 1-5 once, loop 6-12
     hoverGlow: "group-hover:drop-shadow-[0_14px_26px_rgba(176,38,255,0.55)]",
+    inviteAccent: "border-[#c084fc]/80 text-[#c084fc]",
+    inviteGlow: "shadow-[0_6px_18px_rgba(176,38,255,0.4)]",
   },
 };
 
@@ -75,6 +83,63 @@ export default function FloatingControls() {
   } = useTheme();
 
   const [hoveredChibi, setHoveredChibi] = useState<ThemeId | null>(null);
+  const [atEndOfTheme, setAtEndOfTheme] = useState(false);
+
+  // Detect when the user reaches the final layout (#contact / Footer) in ANY theme
+  useEffect(() => {
+    setAtEndOfTheme(false);
+    if (!hasEntered) return;
+
+    const handleWalkChange = (e: Event) => {
+      const custom = e as CustomEvent<string | { id?: string }>;
+      const id =
+        typeof custom.detail === "string" ? custom.detail : custom.detail?.id;
+      if (id) {
+        setAtEndOfTheme(id === "contact");
+      }
+    };
+
+    window.addEventListener("exterior-chamber-change", handleWalkChange);
+    window.addEventListener("creator-node-change", handleWalkChange);
+
+    // For vertical scroll mode (Theme 3 on desktop & all themes on mobile)
+    const isVerticalMode =
+      theme === "realme" ||
+      (typeof window !== "undefined" && window.innerWidth < 768);
+
+    let observer: IntersectionObserver | null = null;
+    const handleScroll = () => {
+      if (!isVerticalMode) return;
+      const nearBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 180;
+      setAtEndOfTheme(nearBottom);
+    };
+
+    if (isVerticalMode) {
+      const footerEl = document.getElementById("contact");
+      if (footerEl) {
+        observer = new IntersectionObserver(
+          (entries) => {
+            if (entries[0]) {
+              setAtEndOfTheme(entries[0].isIntersecting);
+            }
+          },
+          { threshold: 0.2 }
+        );
+        observer.observe(footerEl);
+      }
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      handleScroll();
+    }
+
+    return () => {
+      window.removeEventListener("exterior-chamber-change", handleWalkChange);
+      window.removeEventListener("creator-node-change", handleWalkChange);
+      window.removeEventListener("scroll", handleScroll);
+      if (observer) observer.disconnect();
+    };
+  }, [theme, hasEntered]);
 
   if (!hasEntered) return null;
 
@@ -141,6 +206,42 @@ export default function FloatingControls() {
               }
               className="relative flex flex-col items-center"
             >
+              {/* End-of-Theme "Come in" Speech Bubble for the 2 non-owner Chibis */}
+              <AnimatePresence>
+                {atEndOfTheme && !isActive && !isHovered && (
+                  <motion.button
+                    type="button"
+                    onClick={() => switchTheme(id)}
+                    initial={{ opacity: 0, y: 10, scale: 0.85 }}
+                    animate={{
+                      opacity: 1,
+                      y: [0, -4, 0],
+                      scale: 1,
+                    }}
+                    exit={{ opacity: 0, y: 6, scale: 0.88 }}
+                    transition={{
+                      opacity: { duration: 0.25 },
+                      scale: { duration: 0.25 },
+                      y: {
+                        duration: 2.2,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: positionIdx * 0.35,
+                      },
+                    }}
+                    className={`absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 z-40 whitespace-nowrap cursor-pointer px-3 py-1 rounded-2xl theme-glass border ${cfg.inviteAccent} ${cfg.inviteGlow} font-mono text-[10px] sm:text-[11px] font-bold tracking-wide flex items-center gap-1 hover:scale-105 transition-transform`}
+                  >
+                    <span>Come in</span>
+                    <span>→</span>
+                    {/* Speech bubble tail */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute top-full left-1/2 -translate-x-1/2 -mt-[4px] w-2 h-2 rotate-45 bg-[var(--bg-elevated)] border-r border-b ${cfg.inviteAccent}`}
+                    />
+                  </motion.button>
+                )}
+              </AnimatePresence>
+
               {/* Minimal Hover-Only Pill above this Chibi: ONLY I / II / III + Language */}
               <AnimatePresence>
                 {isHovered && (
