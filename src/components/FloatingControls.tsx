@@ -250,7 +250,7 @@ export default function FloatingControls() {
             <ChibiSprite
               frames={CREATOR_IN_EXTERIOR_FRAMES}
               alt="The Creator Chibi (Theme 1 Outfit)"
-              fps={9}
+              fps={4}
               className="w-24 h-24 sm:w-32 sm:h-32 object-contain drop-shadow-[0_10px_22px_rgba(92,70,42,0.3)] group-hover:drop-shadow-[0_14px_28px_rgba(50,232,117,0.45)] transition-all"
             />
           </motion.button>
