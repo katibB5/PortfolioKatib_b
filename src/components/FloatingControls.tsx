@@ -206,52 +206,55 @@ export default function FloatingControls() {
               }
               className="relative flex flex-col items-center"
             >
-              {/* End-of-Theme "Come in" Speech Bubble for the 2 non-owner Chibis */}
-              <AnimatePresence>
-                {atEndOfTheme && !isActive && !isHovered && (
-                  <motion.button
-                    type="button"
-                    onClick={() => switchTheme(id)}
-                    initial={{ opacity: 0, y: 10, scale: 0.85 }}
-                    animate={{
-                      opacity: 1,
-                      y: [0, -4, 0],
-                      scale: 1,
-                    }}
-                    exit={{ opacity: 0, y: 6, scale: 0.88 }}
-                    transition={{
-                      opacity: { duration: 0.25 },
-                      scale: { duration: 0.25 },
-                      y: {
-                        duration: 2.2,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                        delay: positionIdx * 0.35,
-                      },
-                    }}
-                    className={`absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 z-40 whitespace-nowrap cursor-pointer px-3 py-1 rounded-2xl theme-glass border ${cfg.inviteAccent} ${cfg.inviteGlow} font-mono text-[10px] sm:text-[11px] font-bold tracking-wide flex items-center gap-1 hover:scale-105 transition-transform`}
-                  >
-                    <span>Come in</span>
-                    <span>→</span>
-                    {/* Speech bubble tail */}
-                    <span
-                      aria-hidden="true"
-                      className={`absolute top-full left-1/2 -translate-x-1/2 -mt-[4px] w-2 h-2 rotate-45 bg-[var(--bg-elevated)] border-r border-b ${cfg.inviteAccent}`}
-                    />
-                  </motion.button>
-                )}
-              </AnimatePresence>
+              {/* End-of-Theme "Come in" Speech Bubble centered directly above each non-owner Chibi */}
+              <div className="absolute bottom-full mb-1.5 left-1/2 -translate-x-1/2 z-40">
+                <AnimatePresence>
+                  {atEndOfTheme && !isActive && !isHovered && (
+                    <motion.button
+                      type="button"
+                      onClick={() => switchTheme(id)}
+                      initial={{ opacity: 0, y: 10, scale: 0.85 }}
+                      animate={{
+                        opacity: 1,
+                        y: [0, -4, 0],
+                        scale: 1,
+                      }}
+                      exit={{ opacity: 0, y: 6, scale: 0.88 }}
+                      transition={{
+                        opacity: { duration: 0.25 },
+                        scale: { duration: 0.25 },
+                        y: {
+                          duration: 2.2,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                          delay: positionIdx * 0.35,
+                        },
+                      }}
+                      className={`relative whitespace-nowrap cursor-pointer px-3 py-1 rounded-2xl theme-glass border ${cfg.inviteAccent} ${cfg.inviteGlow} font-mono text-[10px] sm:text-[11px] font-bold tracking-wide flex items-center gap-1 hover:scale-105 transition-transform`}
+                    >
+                      <span>Come in</span>
+                      <span>→</span>
+                      {/* Speech bubble tail */}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute top-full left-1/2 -translate-x-1/2 -mt-[4px] w-2 h-2 rotate-45 bg-[var(--bg-elevated)] border-r border-b ${cfg.inviteAccent}`}
+                      />
+                    </motion.button>
+                  )}
+                </AnimatePresence>
+              </div>
 
-              {/* Minimal Hover-Only Pill above this Chibi: ONLY I / II / III + Language */}
-              <AnimatePresence>
-                {isHovered && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 6, scale: 0.94 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 4, scale: 0.94 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute bottom-full pb-2 left-1/2 -translate-x-1/2 z-50 whitespace-nowrap"
-                  >
+              {/* Minimal Hover-Only Pill centered directly above this Chibi: ONLY I / II / III + Language */}
+              <div className="absolute bottom-full pb-2 left-1/2 -translate-x-1/2 z-50">
+                <AnimatePresence>
+                  {isHovered && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6, scale: 0.94 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 4, scale: 0.94 }}
+                      transition={{ duration: 0.15 }}
+                      className="whitespace-nowrap"
+                    >
                     <div className="theme-glass rounded-full px-3 py-1.5 border border-[var(--border-strong)] shadow-xl flex items-center gap-2">
                       <span className="font-display font-bold text-xs text-[var(--text-primary)]">
                         {meta.shortCode}
@@ -301,6 +304,7 @@ export default function FloatingControls() {
                   </motion.div>
                 )}
               </AnimatePresence>
+              </div>
 
               {/* Clickable Animated Chibi Character */}
               <motion.button
