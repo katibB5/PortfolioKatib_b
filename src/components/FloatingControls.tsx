@@ -15,6 +15,12 @@ const CREATOR_IN_EXTERIOR_FRAMES = Array.from(
     `/images/chibi/creator-in-exterior/frame-${String(i + 1).padStart(2, "0")}.png`
 );
 
+const REALME_IN_EXTERIOR_FRAMES = Array.from(
+  { length: 12 },
+  (_, i) =>
+    `/images/chibi/realme-in-exterior/frame-${String(i + 1).padStart(2, "0")}.png`
+);
+
 export default function FloatingControls() {
   const {
     theme,
@@ -36,8 +42,35 @@ export default function FloatingControls() {
 
   return (
     <>
-      {/* CORNER AUDIO MUTE/UNMUTE PLACEHOLDER (Bottom-Left) */}
-      <div className="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40">
+      {/* BOTTOM-LEFT: THEME 3 CHIBI (on Theme 1) + AUDIO MUTE/UNMUTE PLACEHOLDER */}
+      <div className="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40 flex flex-col items-start gap-2">
+        {/* ANIMATED THEME 3 CHIBI ON THEME 1: Plays frames 1-4 once, loops 5-12 — clicking enters Theme 3! */}
+        {theme === "exterior" && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 16, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            whileHover={{ scale: 1.08, y: -4 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            onClick={() => switchTheme("realme")}
+            aria-label="Enter Theme 3: The Real Me"
+            title="Click to enter Theme III: The Real Me"
+            className="group relative flex flex-col items-center focus:outline-none cursor-pointer -mb-1"
+          >
+            <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 mb-1 px-2.5 py-1 rounded-full theme-glass border border-[var(--border-strong)] font-mono text-[10px] font-semibold text-[#9333ea] whitespace-nowrap shadow-md">
+              III. The Real Me →
+            </span>
+            <ChibiSprite
+              frames={REALME_IN_EXTERIOR_FRAMES}
+              alt="The Real Me Chibi (Theme 1 Outfit)"
+              fps={4}
+              loopStartIndex={5}
+              className="w-20 h-20 sm:w-32 sm:h-32 object-contain drop-shadow-[0_10px_22px_rgba(68,42,88,0.32)] group-hover:drop-shadow-[0_14px_28px_rgba(176,38,255,0.48)] transition-all"
+            />
+          </motion.button>
+        )}
+
         <button
           type="button"
           onClick={toggleMute}
@@ -251,7 +284,7 @@ export default function FloatingControls() {
               frames={CREATOR_IN_EXTERIOR_FRAMES}
               alt="The Creator Chibi (Theme 1 Outfit)"
               fps={4}
-              className="w-24 h-24 sm:w-32 sm:h-32 object-contain drop-shadow-[0_10px_22px_rgba(92,70,42,0.3)] group-hover:drop-shadow-[0_14px_28px_rgba(50,232,117,0.45)] transition-all"
+              className="w-20 h-20 sm:w-32 sm:h-32 object-contain drop-shadow-[0_10px_22px_rgba(92,70,42,0.3)] group-hover:drop-shadow-[0_14px_28px_rgba(50,232,117,0.45)] transition-all"
             />
           </motion.button>
         )}
