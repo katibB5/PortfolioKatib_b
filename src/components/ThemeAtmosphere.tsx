@@ -4,6 +4,15 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useTheme } from "@/context/LanguageContext";
 
+// Deterministic falling black rain streaks for Theme 3 (zero hydration mismatch)
+const BLACK_RAIN_DROPS = Array.from({ length: 34 }, (_, i) => ({
+  left: `${(i * 2.95 + (i % 3) * 1.1) % 100}%`,
+  height: `${48 + (i % 5) * 18}px`,
+  width: i % 4 === 0 ? "2.5px" : "1.8px",
+  duration: `${0.75 + (i % 7) * 0.14}s`,
+  delay: `${-((i * 0.23) % 1.8)}s`,
+}));
+
 /**
  * Fixed background atmosphere layer (z-0, pointer-events-none).
  * NEVER transforms the root page wrapper, keeping all position:fixed modals/navbars safe.
@@ -219,10 +228,10 @@ export default function ThemeAtmosphere() {
     );
   }
 
-  // Theme 3: The Real Me — Dark Purple Theme + Softly Diffused Warm White-Yellow Flashlight ([F] Toggle)
+  // Theme 3: The Real Me — Dark Purple Theme + Punk Graffiti Wall + Falling Black Rain + Soft Flashlight ([F] Toggle)
   return (
     <>
-      {/* Softly diffused background texture revealed when flashlight is ON */}
+      {/* Graffiti Wall Decorations (blend cleanly on dark walls & pop when flashlight sweeps across) */}
       <div
         ref={flashlightBgRef}
         aria-hidden="true"
@@ -232,25 +241,79 @@ export default function ThemeAtmosphere() {
             "--my": "45vh",
           } as React.CSSProperties
         }
-        className={`fixed inset-0 pointer-events-none z-0 overflow-hidden transition-opacity duration-300 ${
-          flashlightOn ? "opacity-100" : "opacity-0"
-        }`}
+        className="fixed inset-0 pointer-events-none z-[1] overflow-hidden"
       >
-        <div
-          className="absolute inset-0 realme-flicker"
-          style={{
-            backgroundImage: `
-              radial-gradient(circle 540px at var(--mx) var(--my), rgba(255, 248, 218, 0.2), rgba(255, 232, 158, 0.09) 34%, rgba(176, 38, 255, 0.04) 62%, transparent 100%),
-              repeating-linear-gradient(0deg, rgba(255, 243, 196, 0.04) 0px, rgba(255, 243, 196, 0.04) 1px, transparent 1px, transparent 28px),
-              repeating-linear-gradient(90deg, rgba(176, 38, 255, 0.04) 0px, rgba(176, 38, 255, 0.04) 1px, transparent 1px, transparent 56px),
-              repeating-linear-gradient(-75deg, rgba(255, 238, 173, 0.07) 0px, rgba(255, 238, 173, 0.07) 1px, transparent 1px, transparent 22px)
-            `,
-            WebkitMaskImage:
-              "radial-gradient(circle 520px at var(--mx) var(--my), rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 35%, rgba(0,0,0,0.18) 65%, rgba(0,0,0,0) 100%)",
-            maskImage:
-              "radial-gradient(circle 520px at var(--mx) var(--my), rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 35%, rgba(0,0,0,0.18) 65%, rgba(0,0,0,0) 100%)",
-          }}
+        {/* Subtle always-visible ambient graffiti silhouettes */}
+        <img
+          src="/images/realme-graffiti-1.jpg"
+          alt=""
+          className="absolute -left-10 top-12 w-[360px] sm:w-[500px] opacity-25 mix-blend-screen -rotate-6 select-none"
+          draggable={false}
         />
+        <img
+          src="/images/realme-graffiti-2.jpg"
+          alt=""
+          className="absolute -right-8 bottom-10 w-[340px] sm:w-[460px] opacity-20 invert mix-blend-screen rotate-6 select-none"
+          draggable={false}
+        />
+
+        {/* Flashlight-intensified graffiti & grunge texture layer */}
+        <div
+          className={`absolute inset-0 realme-flicker transition-opacity duration-300 ${
+            flashlightOn ? "opacity-100" : "opacity-0"
+          }`}
+          style={{
+            WebkitMaskImage:
+              "radial-gradient(circle 520px at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 38%, rgba(0,0,0,0.15) 68%, rgba(0,0,0,0) 100%)",
+            maskImage:
+              "radial-gradient(circle 520px at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 38%, rgba(0,0,0,0.15) 68%, rgba(0,0,0,0) 100%)",
+          }}
+        >
+          <img
+            src="/images/realme-graffiti-1.jpg"
+            alt=""
+            className="absolute -left-10 top-12 w-[360px] sm:w-[500px] opacity-70 mix-blend-screen -rotate-6 select-none"
+            draggable={false}
+          />
+          <img
+            src="/images/realme-graffiti-2.jpg"
+            alt=""
+            className="absolute -right-8 bottom-10 w-[340px] sm:w-[460px] opacity-65 invert mix-blend-screen rotate-6 select-none"
+            draggable={false}
+          />
+          <img
+            src="/images/realme-graffiti-1.jpg"
+            alt=""
+            className="hidden md:block absolute right-12 top-24 w-[320px] opacity-45 mix-blend-screen rotate-12 select-none"
+            draggable={false}
+          />
+          <img
+            src="/images/realme-graffiti-2.jpg"
+            alt=""
+            className="hidden md:block absolute left-14 bottom-24 w-[300px] opacity-40 invert mix-blend-screen -rotate-12 select-none"
+            draggable={false}
+          />
+        </div>
+      </div>
+
+      {/* FALLING BLACK INK RAIN LAYER (z-25: falls visibly across cards & illuminated flashlight cone) */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none z-[25] overflow-hidden"
+      >
+        {BLACK_RAIN_DROPS.map((drop, idx) => (
+          <span
+            key={idx}
+            className="black-rain-drop"
+            style={{
+              left: drop.left,
+              height: drop.height,
+              width: drop.width,
+              animationDuration: drop.duration,
+              animationDelay: drop.delay,
+            }}
+          />
+        ))}
       </div>
 
       {/* FOREGROUND DARKNESS VEIL — Ultra-smooth feathered light diffusion (NO hard circle edge) */}

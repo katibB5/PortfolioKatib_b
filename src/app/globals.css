@@ -359,6 +359,42 @@ body {
   animation: neonFlicker 6.5s infinite;
 }
 
+/* Falling Black Ink Rain for Theme 3 */
+@keyframes blackRainFall {
+  0% {
+    transform: translate3d(0, -15vh, 0) skewX(-8deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  88% {
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(-45px, 115vh, 0) skewX(-8deg);
+    opacity: 0;
+  }
+}
+
+.black-rain-drop {
+  position: absolute;
+  top: -12vh;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.88) 45%,
+    rgba(6, 2, 12, 0.98) 85%,
+    rgba(20, 8, 34, 0.95) 100%
+  );
+  box-shadow: 0 0 2px rgba(192, 132, 252, 0.25);
+  border-radius: 9999px;
+  animation-name: blackRainFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
 /* Glossy molten-gold shimmer sweep for Creation Cover title */
 @keyframes goldSheen {
   0% {
