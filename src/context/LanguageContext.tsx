@@ -94,14 +94,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
       setTransition({ from: theme, to: next });
 
-      const swapDelay =
-        theme === "exterior" && (next === "creator" || next === "realme")
-          ? 440
-          : 280;
-      const totalDuration =
-        theme === "exterior" && (next === "creator" || next === "realme")
-          ? 960
-          : 660;
+      const isStoryTransition =
+        theme === "exterior" && (next === "creator" || next === "realme");
+      const swapDelay = isStoryTransition ? 1950 : 280;
+      const totalDuration = isStoryTransition ? 2800 : 660;
 
       midTimerRef.current = setTimeout(() => {
         setThemeState(next);
