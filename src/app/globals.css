@@ -172,26 +172,32 @@ body {
   transition: background-color 0.45s ease;
 }
 
-/* Theme 1: Fresco / Renaissance subtle paper grain + classical column hairline grid */
+/* Theme 1: Fresco / Renaissance plaster depth + pastel sky/blush/gold + classical symmetry grid */
 [data-theme="exterior"] .band-primary {
+  background-color: #faf7f1;
   background-image:
-    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(212, 180, 118, 0.12), transparent 65%),
-    linear-gradient(90deg, rgba(184, 145, 70, 0.04) 1px, transparent 1px);
-  background-size: 100% 100%, 72px 72px;
+    radial-gradient(ellipse 68% 48% at 15% 15%, rgba(206, 224, 242, 0.24), transparent 62%),
+    radial-gradient(ellipse 62% 48% at 85% 85%, rgba(240, 218, 224, 0.22), transparent 62%),
+    linear-gradient(90deg, rgba(184, 145, 70, 0.045) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(184, 145, 70, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 84px 84px, 84px 84px;
 }
 [data-theme="exterior"] .band-secondary {
+  background-color: #f3ede2;
   background-image:
-    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(156, 137, 184, 0.11), transparent 65%),
-    radial-gradient(rgba(184, 145, 70, 0.16) 1px, transparent 1px);
-  background-size: 100% 100%, 28px 28px;
+    radial-gradient(ellipse 64% 52% at 82% 18%, rgba(206, 224, 242, 0.22), transparent 64%),
+    radial-gradient(ellipse 60% 50% at 18% 82%, rgba(235, 213, 178, 0.28), transparent 65%),
+    radial-gradient(rgba(184, 145, 70, 0.17) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
 }
 [data-theme="exterior"] .hero-shell {
-  background-color: #faf7f2;
+  background-color: #faf7f1;
   background-image:
     radial-gradient(ellipse 75% 55% at 50% 25%, rgba(232, 213, 178, 0.35), transparent 70%),
-    radial-gradient(ellipse 50% 45% at 82% 75%, rgba(196, 181, 214, 0.25), transparent 65%),
+    radial-gradient(ellipse 55% 48% at 82% 75%, rgba(206, 224, 242, 0.28), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 18% 72%, rgba(240, 218, 224, 0.24), transparent 65%),
     radial-gradient(rgba(184, 145, 70, 0.16) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 30px 30px;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 30px 30px;
 }
 
 /* Theme 2: Surrealism / Scribble / Lush Green Garden + Dark Shadows */
@@ -271,9 +277,24 @@ body {
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Theme 1: Classical sharper corners & double-line gold feel */
+/* Theme 1: Classical Neoclassical plaque double-line gold framing & diamond divider */
 [data-theme="exterior"] .theme-card {
-  border-radius: 1.25rem;
+  border-radius: 1.15rem;
+  outline: 1px solid rgba(184, 145, 70, 0.16);
+  outline-offset: -7px;
+}
+
+[data-theme="exterior"] .theme-divider::after {
+  content: "◆";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 9px;
+  color: rgba(184, 145, 70, 0.65);
+  background: var(--bg-primary);
+  padding: 0 10px;
+  letter-spacing: 0;
 }
 
 /* Theme 2: Raw scribble/hand-drawn border + eerie spirit whisper hover */

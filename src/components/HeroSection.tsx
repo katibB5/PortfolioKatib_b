@@ -60,8 +60,18 @@ export default function HeroSection({}: HeroSectionProps) {
                 }}
               />
 
-              {/* Outer ring */}
-              <div className="absolute -inset-3 rounded-full border border-dashed border-[var(--border-strong)] animate-[spin_28s_linear_infinite]" />
+              {/* Outer ring / Neoclassical Arch Niche for Theme 1 */}
+              {theme === "exterior" ? (
+                <>
+                  <div className="pointer-events-none absolute -inset-4 rounded-t-full rounded-b-[2.5rem] border border-[#b89146]/45" />
+                  <div className="pointer-events-none absolute -inset-7 rounded-t-full rounded-b-[3rem] border border-dashed border-[#b89146]/25" />
+                  <div className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 font-display text-xs tracking-[0.35em] text-[#b89146]/80">
+                    ✦
+                  </div>
+                </>
+              ) : (
+                <div className="absolute -inset-3 rounded-full border border-dashed border-[var(--border-strong)] animate-[spin_28s_linear_infinite]" />
+              )}
 
               {/* Avatar Frame */}
               <div

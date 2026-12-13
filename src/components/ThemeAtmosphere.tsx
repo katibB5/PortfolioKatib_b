@@ -117,17 +117,147 @@ export default function ThemeAtmosphere() {
         aria-hidden="true"
         className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
       >
+        {/* Soft Pastel Fresco Sky & Blush Washes ("Pure yet Distant") */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `
+              radial-gradient(ellipse 68% 48% at 18% 12%, rgba(204, 223, 242, 0.34), transparent 65%),
+              radial-gradient(ellipse 62% 46% at 84% 18%, rgba(240, 217, 224, 0.28), transparent 64%),
+              radial-gradient(ellipse 70% 52% at 50% 92%, rgba(214, 192, 152, 0.24), transparent 68%)
+            `,
+          }}
+        />
+
+        {/* Cathedral Window Light Shafts (gentle diagonal golden rays) */}
+        <div
+          className="absolute inset-0 opacity-60"
+          style={{
+            backgroundImage: `
+              linear-gradient(122deg, transparent 14%, rgba(255, 250, 236, 0.55) 26%, transparent 38%),
+              linear-gradient(122deg, transparent 54%, rgba(242, 224, 184, 0.32) 63%, transparent 74%)
+            `,
+          }}
+        />
+
+        {/* Theta Breathing Classical Architectural Geometry (Dome, Pediment, Golden Ratio Sightlines) */}
         <motion.div
           style={{ scale: thetaScale }}
           className="w-full h-full relative"
         >
-          {/* Classical Renaissance Arch Framing */}
-          <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[min(92vw,1120px)] h-[85vh] rounded-t-full border border-[#b89146]/15" />
-          <div className="absolute top-16 left-1/2 -translate-x-1/2 w-[min(86vw,1040px)] h-[80vh] rounded-t-full border border-[#8b7b9e]/10" />
-          {/* Soft pastel fresco corner blooms */}
-          <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#e6d5b8]/30 blur-3xl" />
-          <div className="absolute bottom-0 right-0 w-[28rem] h-[28rem] rounded-full bg-[#c4b5d6]/20 blur-3xl" />
+          <svg
+            className="w-full h-full"
+            viewBox="0 0 1440 900"
+            fill="none"
+            preserveAspectRatio="xMidYMid slice"
+          >
+            {/* Central Pantheonic Dome & Double Neoclassical Archway */}
+            <path
+              d="M 210 900 L 210 430 A 510 510 0 0 1 1230 430 L 1230 900"
+              stroke="#b89146"
+              strokeWidth="1"
+              strokeOpacity="0.22"
+            />
+            <path
+              d="M 248 900 L 248 442 A 472 472 0 0 1 1192 442 L 1192 900"
+              stroke="#8b7b9e"
+              strokeWidth="0.9"
+              strokeOpacity="0.18"
+              strokeDasharray="6 6"
+            />
+            {/* Classical Temple Pediment Triangle at Top */}
+            <path
+              d="M 290 145 L 720 42 L 1150 145 Z"
+              stroke="#b89146"
+              strokeWidth="1"
+              strokeOpacity="0.24"
+            />
+            <line
+              x1="260"
+              y1="156"
+              x2="1180"
+              y2="156"
+              stroke="#b89146"
+              strokeWidth="0.9"
+              strokeOpacity="0.2"
+            />
+
+            {/* Golden Ratio Sacred Geometry Circles & Axis Sightlines */}
+            <circle
+              cx="720"
+              cy="450"
+              r="310"
+              stroke="#b89146"
+              strokeWidth="0.8"
+              strokeOpacity="0.16"
+            />
+            <circle
+              cx="720"
+              cy="450"
+              r="192"
+              stroke="#9eb5cc"
+              strokeWidth="0.8"
+              strokeOpacity="0.22"
+              strokeDasharray="4 6"
+            />
+            {/* Vertical & Horizontal Symmetry Sightlines */}
+            <line
+              x1="720"
+              y1="24"
+              x2="720"
+              y2="876"
+              stroke="#b89146"
+              strokeWidth="0.7"
+              strokeOpacity="0.12"
+            />
+            <line
+              x1="90"
+              y1="450"
+              x2="1350"
+              y2="450"
+              stroke="#b89146"
+              strokeWidth="0.7"
+              strokeOpacity="0.1"
+            />
+
+            {/* Left Fluted Neoclassical Pilaster Column */}
+            <g stroke="#b89146" strokeOpacity="0.2" strokeWidth="0.9">
+              <rect x="44" y="88" width="52" height="14" />
+              <line x1="52" y1="102" x2="52" y2="810" />
+              <line x1="63" y1="102" x2="63" y2="810" strokeOpacity="0.13" />
+              <line x1="77" y1="102" x2="77" y2="810" strokeOpacity="0.13" />
+              <line x1="88" y1="102" x2="88" y2="810" />
+              <rect x="42" y="810" width="56" height="14" />
+            </g>
+
+            {/* Right Fluted Neoclassical Pilaster Column */}
+            <g stroke="#b89146" strokeOpacity="0.2" strokeWidth="0.9">
+              <rect x="1344" y="88" width="52" height="14" />
+              <line x1="1352" y1="102" x2="1352" y2="810" />
+              <line x1="1363" y1="102" x2="1363" y2="810" strokeOpacity="0.13" />
+              <line x1="1377" y1="102" x2="1377" y2="810" strokeOpacity="0.13" />
+              <line x1="1388" y1="102" x2="1388" y2="810" />
+              <rect x="1342" y="810" width="56" height="14" />
+            </g>
+          </svg>
         </motion.div>
+
+        {/* Subtle Classical Margin Engravings (Desktop) */}
+        <div className="hidden xl:flex fixed left-5 top-1/2 -translate-y-1/2 flex-col items-center gap-4 font-display text-[10px] tracking-[0.32em] text-[#9b7d45]/55 uppercase">
+          <span className="[writing-mode:vertical-rl] rotate-180">
+            I · FORMA &amp; SYMMETRIA
+          </span>
+          <span className="w-px h-10 bg-[#b89146]/30" />
+          <span className="font-mono text-[9px]">φ 1.618</span>
+        </div>
+
+        <div className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 flex-col items-center gap-4 font-display text-[10px] tracking-[0.32em] text-[#9b7d45]/55 uppercase">
+          <span className="font-mono text-[9px]">MMXXVI</span>
+          <span className="w-px h-10 bg-[#b89146]/30" />
+          <span className="[writing-mode:vertical-rl]">
+            THE EXTERIOR · GALLERY
+          </span>
+        </div>
       </div>
     );
   }
