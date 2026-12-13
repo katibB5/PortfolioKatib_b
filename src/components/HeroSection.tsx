@@ -20,7 +20,23 @@ export default function HeroSection({}: HeroSectionProps) {
       id="hero"
       className="band-secondary relative z-10 min-h-screen flex flex-col justify-center pt-28 pb-20 px-5 sm:px-8 overflow-hidden"
     >
-      <div className="theme-divider absolute top-0 inset-x-0" />
+      {/* Theme 3 (The Real Me) Custom Full-Bleed Hero Background Artwork */}
+      {theme === "realme" && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        >
+          <img
+            src="/images/hero-bg-realme.jpg"
+            alt=""
+            className="w-full h-full object-cover object-center opacity-90"
+            draggable={false}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/20 to-[#030207]" />
+        </div>
+      )}
+
+      <div className="theme-divider absolute top-0 inset-x-0 z-10" />
 
       <div className="relative z-10 max-w-6xl mx-auto w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center w-full">
