@@ -141,79 +141,60 @@ export default function FloatingControls() {
               }
               className="relative flex flex-col items-center"
             >
-              {/* Hover-Only Description Card anchored above this Chibi */}
+              {/* Minimal Hover-Only Pill above this Chibi: ONLY I / II / III + Language */}
               <AnimatePresence>
                 {isHovered && (
                   <motion.div
-                    initial={{ opacity: 0, y: 8, scale: 0.94 }}
+                    initial={{ opacity: 0, y: 6, scale: 0.94 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.94 }}
-                    transition={{ duration: 0.16 }}
-                    className={`absolute bottom-full pb-2 z-50 w-52 ${
-                      id === "exterior"
-                        ? "left-1/2 -translate-x-1/2"
-                        : positionIdx === 2
-                        ? "right-0"
-                        : "left-1/2 -translate-x-1/2"
-                    }`}
+                    exit={{ opacity: 0, y: 4, scale: 0.94 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute bottom-full pb-2 left-1/2 -translate-x-1/2 z-50 whitespace-nowrap"
                   >
-                    <div className="theme-glass rounded-2xl p-3 border border-[var(--border-strong)] shadow-2xl text-left">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-display font-bold text-xs text-[var(--text-primary)] truncate">
-                          {meta.shortCode}. {t(meta.name)}
-                        </span>
-                        {id !== "exterior" && (
-                          <span className="shrink-0 px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-[var(--accent-1-soft)] text-[var(--accent-1)]">
-                            {meta.langBadge}
-                          </span>
-                        )}
-                      </div>
+                    <div className="theme-glass rounded-full px-3 py-1.5 border border-[var(--border-strong)] shadow-xl flex items-center gap-2">
+                      <span className="font-display font-bold text-xs text-[var(--text-primary)]">
+                        {meta.shortCode}
+                      </span>
 
-                      <p className="text-[11px] text-[var(--text-muted)] mt-1 leading-snug">
-                        {t(meta.subtitle)}
-                      </p>
-
-                      {/* Theme 1 EN / TH Language Switcher right next to LANGUAGE text */}
-                      {id === "exterior" && (
-                        <div className="mt-2.5 pt-2 border-t border-[var(--border-subtle)] flex items-center justify-center gap-2">
-                          <span className="font-mono text-[10px] font-semibold text-[var(--text-muted)]">
-                            LANGUAGE
-                          </span>
-                          <div
-                            role="group"
-                            aria-label="Theme 1 Language Toggle"
-                            className="flex items-center rounded-full bg-[var(--bg-primary)]/80 border border-[var(--border-strong)] p-0.5 text-[10px] font-mono"
+                      {id === "exterior" ? (
+                        <div
+                          role="group"
+                          aria-label="Theme 1 Language Toggle"
+                          className="flex items-center rounded-full bg-[var(--bg-primary)]/80 border border-[var(--border-strong)] p-0.5 text-[10px] font-mono"
+                        >
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setExteriorLang("en");
+                            }}
+                            className={`px-2 py-0.5 rounded-full font-bold transition-all ${
+                              theme === "exterior" && exteriorLang === "en"
+                                ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)] shadow-sm"
+                                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                            }`}
                           >
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setExteriorLang("en");
-                              }}
-                              className={`px-2.5 py-0.5 rounded-full font-bold transition-all ${
-                                theme === "exterior" && exteriorLang === "en"
-                                  ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)] shadow-sm"
-                                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                              }`}
-                            >
-                              EN
-                            </button>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setExteriorLang("th");
-                              }}
-                              className={`px-2.5 py-0.5 rounded-full font-bold transition-all ${
-                                theme === "exterior" && exteriorLang === "th"
-                                  ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)] shadow-sm"
-                                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                              }`}
-                            >
-                              TH
-                            </button>
-                          </div>
+                            EN
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setExteriorLang("th");
+                            }}
+                            className={`px-2 py-0.5 rounded-full font-bold transition-all ${
+                              theme === "exterior" && exteriorLang === "th"
+                                ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)] shadow-sm"
+                                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                            }`}
+                          >
+                            TH
+                          </button>
                         </div>
+                      ) : (
+                        <span className="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-[var(--accent-1-soft)] text-[var(--accent-1)]">
+                          {meta.langBadge}
+                        </span>
                       )}
                     </div>
                   </motion.div>
