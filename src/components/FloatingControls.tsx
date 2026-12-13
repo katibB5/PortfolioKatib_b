@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Volume2, VolumeX, Sparkles, X } from "lucide-react";
+import { Volume2, VolumeX, Sparkles, X, Home } from "lucide-react";
 import { ThemeId, useTheme } from "@/context/LanguageContext";
 import { THEME_META } from "@/data/portfolio";
 
@@ -14,6 +14,7 @@ export default function FloatingControls() {
     lang,
     exteriorLang,
     hasEntered,
+    openCover,
     switchTheme,
     setExteriorLang,
     isMuted,
@@ -86,6 +87,29 @@ export default function FloatingControls() {
               </div>
 
               <div className="space-y-2">
+                {/* HOME (Reopen Full-Screen Creation Cover) */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setChibiOpen(false);
+                    openCover();
+                  }}
+                  className="w-full text-left px-3 py-2.5 rounded-2xl transition-all flex items-center justify-between gap-2 border border-[var(--border-subtle)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] text-[var(--text-primary)]"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Home className="w-4 h-4 text-[var(--accent-1)] shrink-0" />
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold truncate">Home</div>
+                      <div className="text-[10px] text-[var(--text-muted)] truncate">
+                        Portfolio Katib · Cover
+                      </div>
+                    </div>
+                  </div>
+                  <span className="shrink-0 px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-[var(--accent-1-soft)] text-[var(--accent-1)]">
+                    COVER
+                  </span>
+                </button>
+
                 {THEMES.map((id) => {
                   const meta = THEME_META[id];
                   const active = theme === id;

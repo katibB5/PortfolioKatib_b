@@ -5,15 +5,17 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ThemeId, useTheme } from "@/context/LanguageContext";
 
 /**
- * One-Time Full-Screen Layered Entry Cover (100vw x 100vh) shown ONLY once on initial load.
- * Uses 3 pixel-aligned 16:9 layers (Background + Adam PNG + God PNG):
- * - Hover/Click Adam (left)  -> ONLY Adam's figure scales up smoothly -> enters Theme 3 (The Real Me)
- * - Hover/Click God (right)  -> ONLY God & Angels scale up smoothly  -> enters Theme 2 (The Creator)
- * - Click small glowing circle between the two fingertips OR mouse scroll -> enters Theme 1 (The Exterior)
- * - Minimal bold classical title: "PORTFOLIO KATIB"
+ * Full-Screen Layered Home / Entry Cover (100vw x 100vh).
+ * Shown on initial load, and accessible anytime via the "Home" button inside the Chibi Switcher.
+ * - After visiting Theme 2 (creator): God transforms into /images/creation-god-awakened.png
+ * - After visiting Theme 3 (realme):  Adam transforms into /images/creation-adam-awakened.png
+ * - Hover/Click Adam (left)  -> Adam scales up -> enters Theme 3 (The Real Me)
+ * - Hover/Click God (right)  -> God scales up  -> enters Theme 2 (The Creator)
+ * - Click glowing fingertip circle OR scroll down -> enters Theme 1 (The Exterior)
  */
 export default function CreationCover() {
-  const { hasEntered, markEntered, switchTheme } = useTheme();
+  const { theme, hasEntered, visitedThemes, markEntered, switchTheme } =
+    useTheme();
   const touchStartY = useRef<number | null>(null);
   const enteredRef = useRef(false);
 
@@ -24,14 +26,42 @@ export default function CreationCover() {
     null
   );
 
+  // Reset interaction locks whenever the Home Cover is opened
+  useEffect(() => {
+    if (!hasEntered) {
+      enteredRef.current = false;
+      setHoveredSide(null);
+      setClickedSide(null);
+    }
+  }, [hasEntered]);
+
+  const adamAwakened = visitedThemes.includes("realme");
+  const godAwakened = visitedThemes.includes("creator");
+
+  const adamSrc = adamAwakened
+    ? "/images/creation-adam-awakened.png"
+    : "/images/creation-adam.png";
+  const godSrc = godAwakened
+    ? "/images/creation-god-awakened.png"
+    : "/images/creation-god.png";
+
   const enterExterior = () => {
     if (enteredRef.current) return;
     enteredRef.current = true;
     setClickedSide("spark");
-    setTimeout(() => {
-      markEntered();
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-    }, 180);
+
+    if (theme !== "exterior") {
+      switchTheme("exterior");
+      setTimeout(() => {
+        markEntered();
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      }, 280);
+    } else {
+      setTimeout(() => {
+        markEntered();
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      }, 180);
+    }
   };
 
   const enterWithPersona = (side: "adam" | "god", target: ThemeId) => {
@@ -39,17 +69,22 @@ export default function CreationCover() {
     enteredRef.current = true;
     setClickedSide(side);
 
-    // Let the selected figure expand dramatically before the theme transition plays
+    // Let the selected figure expand dramatically before entering the theme
     setTimeout(() => {
-      switchTheme(target);
-      setTimeout(() => {
+      if (theme !== target) {
+        switchTheme(target);
+        setTimeout(() => {
+          markEntered();
+          window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        }, 420);
+      } else {
         markEntered();
         window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-      }, 420);
+      }
     }, 280);
   };
 
-  // Lock page scroll while the one-time cover is active;
+  // Lock page scroll while the Home Cover is active;
   // scrolling down enters Theme 1 immediately
   useEffect(() => {
     if (hasEntered) {
@@ -96,7 +131,7 @@ export default function CreationCover() {
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
     };
-  }, [hasEntered]);
+  }, [hasEntered, theme]);
 
   const adamScale =
     clickedSide === "adam" ? 1.16 : hoveredSide === "adam" ? 1.07 : 1;
@@ -110,12 +145,13 @@ export default function CreationCover() {
           id="cover"
           key="creation-cover-layered"
           aria-label="Portfolio Katib"
-          initial={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0, y: "-100%" }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[60] w-screen h-screen overflow-hidden bg-[#d8cfc0] select-none"
         >
-          {/* Mathematically locked 16:9 full-bleed stage so BG + Adam + God + Fingertip Spark stay 100% aligned on every viewport */}
+          {/* Mathematically locked 16:9 full-bleed stage */}
           <div
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
             style={{
@@ -132,15 +168,18 @@ export default function CreationCover() {
               draggable={false}
             />
 
-            {/* LAYER 2: Independent ADAM Cutout (expands smoothly on hover/click) */}
+            {/* LAYER 2: Independent ADAM Cutout (swaps to awakened cyberpunk/lowbrow version after visiting Theme 3) */}
             <motion.img
-              src="/images/creation-adam.png"
+              key={adamSrc}
+              src={adamSrc}
               alt="Adam"
               animate={{
                 scale: adamScale,
                 filter:
                   hoveredSide === "adam" || clickedSide === "adam"
-                    ? "drop-shadow(0 18px 34px rgba(84, 34, 48, 0.42))"
+                    ? adamAwakened
+                      ? "drop-shadow(0 18px 36px rgba(176, 38, 255, 0.48))"
+                      : "drop-shadow(0 18px 34px rgba(84, 34, 48, 0.42))"
                     : "drop-shadow(0 6px 14px rgba(42, 30, 18, 0.16))",
               }}
               transition={{
@@ -152,15 +191,18 @@ export default function CreationCover() {
               draggable={false}
             />
 
-            {/* LAYER 3: Independent GOD & ANGELS Cutout (expands smoothly on hover/click) */}
+            {/* LAYER 3: Independent GOD & ANGELS Cutout (swaps to awakened surrealist version after visiting Theme 2) */}
             <motion.img
-              src="/images/creation-god.png"
+              key={godSrc}
+              src={godSrc}
               alt="God"
               animate={{
                 scale: godScale,
                 filter:
                   hoveredSide === "god" || clickedSide === "god"
-                    ? "drop-shadow(0 20px 36px rgba(24, 66, 38, 0.42))"
+                    ? godAwakened
+                      ? "drop-shadow(0 20px 38px rgba(50, 232, 117, 0.45))"
+                      : "drop-shadow(0 20px 36px rgba(24, 66, 38, 0.42))"
                     : "drop-shadow(0 6px 14px rgba(42, 30, 18, 0.16))",
               }}
               transition={{

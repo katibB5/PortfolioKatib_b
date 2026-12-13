@@ -33,6 +33,7 @@ interface ThemeLanguageContextType {
   isMuted: boolean;
   transition: ThemeTransitionState | null;
   markEntered: () => void;
+  openCover: () => void;
   switchTheme: (next: ThemeId) => void;
   setExteriorLang: (nextLang: ExteriorLang) => void;
   setLang: (lang: Lang) => void;
@@ -157,6 +158,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     setHasEntered(true);
   }, []);
 
+  const openCover = useCallback(() => {
+    setHasEntered(false);
+  }, []);
+
   const toggleMute = useCallback(() => {
     setIsMuted((prev) => !prev);
   }, []);
@@ -182,6 +187,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         isMuted,
         transition,
         markEntered,
+        openCover,
         switchTheme,
         setExteriorLang,
         setLang,
