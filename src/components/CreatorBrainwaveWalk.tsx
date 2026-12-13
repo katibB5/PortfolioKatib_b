@@ -2,7 +2,6 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Lock, Mouse } from "lucide-react";
 import { useTheme } from "@/context/LanguageContext";
 import type { DepthChamber } from "@/components/ExteriorDepthWalk";
 
@@ -412,93 +411,6 @@ function CreatorBrainwaveCanvas({
           );
         })}
       </motion.div>
-
-      {/* Bottom Brainwave Mini-Map & Scroll Status Pill */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => goToNode(activeIndex - 1, true)}
-          disabled={activeIndex === 0}
-          aria-label="Previous wave node"
-          className="w-7 h-7 rounded-full theme-glass border border-[var(--border-strong)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-1)] disabled:opacity-30 transition-all"
-        >
-          <ChevronLeft className="w-3.5 h-3.5" />
-        </button>
-
-        <div className="relative overflow-hidden px-3.5 py-1.5 rounded-full theme-glass border border-[var(--border-strong)] font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--text-secondary)] flex items-center gap-2.5">
-          {/* 1.3s Lock Hold Fill */}
-          {isLocked && (
-            <motion.span
-              key={lockKey}
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: NODE_LOCK_MS / 1000, ease: "linear" }}
-              className="absolute inset-0 origin-left bg-[var(--accent-1)]/15 pointer-events-none"
-            />
-          )}
-
-          {/* Interactive Zigzag Brainwave Mini-Dots */}
-          <div className="relative z-10 flex items-center gap-1.5">
-            {nodes.map((n, idx) => {
-              const isCurrent = idx === activeIndex;
-              const isPeak = idx % 2 === 0;
-              return (
-                <button
-                  key={n.id}
-                  type="button"
-                  onClick={() => goToNode(idx, true)}
-                  title={`${n.labelTh} (${n.ms}ms)`}
-                  className={`w-2 h-2 rounded-full transition-all ${
-                    isPeak ? "-translate-y-0.5" : "translate-y-0.5"
-                  } ${
-                    isCurrent
-                      ? "bg-[#39ff14] scale-125 shadow-[0_0_8px_#39ff14]"
-                      : idx < activeIndex
-                        ? "bg-[#39ff14]/45"
-                        : "bg-white/25 hover:bg-[#39ff14]/70"
-                  }`}
-                />
-              );
-            })}
-          </div>
-
-          <span className="relative z-10 opacity-35">|</span>
-
-          <span className="relative z-10 flex items-center gap-1.5">
-            {canScrollDownInside ? (
-              <>
-                <Mouse className="w-3 h-3 text-[var(--accent-1)]" />
-                <span>เลื่อนเมาส์</span>
-              </>
-            ) : isLocked ? (
-              <>
-                <Lock className="w-2.5 h-2.5 text-[var(--accent-1)]" />
-                <span>{activeNode.labelTh}</span>
-              </>
-            ) : activeIndex < count - 1 ? (
-              <>
-                <Mouse className="w-3 h-3 text-[var(--accent-1)]" />
-                <span>เลื่อนเมาส์</span>
-                <span className="text-[var(--accent-1)]">
-                  {activeIndex % 2 === 0 ? "↘" : "↗"}
-                </span>
-              </>
-            ) : (
-              <span>1000ms</span>
-            )}
-          </span>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => goToNode(activeIndex + 1, true)}
-          disabled={activeIndex === count - 1}
-          aria-label="Next wave node"
-          className="w-7 h-7 rounded-full theme-glass border border-[var(--border-strong)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-1)] disabled:opacity-30 transition-all"
-        >
-          <ChevronRight className="w-3.5 h-3.5" />
-        </button>
-      </div>
     </div>
   );
 }
