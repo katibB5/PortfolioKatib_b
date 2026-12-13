@@ -567,3 +567,18 @@ body {
 .exterior-chamber .theme-divider {
   display: none;
 }
+
+/* Subtle classical gold scrollbar inside tall Theme 1 chambers (e.g. Projects) */
+.exterior-chamber-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.exterior-chamber-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.exterior-chamber-scroll::-webkit-scrollbar-thumb {
+  background: rgba(176, 141, 87, 0.35);
+  border-radius: 9999px;
+}
+.exterior-chamber-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(176, 141, 87, 0.65);
+}

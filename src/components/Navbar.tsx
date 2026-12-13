@@ -21,6 +21,7 @@ const NAV_ITEMS = [
 export default function Navbar({ onOpenCommand }: NavbarProps) {
   const { theme, hasEntered, openCover, t } = useTheme();
   const [activeSection, setActiveSection] = useState<string>("hero");
+  const [exteriorProgress, setExteriorProgress] = useState<number | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -33,6 +34,9 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
   const showNavbar = hasEntered;
 
   useEffect(() => {
+    if (theme !== "exterior") {
+      setExteriorProgress(null);
+    }
     const sectionIds = ["hero", ...NAV_ITEMS.map((item) => item.id)];
     const observer = new IntersectionObserver(
       (entries) => {
@@ -52,9 +56,16 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
     });
 
     const handleChamberChange = (e: Event) => {
-      const custom = e as CustomEvent<string>;
-      if (custom.detail) {
+      const custom = e as CustomEvent<
+        string | { id: string; progress?: number }
+      >;
+      if (typeof custom.detail === "string") {
         setActiveSection(custom.detail);
+      } else if (custom.detail?.id) {
+        setActiveSection(custom.detail.id);
+        if (typeof custom.detail.progress === "number") {
+          setExteriorProgress(custom.detail.progress);
+        }
       }
     };
     window.addEventListener("exterior-chamber-change", handleChamberChange);
@@ -80,9 +91,18 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
       {/* Top Scroll Progress Bar (Theta wave motion on Theme 1) */}
       <motion.div
         style={{
-          scaleX,
+          scaleX:
+            theme === "exterior" && exteriorProgress !== null
+              ? undefined
+              : scaleX,
           backgroundImage: "var(--gradient-progress)",
         }}
+        animate={
+          theme === "exterior" && exteriorProgress !== null
+            ? { scaleX: Math.max(0.06, exteriorProgress) }
+            : undefined
+        }
+        transition={{ duration: 0.5, ease: "easeOut" }}
         className={`fixed top-0 left-0 right-0 h-[3.5px] origin-left z-50 transition-opacity duration-300 ${
           showNavbar ? "opacity-100" : "opacity-0"
         } ${theme === "exterior" ? "progress-theta-wave" : ""}`}
