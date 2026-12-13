@@ -5,8 +5,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Volume2, VolumeX, Sparkles, X, Home } from "lucide-react";
 import { ThemeId, useTheme } from "@/context/LanguageContext";
 import { THEME_META } from "@/data/portfolio";
+import ChibiSprite from "@/components/ChibiSprite";
 
 const THEMES: ThemeId[] = ["exterior", "creator", "realme"];
+
+const CREATOR_IN_EXTERIOR_FRAMES = Array.from(
+  { length: 12 },
+  (_, i) =>
+    `/images/chibi/creator-in-exterior/frame-${String(i + 1).padStart(2, "0")}.png`
+);
 
 export default function FloatingControls() {
   const {
@@ -222,7 +229,34 @@ export default function FloatingControls() {
           )}
         </AnimatePresence>
 
-        {/* Chibi Wireframe Blocking Trigger Button */}
+        {/* ANIMATED CHIBI CHARACTER ON THEME 1: Theme 2's Chibi in Theme 1 outfit — clicking enters Theme 2 immediately! */}
+        {theme === "exterior" && !chibiOpen && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 16, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            whileHover={{ scale: 1.08, y: -4 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            onClick={() => switchTheme("creator")}
+            aria-label="Enter Theme 2: The Creator"
+            title="Click to enter Theme II: The Creator"
+            className="group relative flex flex-col items-center focus:outline-none cursor-pointer -mb-1"
+          >
+            {/* Hover speech pill */}
+            <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 mb-1 px-2.5 py-1 rounded-full theme-glass border border-[var(--border-strong)] font-mono text-[10px] font-semibold text-[var(--accent-1)] whitespace-nowrap shadow-md">
+              II. The Creator →
+            </span>
+            <ChibiSprite
+              frames={CREATOR_IN_EXTERIOR_FRAMES}
+              alt="The Creator Chibi (Theme 1 Outfit)"
+              fps={9}
+              className="w-24 h-24 sm:w-32 sm:h-32 object-contain drop-shadow-[0_10px_22px_rgba(92,70,42,0.3)] group-hover:drop-shadow-[0_14px_28px_rgba(50,232,117,0.45)] transition-all"
+            />
+          </motion.button>
+        )}
+
+        {/* Chibi Theme & Language Menu Trigger Button */}
         <motion.button
           type="button"
           whileHover={{ scale: 1.05, y: -2 }}
