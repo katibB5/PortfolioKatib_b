@@ -189,7 +189,7 @@ export const SITE_PROFILE = {
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/katib_b_", key: "instagram" },
     { label: "ArtStation", href: "https://www.artstation.com/polarisstrange5", key: "artstation" },
-    { label: "Ploomming", href: "/plooming", key: "plooming" },
+    { label: "Ploomming", href: "https://ploomming.vercel.app", key: "plooming" },
     { label: "GitHub", href: "https://github.com/katibB5", key: "github" },
     { label: "Email", href: "mailto:katibpbk@gmail.com", key: "email" },
   ],
