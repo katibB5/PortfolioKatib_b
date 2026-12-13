@@ -416,6 +416,54 @@ body {
   will-change: transform, opacity;
 }
 
+/* Theme 2: Racing Electric Neural Impulses (1,000ms Beta -> Gamma) */
+@keyframes synapseImpulse {
+  0% {
+    stroke-dashoffset: 480;
+    opacity: 0.15;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.2;
+  }
+}
+
+@keyframes neuronFlash {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+}
+
+.synapse-pulse {
+  stroke-dasharray: 42 438;
+  animation: synapseImpulse 2.2s linear infinite;
+}
+
+.synapse-pulse-fast {
+  stroke-dasharray: 32 448;
+  animation: synapseImpulse 1.0s linear infinite;
+}
+
+.neuron-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neuronFlash 1.8s ease-in-out infinite;
+}
+
+.neuron-node-gamma {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neuronFlash 0.65s ease-in-out infinite;
+}
+
 /* Glossy molten-gold shimmer sweep for Creation Cover title */
 @keyframes goldSheen {
   0% {

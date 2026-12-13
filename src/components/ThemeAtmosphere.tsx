@@ -32,16 +32,18 @@ export default function ThemeAtmosphere() {
     [0, -14, 10, -22, 16]
   );
 
-  // Track deep-scroll Gamma zone for Theme 2 (bottom 40% of page)
-  const [isGammaZone, setIsGammaZone] = useState(false);
+  // Track live 0..1000ms brainwave scroll timeline & Gamma zone for Theme 2
+  const [msElapsed, setMsElapsed] = useState(0);
+  const isGammaZone = msElapsed >= 600;
 
   useEffect(() => {
     if (theme !== "creator") {
-      setIsGammaZone(false);
+      setMsElapsed(0);
       return;
     }
+    setMsElapsed(Math.round(scrollYProgress.get() * 1000));
     const unsub = scrollYProgress.on("change", (latest) => {
-      setIsGammaZone(latest > 0.58);
+      setMsElapsed(Math.max(0, Math.min(1000, Math.round(latest * 1000))));
     });
     return () => unsub();
   }, [theme, scrollYProgress]);
@@ -263,96 +265,194 @@ export default function ThemeAtmosphere() {
   }
 
   if (theme === "creator") {
+    const phaseLabel =
+      msElapsed < 250
+        ? "BETA · DECONSTRUCT"
+        : msElapsed < 550
+        ? "BETA · SYNAPSE LINK"
+        : msElapsed < 800
+        ? "HIGH BETA · DISTORT"
+        : "GAMMA · HYPER-SYNTHESIS";
+
+    const pulseClass = isGammaZone ? "synapse-pulse-fast" : "synapse-pulse";
+    const nodeClass = isGammaZone ? "neuron-node-gamma" : "neuron-node";
+
     return (
       <div
         aria-hidden="true"
         className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
       >
-        {/* Top-Center Lunar Eclipse Backdrop */}
+        {/* Top-Center Lunar Eclipse + Downward Moonlight Cone */}
+        <div
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-[520px] h-[420px] opacity-40"
+          style={{
+            background:
+              "conic-gradient(from 155deg at 50% 8%, transparent 0deg, rgba(50, 232, 117, 0.22) 22deg, rgba(201, 242, 107, 0.14) 30deg, transparent 52deg)",
+          }}
+        />
+
         <motion.div
           animate={{
             scale: isGammaZone ? [1, 1.07, 0.98, 1.05, 1] : [1, 1.03, 1],
-          }}
-          transition={{
-            duration: isGammaZone ? 0.55 : 1.0,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center"
-        >
-          {/* Outer emerald eclipse corona */}
-          <div className="absolute inset-0 rounded-full bg-gradient-to-b from-[#32e875]/35 via-[#15803d]/20 to-transparent blur-2xl" />
-          <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#040a06] border-2 border-[#32e875]/65 shadow-[0_0_55px_rgba(50,232,117,0.48),inset_0_0_24px_rgba(201,242,107,0.22)]">
-            {/* Crescent eclipse sliver */}
-            <div className="absolute -inset-1 rounded-full border border-dashed border-[#c9f26b]/45 animate-[spin_22s_linear_infinite]" />
-          </div>
-        </motion.div>
-
-        {/* Beta -> Gamma Brainwave Oscillating Scribble Garden Layer */}
-        <motion.div
-          style={{ y: creatorWaveY }}
-          animate={{
-            y: isGammaZone ? [0, -7, 6, -4, 0] : [0, -5, 4, 0],
-            opacity: isGammaZone ? [0.55, 0.85, 0.55] : [0.38, 0.58, 0.38],
           }}
           transition={{
             duration: isGammaZone ? 0.45 : 1.0,
             repeat: Infinity,
             ease: "easeInOut",
           }}
+          className="absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center"
+        >
+          <div className="absolute inset-0 rounded-full bg-gradient-to-b from-[#32e875]/40 via-[#15803d]/20 to-transparent blur-2xl" />
+          <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-[#040a06] border-2 border-[#32e875]/70 shadow-[0_0_58px_rgba(50,232,117,0.52),inset_0_0_24px_rgba(201,242,107,0.25)]">
+            <div className="absolute -inset-1.5 rounded-full border border-dashed border-[#c9f26b]/50 animate-[spin_20s_linear_infinite]" />
+          </div>
+        </motion.div>
+
+        {/* Beta -> Gamma Oscillating Neural Synapse Network + Electric Action Potentials */}
+        <motion.div
+          style={{ y: creatorWaveY }}
+          animate={{
+            y: isGammaZone ? [0, -6, 5, -3, 0] : [0, -4, 3, 0],
+          }}
+          transition={{
+            duration: isGammaZone ? 0.42 : 1.0,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
           className="absolute inset-0"
         >
-          {/* Raw scribble SVG accents + fragmented puzzle corners */}
           <svg
-            className="w-full h-full opacity-35"
+            className="w-full h-full opacity-70"
             viewBox="0 0 1440 900"
             fill="none"
-            preserveAspectRatio="none"
+            preserveAspectRatio="xMidYMid slice"
           >
-            <path
-              d="M-20 220 Q 180 140, 320 240 T 680 190 T 1060 260 T 1460 180"
-              stroke="#32e875"
-              strokeWidth="1.5"
-              strokeDasharray="6 10"
-            />
-            <path
-              d="M-20 680 Q 240 610, 440 720 T 880 650 T 1240 740 T 1460 660"
-              stroke="#c9f26b"
-              strokeWidth="1.2"
-              strokeDasharray="4 12"
-            />
-            {/* Botanical vine / ghost-mist rings */}
-            <circle
-              cx="140"
-              cy="460"
-              r="72"
-              stroke="#32e875"
-              strokeWidth="1"
-              strokeDasharray="3 9"
-            />
-            <circle
-              cx="1310"
-              cy="420"
-              r="95"
-              stroke="#22c55e"
-              strokeWidth="1"
-              strokeDasharray="8 8"
-            />
+            {/* Base Neural Axon & Dendrite Tree (static dim scribble fibers) */}
+            <g stroke="#32e875" strokeOpacity="0.22" strokeWidth="1.2">
+              <path d="M 720 110 C 610 180, 440 165, 290 250 C 170 315, 95 280, -20 340" />
+              <path d="M 720 110 C 830 175, 990 155, 1140 245 C 1270 320, 1360 270, 1460 330" />
+              <path d="M 290 250 C 330 390, 210 490, 310 640 C 380 740, 250 820, 140 910" />
+              <path d="M 1140 245 C 1090 385, 1220 510, 1110 650 C 1040 745, 1180 820, 1290 910" />
+              <path d="M 290 250 C 480 340, 620 420, 720 465 C 840 520, 990 420, 1140 245" />
+              <path d="M 310 640 C 510 560, 630 610, 720 465 C 830 630, 960 580, 1110 650" />
+              {/* Raw scribble secondary dendrites */}
+              <path
+                d="M 160 150 Q 240 110, 290 250 T 460 360 M 1280 140 Q 1190 120, 1140 245 T 960 370"
+                stroke="#c9f26b"
+                strokeOpacity="0.18"
+                strokeDasharray="5 7"
+              />
+            </g>
+
+            {/* Racing Electric Impulses along Neural Pathways */}
+            <g strokeWidth="2.2" strokeLinecap="round">
+              <path
+                d="M 720 110 C 610 180, 440 165, 290 250 C 170 315, 95 280, -20 340"
+                stroke="#32e875"
+                className={pulseClass}
+              />
+              <path
+                d="M 720 110 C 830 175, 990 155, 1140 245 C 1270 320, 1360 270, 1460 330"
+                stroke="#c9f26b"
+                className={pulseClass}
+                style={{ animationDelay: "0.4s" }}
+              />
+              <path
+                d="M 290 250 C 480 340, 620 420, 720 465 C 840 520, 990 420, 1140 245"
+                stroke="#32e875"
+                className={pulseClass}
+                style={{ animationDelay: "0.85s" }}
+              />
+              <path
+                d="M 290 250 C 330 390, 210 490, 310 640 C 380 740, 250 820, 140 910"
+                stroke="#7fffb0"
+                className={pulseClass}
+                style={{ animationDelay: "1.15s" }}
+              />
+              <path
+                d="M 1140 245 C 1090 385, 1220 510, 1110 650 C 1040 745, 1180 820, 1290 910"
+                stroke="#c9f26b"
+                className={pulseClass}
+                style={{ animationDelay: "0.65s" }}
+              />
+              <path
+                d="M 310 640 C 510 560, 630 610, 720 465 C 830 630, 960 580, 1110 650"
+                stroke="#32e875"
+                className={pulseClass}
+                style={{ animationDelay: "1.45s" }}
+              />
+            </g>
+
+            {/* Firing Synaptic Junction Nodes */}
+            {[
+              { cx: 290, cy: 250, delay: "0s" },
+              { cx: 1140, cy: 245, delay: "0.35s" },
+              { cx: 720, cy: 465, delay: "0.7s" },
+              { cx: 310, cy: 640, delay: "1.05s" },
+              { cx: 1110, cy: 650, delay: "0.5s" },
+              { cx: 160, cy: 150, delay: "1.2s" },
+              { cx: 1280, cy: 140, delay: "0.85s" },
+            ].map((node, i) => (
+              <g key={i}>
+                <circle
+                  cx={node.cx}
+                  cy={node.cy}
+                  r="12"
+                  stroke="#32e875"
+                  strokeOpacity="0.28"
+                  strokeDasharray="3 4"
+                />
+                <circle
+                  cx={node.cx}
+                  cy={node.cy}
+                  r="4"
+                  fill={i % 2 === 0 ? "#32e875" : "#c9f26b"}
+                  className={nodeClass}
+                  style={{ animationDelay: node.delay }}
+                />
+              </g>
+            ))}
+
+            {/* Fragmented Thought Puzzle Shards (drifting surreal geometry) */}
+            <g stroke="#c9f26b" strokeOpacity="0.24" strokeWidth="1" strokeDasharray="4 4">
+              <polygon points="110,480 155,460 170,515 120,530" />
+              <polygon points="1290,460 1345,445 1355,505 1300,518" />
+              <polygon points="440,120 475,108 485,142 448,150" />
+            </g>
           </svg>
         </motion.div>
 
-        {/* Brainwave telemetry badge (bottom-center subtle HUD) */}
-        <div className="hidden md:flex fixed bottom-5 left-1/2 -translate-x-1/2 items-center gap-2 px-3 py-1 rounded-full bg-[#061009]/80 border border-[#32e875]/30 font-mono text-[10px] tracking-widest text-[#32e875]/80">
+        {/* Live 000ms -> 1,000ms Neural Timeline & Beta/Gamma Oscilloscope HUD */}
+        <div className="hidden md:flex fixed bottom-5 left-1/2 -translate-x-1/2 items-center gap-3 px-4 py-1.5 rounded-full bg-[#061009]/85 backdrop-blur-md border border-[#32e875]/40 shadow-[0_0_24px_rgba(50,232,117,0.18)] font-mono text-[10px] tracking-widest text-[#32e875]">
           <span
-            className={`w-1.5 h-1.5 rounded-full bg-[#32e875] ${
+            className={`w-2 h-2 rounded-full bg-[#32e875] ${
               isGammaZone ? "animate-ping" : "animate-pulse"
             }`}
           />
-          <span>
-            {isGammaZone
-              ? "GAMMA WAVE // HYPER-SYNTHESIS"
-              : "BETA WAVE // 1000ms ANALYSIS"}
+          <span className="font-bold text-[#c9f26b] tabular-nums w-[52px]">
+            {String(msElapsed).padStart(4, "0")}ms
           </span>
+          {/* Mini Live Brainwave Oscilloscope */}
+          <svg
+            width="46"
+            height="14"
+            viewBox="0 0 46 14"
+            fill="none"
+            className="text-[#32e875]"
+          >
+            <path
+              d={
+                isGammaZone
+                  ? "M0 7 L4 2 L8 12 L12 1 L16 13 L20 2 L24 12 L28 1 L32 13 L36 3 L40 11 L46 7"
+                  : "M0 7 Q5 2, 10 7 T20 7 T30 7 T40 7 T46 7"
+              }
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className="text-[#b4d4bd]">{phaseLabel}</span>
         </div>
       </div>
     );

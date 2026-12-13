@@ -25,28 +25,46 @@ export default function ThemeTransitionOverlay() {
           aria-hidden="true"
           className="fixed inset-0 z-[100] pointer-events-none overflow-hidden flex items-center justify-center"
         >
-          {/* THEME 1 -> THEME 2: Light fades -> center convergence -> green energy burst */}
+          {/* THEME 1 -> THEME 2: Neural synapse convergence -> 1,000ms electric brainwave burst */}
           {transition.from === "exterior" && transition.to === "creator" && (
             <>
               <motion.div
                 initial={{ opacity: 0 }}
-                animate={{ opacity: [0, 0.95, 0.95, 0] }}
-                transition={{ duration: 0.95, times: [0, 0.28, 0.65, 1] }}
-                className="absolute inset-0 bg-[#030905]"
+                animate={{ opacity: [0, 0.96, 0.96, 0] }}
+                transition={{ duration: 0.95, times: [0, 0.25, 0.68, 1] }}
+                className="absolute inset-0 bg-[#030a05]"
               />
-              {/* Converging particles / rings */}
-              <motion.div
-                initial={{ scale: 2.8, opacity: 0.15, rotate: 0 }}
-                animate={{ scale: [2.8, 0.25, 0.25], opacity: [0.15, 0.95, 0], rotate: 90 }}
-                transition={{ duration: 0.45, ease: "easeIn" }}
-                className="w-72 h-72 rounded-full border-2 border-dashed border-[#32e875]"
-              />
-              {/* Green energy burst */}
+              {/* Converging neural dendrite web */}
+              <motion.svg
+                viewBox="0 0 400 400"
+                fill="none"
+                initial={{ scale: 2.2, opacity: 0.1, rotate: -12 }}
+                animate={{ scale: [2.2, 0.85, 1.35], opacity: [0.1, 1, 0], rotate: 0 }}
+                transition={{ duration: 0.65, ease: "easeInOut" }}
+                className="relative w-80 h-80"
+              >
+                <path
+                  d="M200 200 C160 150, 90 160, 40 90 M200 200 C240 140, 310 155, 360 85 M200 200 C140 230, 100 285, 35 320 M200 200 C260 235, 300 285, 365 320 M200 200 L200 35 M200 200 L200 365"
+                  stroke="#32e875"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeDasharray="6 6"
+                />
+                <circle
+                  cx="200"
+                  cy="200"
+                  r="42"
+                  stroke="#c9f26b"
+                  strokeWidth="2"
+                  strokeDasharray="5 5"
+                />
+              </motion.svg>
+              {/* Electric 1,000ms green neural burst */}
               <motion.div
                 initial={{ scale: 0.1, opacity: 0 }}
-                animate={{ scale: [0.1, 4.5], opacity: [0, 0.95, 0] }}
+                animate={{ scale: [0.1, 4.6], opacity: [0, 0.95, 0] }}
                 transition={{ delay: 0.36, duration: 0.56, ease: "easeOut" }}
-                className="absolute w-64 h-64 rounded-full bg-radial from-[#32e875] via-[#22c55e]/60 to-transparent blur-xl"
+                className="absolute w-64 h-64 rounded-full blur-xl"
                 style={{
                   background:
                     "radial-gradient(circle, rgba(201,242,107,0.95) 0%, rgba(50,232,117,0.75) 38%, rgba(6,16,9,0) 75%)",
