@@ -43,9 +43,21 @@ export default function ThemeAtmosphere() {
     }
     setMsElapsed(Math.round(scrollYProgress.get() * 1000));
     const unsub = scrollYProgress.on("change", (latest) => {
-      setMsElapsed(Math.max(0, Math.min(1000, Math.round(latest * 1000))));
+      if (window.innerWidth < 768) {
+        setMsElapsed(Math.max(0, Math.min(1000, Math.round(latest * 1000))));
+      }
     });
-    return () => unsub();
+    const handleNodeChange = (e: Event) => {
+      const custom = e as CustomEvent<{ ms?: number }>;
+      if (typeof custom.detail?.ms === "number") {
+        setMsElapsed(custom.detail.ms);
+      }
+    };
+    window.addEventListener("creator-node-change", handleNodeChange);
+    return () => {
+      unsub();
+      window.removeEventListener("creator-node-change", handleNodeChange);
+    };
   }, [theme, scrollYProgress]);
 
   // Theme 3: Flashlight cursor mask position + [F] key toggle (default ON)

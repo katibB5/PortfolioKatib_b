@@ -21,7 +21,7 @@ const NAV_ITEMS = [
 export default function Navbar({ onOpenCommand }: NavbarProps) {
   const { theme, hasEntered, openCover, t } = useTheme();
   const [activeSection, setActiveSection] = useState<string>("hero");
-  const [exteriorProgress, setExteriorProgress] = useState<number | null>(null);
+  const [walkProgress, setWalkProgress] = useState<number | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -34,8 +34,8 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
   const showNavbar = hasEntered;
 
   useEffect(() => {
-    if (theme !== "exterior") {
-      setExteriorProgress(null);
+    if (theme === "realme") {
+      setWalkProgress(null);
     }
     const sectionIds = ["hero", ...NAV_ITEMS.map((item) => item.id)];
     const observer = new IntersectionObserver(
@@ -55,7 +55,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
       if (el) observer.observe(el);
     });
 
-    const handleChamberChange = (e: Event) => {
+    const handleWalkChange = (e: Event) => {
       const custom = e as CustomEvent<
         string | { id: string; progress?: number }
       >;
@@ -64,15 +64,17 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
       } else if (custom.detail?.id) {
         setActiveSection(custom.detail.id);
         if (typeof custom.detail.progress === "number") {
-          setExteriorProgress(custom.detail.progress);
+          setWalkProgress(custom.detail.progress);
         }
       }
     };
-    window.addEventListener("exterior-chamber-change", handleChamberChange);
+    window.addEventListener("exterior-chamber-change", handleWalkChange);
+    window.addEventListener("creator-node-change", handleWalkChange);
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("exterior-chamber-change", handleChamberChange);
+      window.removeEventListener("exterior-chamber-change", handleWalkChange);
+      window.removeEventListener("creator-node-change", handleWalkChange);
     };
   }, [theme]);
 
@@ -80,9 +82,14 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
     e: React.MouseEvent<HTMLAnchorElement>,
     id: string
   ) => {
-    if (theme === "exterior" && typeof window !== "undefined" && window.innerWidth >= 768) {
-      e.preventDefault();
-      window.dispatchEvent(new CustomEvent("exterior-jump-to", { detail: id }));
+    if (typeof window !== "undefined" && window.innerWidth >= 768) {
+      if (theme === "exterior") {
+        e.preventDefault();
+        window.dispatchEvent(new CustomEvent("exterior-jump-to", { detail: id }));
+      } else if (theme === "creator") {
+        e.preventDefault();
+        window.dispatchEvent(new CustomEvent("creator-jump-to", { detail: id }));
+      }
     }
   };
 
@@ -92,14 +99,12 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
       <motion.div
         style={{
           scaleX:
-            theme === "exterior" && exteriorProgress !== null
-              ? undefined
-              : scaleX,
+            theme !== "realme" && walkProgress !== null ? undefined : scaleX,
           backgroundImage: "var(--gradient-progress)",
         }}
         animate={
-          theme === "exterior" && exteriorProgress !== null
-            ? { scaleX: Math.max(0.06, exteriorProgress) }
+          theme !== "realme" && walkProgress !== null
+            ? { scaleX: Math.max(0.06, walkProgress) }
             : undefined
         }
         transition={{ duration: 0.5, ease: "easeOut" }}
