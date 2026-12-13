@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
-import { Search, Menu, X, Globe } from "lucide-react";
+import { Search, Menu, X, Globe, Home } from "lucide-react";
 import { useTheme } from "@/context/LanguageContext";
 import { SITE_PROFILE, THEME_META, UI_LABELS } from "@/data/portfolio";
 
@@ -19,7 +19,7 @@ const NAV_ITEMS = [
 ];
 
 export default function Navbar({ onOpenCommand }: NavbarProps) {
-  const { theme, hasEntered, t } = useTheme();
+  const { theme, hasEntered, openCover, t } = useTheme();
   const [activeSection, setActiveSection] = useState<string>("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -82,16 +82,21 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
             showNavbar ? "pointer-events-auto" : "pointer-events-none"
           } theme-glass rounded-full px-3 py-2 flex items-center gap-1.5 md:gap-2 max-w-5xl w-full md:w-auto justify-between`}
         >
-          {/* Brand -> scrolls to #hero */}
-          <a
-            href="#hero"
+          {/* Brand: [Home Icon] Katib — clicking returns directly to Home Cover */}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              openCover();
+            }}
+            title="Home Cover"
             className="flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-[var(--surface-subtle)] transition-colors group"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-1)] group-hover:scale-125 transition-transform" />
+            <Home className="w-4 h-4 text-[var(--accent-1)] group-hover:scale-110 transition-transform" />
             <span className="font-display font-bold tracking-tight text-[var(--text-primary)] text-sm md:text-base">
               {SITE_PROFILE.nickname}
             </span>
-          </a>
+          </button>
 
           {/* Desktop Links */}
           <div className="hidden lg:flex items-center gap-1">

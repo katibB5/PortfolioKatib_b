@@ -2,75 +2,88 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Volume2, VolumeX, Sparkles, X, Home } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 import { ThemeId, useTheme } from "@/context/LanguageContext";
 import { THEME_META } from "@/data/portfolio";
 import ChibiSprite from "@/components/ChibiSprite";
 
-const THEMES: ThemeId[] = ["exterior", "creator", "realme"];
+const EXTERIOR_CHIBI_FRAMES = Array.from(
+  { length: 12 },
+  (_, i) =>
+    `/images/chibi/exterior-in-exterior/frame-${String(i + 1).padStart(2, "0")}.png`
+);
 
-const CREATOR_IN_EXTERIOR_FRAMES = Array.from(
+const CREATOR_CHIBI_FRAMES = Array.from(
   { length: 12 },
   (_, i) =>
     `/images/chibi/creator-in-exterior/frame-${String(i + 1).padStart(2, "0")}.png`
 );
 
-const REALME_IN_EXTERIOR_FRAMES = Array.from(
+const REALME_CHIBI_FRAMES = Array.from(
   { length: 12 },
   (_, i) =>
     `/images/chibi/realme-in-exterior/frame-${String(i + 1).padStart(2, "0")}.png`
 );
 
+/**
+ * Exact Chibi left-center-right ordering per active theme:
+ * - Theme 1 (exterior): [3 left, 1 center, 2 right]
+ * - Theme 2 (creator):  [1 left, 2 center, 3 right]
+ * - Theme 3 (realme):   [2 left, 3 center, 1 right]
+ */
+const CHIBI_ORDER_BY_THEME: Record<ThemeId, ThemeId[]> = {
+  exterior: ["realme", "exterior", "creator"],
+  creator: ["exterior", "creator", "realme"],
+  realme: ["creator", "realme", "exterior"],
+};
+
+const CHIBI_CONFIG: Record<
+  ThemeId,
+  {
+    frames: string[];
+    loopStartIndex: number;
+    hoverGlow: string;
+  }
+> = {
+  exterior: {
+    frames: EXTERIOR_CHIBI_FRAMES,
+    loopStartIndex: 4, // Play 1-4 once, loop 5-12
+    hoverGlow: "group-hover:drop-shadow-[0_14px_26px_rgba(184,145,70,0.55)]",
+  },
+  creator: {
+    frames: CREATOR_CHIBI_FRAMES,
+    loopStartIndex: 0, // Loop 1-12
+    hoverGlow: "group-hover:drop-shadow-[0_14px_26px_rgba(50,232,117,0.5)]",
+  },
+  realme: {
+    frames: REALME_CHIBI_FRAMES,
+    loopStartIndex: 5, // Play 1-5 once, loop 6-12
+    hoverGlow: "group-hover:drop-shadow-[0_14px_26px_rgba(176,38,255,0.55)]",
+  },
+};
+
 export default function FloatingControls() {
   const {
     theme,
-    lang,
     exteriorLang,
     hasEntered,
-    openCover,
     switchTheme,
     setExteriorLang,
     isMuted,
     toggleMute,
     t,
   } = useTheme();
-  const [chibiOpen, setChibiOpen] = useState(false);
+
+  const [hoveredChibi, setHoveredChibi] = useState<ThemeId | null>(null);
 
   if (!hasEntered) return null;
 
-  const activeLangCode = lang === "en" ? "EN" : lang === "th" ? "TH" : "IS";
+  const orderedChibis = CHIBI_ORDER_BY_THEME[theme];
 
   return (
     <>
-      {/* BOTTOM-LEFT: THEME 3 CHIBI (on Theme 1) + AUDIO MUTE/UNMUTE PLACEHOLDER */}
-      <div className="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40 flex flex-col items-start gap-2">
-        {/* ANIMATED THEME 3 CHIBI ON THEME 1: Plays frames 1-4 once, loops 5-12 — clicking enters Theme 3! */}
-        {theme === "exterior" && (
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, y: 16, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            whileHover={{ scale: 1.08, y: -4 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            onClick={() => switchTheme("realme")}
-            aria-label="Enter Theme 3: The Real Me"
-            title="Click to enter Theme III: The Real Me"
-            className="group relative flex flex-col items-center focus:outline-none cursor-pointer -mb-1"
-          >
-            <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 mb-1 px-2.5 py-1 rounded-full theme-glass border border-[var(--border-strong)] font-mono text-[10px] font-semibold text-[#9333ea] whitespace-nowrap shadow-md">
-              III. The Real Me →
-            </span>
-            <ChibiSprite
-              frames={REALME_IN_EXTERIOR_FRAMES}
-              alt="The Real Me Chibi (Theme 1 Outfit)"
-              fps={4}
-              loopStartIndex={5}
-              className="w-20 h-20 sm:w-32 sm:h-32 object-contain drop-shadow-[0_10px_22px_rgba(68,42,88,0.32)] group-hover:drop-shadow-[0_14px_28px_rgba(176,38,255,0.48)] transition-all"
-            />
-          </motion.button>
-        )}
-
+      {/* CORNER AUDIO MUTE/UNMUTE PLACEHOLDER (Bottom-Left) */}
+      <div className="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40">
         <button
           type="button"
           onClick={toggleMute}
@@ -100,102 +113,82 @@ export default function FloatingControls() {
         </button>
       </div>
 
-      {/* FLOATING CHIBI THEME & LANGUAGE SWITCHER (Bottom-Right) */}
-      <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5">
-        <AnimatePresence>
-          {chibiOpen && (
+      {/* ROTATING 3-CHIBI DOCK (Bottom-Right) — Descriptions appear ONLY on hover over each Chibi */}
+      <div className="fixed bottom-2 right-2 sm:bottom-4 sm:right-5 z-40 flex items-end gap-0.5 sm:gap-1.5">
+        {orderedChibis.map((id, positionIdx) => {
+          const isCenter = positionIdx === 1;
+          const isActive = theme === id;
+          const isHovered = hoveredChibi === id;
+          const meta = THEME_META[id];
+          const cfg = CHIBI_CONFIG[id];
+
+          const handleChibiClick = () => {
+            if (id === "exterior" && theme === "exterior") {
+              // Clicking Theme 1 Chibi while in Theme 1 toggles EN <-> TH
+              setExteriorLang(exteriorLang === "en" ? "th" : "en");
+            } else {
+              switchTheme(id);
+            }
+          };
+
+          return (
             <motion.div
-              initial={{ opacity: 0, y: 12, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.94 }}
-              transition={{ duration: 0.2 }}
-              className="theme-glass rounded-3xl p-3 w-72 max-w-[calc(100vw-2rem)] border border-[var(--border-strong)] shadow-2xl"
+              key={id}
+              layout
+              transition={{ type: "spring", stiffness: 280, damping: 26 }}
+              onMouseEnter={() => setHoveredChibi(id)}
+              onMouseLeave={() =>
+                setHoveredChibi((prev) => (prev === id ? null : prev))
+              }
+              className="relative flex flex-col items-center"
             >
-              <div className="flex items-center justify-between px-2 pb-2 mb-2 border-b border-[var(--border-subtle)]">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--accent-1)] flex items-center gap-1">
-                  <Sparkles className="w-3 h-3" />
-                  THEME & LANGUAGE
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setChibiOpen(false)}
-                  aria-label="Close Chibi Switcher"
-                  className="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
-
-              <div className="space-y-2">
-                {/* HOME (Reopen Full-Screen Creation Cover) */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setChibiOpen(false);
-                    openCover();
-                  }}
-                  className="w-full text-left px-3 py-2.5 rounded-2xl transition-all flex items-center justify-between gap-2 border border-[var(--border-subtle)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] text-[var(--text-primary)]"
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <Home className="w-4 h-4 text-[var(--accent-1)] shrink-0" />
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold truncate">Home</div>
-                      <div className="text-[10px] text-[var(--text-muted)] truncate">
-                        Portfolio Katib · Cover
+              {/* Hover-Only Description Card anchored above this Chibi */}
+              <AnimatePresence>
+                {isHovered && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.94 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.94 }}
+                    transition={{ duration: 0.16 }}
+                    className={`absolute bottom-full pb-2 z-50 w-52 ${
+                      positionIdx === 2
+                        ? "right-0"
+                        : positionIdx === 0
+                        ? "left-0 sm:left-1/2 sm:-translate-x-1/2"
+                        : "left-1/2 -translate-x-1/2"
+                    }`}
+                  >
+                    <div className="theme-glass rounded-2xl p-3 border border-[var(--border-strong)] shadow-2xl text-left">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-display font-bold text-xs text-[var(--text-primary)] truncate">
+                          {meta.shortCode}. {t(meta.name)}
+                        </span>
+                        {id !== "exterior" && (
+                          <span className="shrink-0 px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-[var(--accent-1-soft)] text-[var(--accent-1)]">
+                            {meta.langBadge}
+                          </span>
+                        )}
                       </div>
-                    </div>
-                  </div>
-                  <span className="shrink-0 px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-[var(--accent-1-soft)] text-[var(--accent-1)]">
-                    COVER
-                  </span>
-                </button>
 
-                {THEMES.map((id) => {
-                  const meta = THEME_META[id];
-                  const active = theme === id;
+                      <p className="text-[11px] text-[var(--text-muted)] mt-1 leading-snug">
+                        {t(meta.subtitle)}
+                      </p>
 
-                  // Theme 1 (The Exterior) has 2 selectable languages: EN & TH
-                  if (id === "exterior") {
-                    return (
-                      <div
-                        key={id}
-                        className={`px-3 py-2.5 rounded-2xl transition-all border ${
-                          active
-                            ? "bg-[var(--accent-1-soft)] border-[var(--border-strong)] text-[var(--text-primary)]"
-                            : "border-transparent hover:bg-[var(--surface-subtle)] text-[var(--text-secondary)]"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              switchTheme("exterior");
-                              setChibiOpen(false);
-                            }}
-                            className="text-left min-w-0 flex-1"
-                          >
-                            <div className="text-xs font-bold truncate">
-                              {meta.shortCode}. {t(meta.name)}
-                            </div>
-                            <div className="text-[10px] text-[var(--text-muted)] truncate">
-                              {t(meta.subtitle)}
-                            </div>
-                          </button>
-
-                          {/* EN / TH toggle strictly for Theme 1 */}
-                          <div
-                            role="group"
-                            aria-label="Theme 1 language"
-                            className="shrink-0 flex items-center rounded-full bg-[var(--bg-primary)]/70 border border-[var(--border-subtle)] p-0.5 text-[10px] font-mono"
-                          >
+                      {/* Theme 1 Chibi carries the EN / TH toggle right inside its hover card */}
+                      {id === "exterior" && (
+                        <div className="mt-2 pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
+                          <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                            LANG
+                          </span>
+                          <div className="flex items-center rounded-full bg-[var(--bg-primary)]/70 border border-[var(--border-subtle)] p-0.5 text-[10px] font-mono">
                             <button
                               type="button"
-                              onClick={() => {
+                              onClick={(e) => {
+                                e.stopPropagation();
                                 setExteriorLang("en");
-                                setChibiOpen(false);
                               }}
                               className={`px-2 py-0.5 rounded-full font-bold transition-all ${
-                                active && exteriorLang === "en"
+                                theme === "exterior" && exteriorLang === "en"
                                   ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)]"
                                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                               }`}
@@ -204,12 +197,12 @@ export default function FloatingControls() {
                             </button>
                             <button
                               type="button"
-                              onClick={() => {
+                              onClick={(e) => {
+                                e.stopPropagation();
                                 setExteriorLang("th");
-                                setChibiOpen(false);
                               }}
                               className={`px-2 py-0.5 rounded-full font-bold transition-all ${
-                                active && exteriorLang === "th"
+                                theme === "exterior" && exteriorLang === "th"
                                   ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)]"
                                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                               }`}
@@ -218,155 +211,42 @@ export default function FloatingControls() {
                             </button>
                           </div>
                         </div>
-                      </div>
-                    );
-                  }
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-                  // Theme 2 (TH only) & Theme 3 (IS only)
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => {
-                        switchTheme(id);
-                        setChibiOpen(false);
-                      }}
-                      className={`w-full text-left px-3 py-2.5 rounded-2xl transition-all flex items-center justify-between gap-2 border ${
-                        active
-                          ? "bg-[var(--accent-1-soft)] border-[var(--border-strong)] text-[var(--text-primary)]"
-                          : "border-transparent hover:bg-[var(--surface-subtle)] text-[var(--text-secondary)]"
-                      }`}
-                    >
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold truncate">
-                          {meta.shortCode}. {t(meta.name)}
-                        </div>
-                        <div className="text-[10px] text-[var(--text-muted)] truncate">
-                          {t(meta.subtitle)}
-                        </div>
-                      </div>
-                      <span
-                        className={`shrink-0 px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold ${
-                          active
-                            ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)]"
-                            : "bg-[var(--surface-subtle)] text-[var(--text-muted)]"
-                        }`}
-                      >
-                        {meta.langBadge}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              {/* Clickable Animated Chibi Character */}
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.09, y: -4 }}
+                whileTap={{ scale: 0.94 }}
+                onClick={handleChibiClick}
+                aria-label={`${meta.shortCode}. ${t(meta.name)}`}
+                className="group relative flex flex-col items-center focus:outline-none cursor-pointer"
+              >
+                <ChibiSprite
+                  frames={cfg.frames}
+                  alt={`${meta.name.en} Chibi`}
+                  fps={4}
+                  loopStartIndex={cfg.loopStartIndex}
+                  className={`object-contain transition-all duration-300 ${
+                    cfg.hoverGlow
+                  } ${
+                    isCenter
+                      ? "w-20 h-20 sm:w-28 sm:h-28 opacity-100 drop-shadow-[0_12px_22px_rgba(0,0,0,0.32)]"
+                      : "w-14 h-14 sm:w-20 sm:h-20 opacity-85 hover:opacity-100 drop-shadow-[0_8px_16px_rgba(0,0,0,0.24)]"
+                  }`}
+                />
+                {/* Tiny active indicator dot under the center Chibi */}
+                {isActive && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-1)] -mt-1 shadow-[0_0_8px_var(--accent-1)]" />
+                )}
+              </motion.button>
             </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* ANIMATED CHIBI CHARACTER ON THEME 1: Theme 2's Chibi in Theme 1 outfit — clicking enters Theme 2 immediately! */}
-        {theme === "exterior" && !chibiOpen && (
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, y: 16, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            whileHover={{ scale: 1.08, y: -4 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            onClick={() => switchTheme("creator")}
-            aria-label="Enter Theme 2: The Creator"
-            title="Click to enter Theme II: The Creator"
-            className="group relative flex flex-col items-center focus:outline-none cursor-pointer -mb-1"
-          >
-            {/* Hover speech pill */}
-            <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 mb-1 px-2.5 py-1 rounded-full theme-glass border border-[var(--border-strong)] font-mono text-[10px] font-semibold text-[var(--accent-1)] whitespace-nowrap shadow-md">
-              II. The Creator →
-            </span>
-            <ChibiSprite
-              frames={CREATOR_IN_EXTERIOR_FRAMES}
-              alt="The Creator Chibi (Theme 1 Outfit)"
-              fps={4}
-              className="w-20 h-20 sm:w-32 sm:h-32 object-contain drop-shadow-[0_10px_22px_rgba(92,70,42,0.3)] group-hover:drop-shadow-[0_14px_28px_rgba(50,232,117,0.45)] transition-all"
-            />
-          </motion.button>
-        )}
-
-        {/* Chibi Theme & Language Menu Trigger Button */}
-        <motion.button
-          type="button"
-          whileHover={{ scale: 1.05, y: -2 }}
-          whileTap={{ scale: 0.96 }}
-          onClick={() => setChibiOpen((prev) => !prev)}
-          aria-label="Open Chibi Theme and Language Switcher"
-          className="theme-glass spirit-hover group flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full border border-[var(--border-strong)] shadow-xl"
-        >
-          {/* Chibi Wireframe Avatar Blocking SVG */}
-          <div className="relative w-10 h-10 rounded-full bg-[var(--accent-1-soft)] border border-dashed border-[var(--accent-1)] flex items-center justify-center">
-            <svg
-              viewBox="0 0 40 40"
-              className="w-8 h-8 text-[var(--accent-1)]"
-              fill="none"
-            >
-              <circle
-                cx="20"
-                cy="16"
-                r="9"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeDasharray={theme === "creator" ? "3 2" : undefined}
-              />
-              {theme === "exterior" && (
-                <>
-                  <path
-                    d="M14 6 Q20 2 26 6"
-                    stroke="currentColor"
-                    strokeWidth="1.4"
-                  />
-                  <circle cx="17" cy="16" r="1.2" fill="currentColor" />
-                  <circle cx="23" cy="16" r="1.2" fill="currentColor" />
-                </>
-              )}
-              {theme === "creator" && (
-                <>
-                  <circle
-                    cx="20"
-                    cy="5"
-                    r="2.5"
-                    stroke="currentColor"
-                    strokeWidth="1.3"
-                  />
-                  <path
-                    d="M15.5 16 H18.5 M21.5 16 H24.5"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                  />
-                </>
-              )}
-              {theme === "realme" && (
-                <>
-                  <path
-                    d="M15 14 L18 17 M18 14 L15 17 M22 14 L25 17 M25 14 L22 17"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
-                </>
-              )}
-              <path
-                d="M12 34 C12 27, 28 27, 28 34"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeDasharray="2 2"
-              />
-            </svg>
-          </div>
-
-          <div className="text-left leading-tight">
-            <div className="font-mono text-[9px] uppercase tracking-wider text-[var(--text-muted)]">
-              CHIBI · THEME & LANG
-            </div>
-            <div className="font-display font-bold text-xs text-[var(--text-primary)]">
-              {THEME_META[theme].shortCode}. {activeLangCode}
-            </div>
-          </div>
-        </motion.button>
+          );
+        })}
       </div>
     </>
   );
