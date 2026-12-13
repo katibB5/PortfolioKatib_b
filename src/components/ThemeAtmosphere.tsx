@@ -243,23 +243,6 @@ export default function ThemeAtmosphere() {
             </g>
           </svg>
         </motion.div>
-
-        {/* Subtle Classical Margin Engravings (Desktop) */}
-        <div className="hidden xl:flex fixed left-5 top-1/2 -translate-y-1/2 flex-col items-center gap-4 font-display text-[10px] tracking-[0.32em] text-[#9b7d45]/55 uppercase">
-          <span className="[writing-mode:vertical-rl] rotate-180">
-            I · FORMA &amp; SYMMETRIA
-          </span>
-          <span className="w-px h-10 bg-[#b89146]/30" />
-          <span className="font-mono text-[9px]">φ 1.618</span>
-        </div>
-
-        <div className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 flex-col items-center gap-4 font-display text-[10px] tracking-[0.32em] text-[#9b7d45]/55 uppercase">
-          <span className="font-mono text-[9px]">MMXXVI</span>
-          <span className="w-px h-10 bg-[#b89146]/30" />
-          <span className="[writing-mode:vertical-rl]">
-            THE EXTERIOR · GALLERY
-          </span>
-        </div>
       </div>
     );
   }

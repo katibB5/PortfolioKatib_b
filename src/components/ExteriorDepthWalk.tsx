@@ -8,7 +8,7 @@ import {
   useMotionValue,
   useTransform,
 } from "framer-motion";
-import { ChevronDown, ChevronUp, Lock } from "lucide-react";
+import { ChevronDown, ChevronUp, Lock, Mouse } from "lucide-react";
 import { useTheme } from "@/context/LanguageContext";
 
 export interface DepthChamber {
@@ -531,10 +531,8 @@ function ExteriorDepthCorridor({
           <span className="relative z-10 flex items-center gap-1.5">
             {canScrollDownInside ? (
               <>
-                {lang === "th"
-                  ? "เลื่อนลงดูเนื้อหาด้านล่าง"
-                  : "Scroll down for more"}
-                <span className="text-[var(--accent-1)]">↓</span>
+                <Mouse className="w-3 h-3 text-[var(--accent-1)]" />
+                <span>{lang === "th" ? "เลื่อนเมาส์" : "Scroll"}</span>
               </>
             ) : isLocked ? (
               <>
@@ -545,14 +543,12 @@ function ExteriorDepthCorridor({
               </>
             ) : activeIndex < count - 1 ? (
               <>
-                {lang === "th"
-                  ? "เลื่อนเมาส์เพื่อไปชั้นถัดไป"
-                  : "Scroll to enter next"}
-                <span className="animate-bounce text-[var(--accent-1)]">↓</span>
+                <Mouse className="w-3 h-3 text-[var(--accent-1)]" />
+                <span>{lang === "th" ? "เลื่อนเมาส์" : "Scroll"}</span>
               </>
             ) : (
               <span>
-                {lang === "th" ? "สิ้นสุดโถงแกลเลอรี" : "End of Gallery"}
+                {lang === "th" ? "สิ้นสุด" : "End"}
               </span>
             )}
           </span>
