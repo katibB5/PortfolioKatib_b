@@ -260,24 +260,27 @@ export default function CreationCover() {
                 className="block w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#fffaf0] border-2 border-[#a67c37] shadow-[0_0_20px_rgba(255,248,225,0.95),0_0_38px_rgba(184,134,54,0.85)]"
               />
             </button>
-          </div>
-
-          {/* Glossy, Ornate, Gently Breathing Title: "Portfolio Katib" */}
-          <div className="pointer-events-none fixed top-6 sm:top-9 inset-x-0 z-30 flex justify-center px-4">
-            <motion.h1
-              animate={{
-                scale: [1, 1.045, 1],
-                y: [0, -3, 0],
-              }}
-              transition={{
-                duration: 4.2,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="cover-gold-title font-black text-3xl sm:text-5xl lg:text-6xl tracking-[0.12em] text-center will-change-transform"
+            {/* Glossy, Ornate, Larger Breathing Title positioned in the open sky right above Adam's head */}
+            <div
+              style={{ left: "5%", top: "9%", width: "41%" }}
+              className="pointer-events-none absolute z-30 flex justify-center"
             >
-              Portfolio Katib
-            </motion.h1>
+              <motion.h1
+                animate={{
+                  scale: [1, 1.045, 1],
+                  y: [0, -4, 0],
+                }}
+                transition={{
+                  duration: 4.2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="cover-gold-title font-black text-4xl sm:text-6xl lg:text-[4.8rem] leading-[1.05] tracking-[0.08em] text-center will-change-transform"
+              >
+                <span className="block">Portfolio</span>
+                <span className="block">Katib</span>
+              </motion.h1>
+            </div>
           </div>
         </motion.section>
       )}
