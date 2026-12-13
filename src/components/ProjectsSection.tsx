@@ -17,12 +17,10 @@ interface ProjectsSectionProps {
 
 const CATEGORIES: ProjectCategory[] = [
   "All",
-  "Character",
+  "Character Design",
   "Game Design",
-  "2D Art",
-  "3D",
-  "UI/UX",
-  "Game Jam",
+  "2D & 3D",
+  "Other",
 ];
 
 export default function ProjectsSection({
@@ -105,9 +103,11 @@ export default function ProjectsSection({
           <h2 className="font-display font-bold text-3xl sm:text-5xl text-[var(--text-primary)] tracking-tight">
             {t(UI_LABELS.projects.title)}
           </h2>
-          <p className="text-[var(--text-secondary)] text-sm sm:text-base mt-3 leading-relaxed">
-            {t(UI_LABELS.projects.subtitle)}
-          </p>
+          {t(UI_LABELS.projects.subtitle) && (
+            <p className="text-[var(--text-secondary)] text-sm sm:text-base mt-3 leading-relaxed">
+              {t(UI_LABELS.projects.subtitle)}
+            </p>
+          )}
         </motion.div>
 
         {/* Featured 3D Coverflow Carousel */}

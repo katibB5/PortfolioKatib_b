@@ -2,17 +2,15 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Sparkles, Gamepad2 } from "lucide-react";
 import { useTheme } from "@/context/LanguageContext";
-import { SITE_PROFILE, THEME_META, UI_LABELS } from "@/data/portfolio";
+import { SITE_PROFILE } from "@/data/portfolio";
 
 interface HeroSectionProps {
   onOpenCommand?: () => void;
 }
 
 export default function HeroSection({}: HeroSectionProps) {
-  const { theme, lang, t } = useTheme();
-  const activeLangCode = lang === "en" ? "EN" : lang === "th" ? "TH" : "IS";
+  const { theme, t } = useTheme();
   const bioText = t(SITE_PROFILE.heroBio);
 
   return (
@@ -83,22 +81,6 @@ export default function HeroSection({}: HeroSectionProps) {
                   }`}
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-              </div>
-
-              {/* Floating Micro-Badge 1 */}
-              <div className="absolute -left-4 sm:-left-6 bottom-8 theme-glass px-3.5 py-2 rounded-2xl border border-[var(--border-strong)] flex items-center gap-2">
-                <Gamepad2 className="w-4 h-4 text-[var(--accent-1)]" />
-                <span className="font-mono text-[11px] font-semibold text-[var(--text-primary)] tracking-wider">
-                  {t(UI_LABELS.hero.yearBadge)}
-                </span>
-              </div>
-
-              {/* Floating Micro-Badge 2 */}
-              <div className="absolute -right-3 sm:-right-5 top-8 theme-glass px-3.5 py-2 rounded-2xl border border-[var(--border-subtle)] flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[var(--accent-2)]" />
-                <span className="font-mono text-[11px] font-semibold text-[var(--accent-2)] tracking-wider">
-                  {THEME_META[theme].shortCode}. {activeLangCode}
-                </span>
               </div>
             </div>
           </motion.div>

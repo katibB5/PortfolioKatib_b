@@ -74,12 +74,10 @@ export const THEME_META: Record<ThemeId, ThemeMeta> = {
 
 export type ProjectCategory =
   | "All"
-  | "Character"
+  | "Character Design"
   | "Game Design"
-  | "2D Art"
-  | "3D"
-  | "UI/UX"
-  | "Game Jam";
+  | "2D & 3D"
+  | "Other";
 
 export interface ProjectItem {
   id: string;
@@ -191,7 +189,7 @@ export const SITE_PROFILE = {
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/katib_b_", key: "instagram" },
     { label: "ArtStation", href: "https://www.artstation.com/polarisstrange5", key: "artstation" },
-    { label: "Plooming", href: "#", key: "plooming" }, // ใส่ลิงก์ Plooming ของคุณตรงนี้
+    { label: "Ploomming", href: "/plooming", key: "plooming" },
     { label: "GitHub", href: "https://github.com/katibB5", key: "github" },
     { label: "Email", href: "mailto:katibpbk@gmail.com", key: "email" },
   ],
@@ -218,21 +216,28 @@ export const UI_LABELS = {
   projects: {
     title: { en: "Projects", th: "ผลงาน (Projects)" },
     subtitle: {
-      en: "Selected character concepts, playable prototypes, UI systems, and game jam builds. Click any card to inspect the full breakdown.",
-      th: "รวมงานออกแบบตัวละคร โปรโตไทป์เกม ระบบ UI และผลงาน Game Jam — คลิกที่การ์ดเพื่อดูรายละเอียดและภาพทั้งหมดได้เลย",
+      en: "",
+      th: "",
+      th_heart: "",
     },
     featuredTag: { en: "FEATURED SHOWCASE", th: "ผลงานไฮไลต์" },
     viewProject: { en: "View project", th: "ดูรายละเอียด" },
     viewMore: { en: "View more", th: "ดูเพิ่มเติม" },
     showLess: { en: "Show less", th: "ย่อรายการ" },
     categories: {
-      All: { en: "All", th: "ทั้งหมด" },
-      Character: { en: "Character", th: "ตัวละคร" },
-      "Game Design": { en: "Game Design", th: "ออกแบบเกม" },
-      "2D Art": { en: "2D Art", th: "ภาพ 2D" },
-      "3D": { en: "3D", th: "งาน 3D" },
-      "UI/UX": { en: "UI/UX", th: "UI/UX เกม" },
-      "Game Jam": { en: "Game Jam", th: "Game Jam" },
+      All: { en: "All", th: "All", th_heart: "All" },
+      "Character Design": {
+        en: "Character Design",
+        th: "Character Design",
+        th_heart: "Character Design",
+      },
+      "Game Design": {
+        en: "Game Design",
+        th: "Game Design",
+        th_heart: "Game Design",
+      },
+      "2D & 3D": { en: "2D & 3D", th: "2D & 3D", th_heart: "2D & 3D" },
+      Other: { en: "Other", th: "อื่นๆ", th_heart: "อื่นๆ" },
     } as Record<ProjectCategory, LocalizedText>,
     modal: {
       role: { en: "Role", th: "บทบาท" },
@@ -245,10 +250,15 @@ export const UI_LABELS = {
     },
   },
   achievements: {
-    title: { en: "Achievements", th: "รางวัล & การแข่งขัน" },
+    title: {
+      en: "Competitions & Awards",
+      th: "การแข่งขัน และ รางวัล",
+      th_heart: "การแข่งขัน และ รางวัล",
+    },
     subtitle: {
-      en: "Game jams, design showcases, and creative milestones along my Year-1 journey. (Sample entries — ready to replace with yours!)",
-      th: "ประสบการณ์แข่ง Game Jam โชว์เคสงานออกแบบ และก้าวสำคัญในช่วงปี 1 (ข้อมูลตัวอย่าง — สามารถแก้เป็นข้อมูลจริงได้ทันที)",
+      en: "Competitions, game jams, and awards.",
+      th: "รวมประวัติการแข่งขัน Game Jam และรางวัลที่ได้รับ",
+      th_heart: "รวมงานแข่ง Game Jam กับรางวัลที่เคยได้",
     },
     viewProject: { en: "View project", th: "ดูโปรเจกต์" },
     swipeHint: { en: "← Swipe to explore →", th: "← ปัดซ้าย-ขวาเพื่อดูเพิ่มเติม →" },
@@ -256,20 +266,21 @@ export const UI_LABELS = {
   education: {
     title: { en: "Education", th: "ประวัติการศึกษา" },
     subtitle: {
-      en: "Building a strong foundation in game mechanics, visual storytelling, and interactive media.",
-      th: "วางรากฐานด้านการออกแบบระบบเกม การเล่าเรื่องผ่านภาพ และสื่อเชิงโต้ตอบ",
+      en: "",
+      th: "",
     },
   },
   tools: {
     title: { en: "Tools & Capabilities", th: "เครื่องมือและทักษะ" },
     subtitle: {
-      en: "Software and pipelines I use to turn rough sketches into playable characters and worlds.",
-      th: "โปรแกรมและกระบวนการทำงานที่ใช้เปลี่ยนไอเดียในหัวให้กลายเป็นตัวละครและเกมที่เล่นได้จริง",
+      en: "",
+      th: "",
+      th_heart: "",
     },
     quote: {
-      en: "“A great character tells a story before the player even presses Start.”",
-      th: "“ตัวละครที่ออกแบบอย่างมีตรรกะ จะสื่อสารบทบาทได้ตั้งแต่ก่อนผู้เล่นกด Start”",
-      th_heart: "“ตัวละครที่ดีมันต้องมีชีวิต มีความรู้สึก ตั้งแต่ก่อนคนเล่นจะกดเริ่มเกมด้วยซ้ำ”",
+      en: "",
+      th: "",
+      th_heart: "",
     },
   },
   howIWork: {
@@ -341,8 +352,8 @@ export const PROJECTS: ProjectItem[] = [
       en: "Cyberpunk Protagonist Concept & Combat Silhouette",
       th: "ออกแบบตัวละครเอกแนว Cyberpunk พร้อมชุดและอาวุธพลังงาน",
     },
-    primaryCategory: "Character",
-    categories: ["Character", "2D Art", "Game Design"],
+    primaryCategory: "Character Design",
+    categories: ["Character Design", "2D & 3D", "Game Design"],
     timeline: "2026 · Year 1",
     summary: {
       en: "Original cyberpunk street-runner hero designed for a fast-paced melee action game set in rain-soaked futuristic Bangkok.",
@@ -379,7 +390,7 @@ export const PROJECTS: ProjectItem[] = [
       th: "ออกแบบด่าน Tactical Arena และระบบ Core Loop ของเกม",
     },
     primaryCategory: "Game Design",
-    categories: ["Game Design", "3D", "UI/UX"],
+    categories: ["Game Design", "2D & 3D"],
     timeline: "2026 · Year 1",
     summary: {
       en: "A 3v3 isometric cyber-arena concept focused on territory control via glowing data lanes, high-risk power cores, and vertical dash choke points.",
@@ -415,8 +426,8 @@ export const PROJECTS: ProjectItem[] = [
       en: "Bio-Mechanical Companion Creature & 3D Asset Concept",
       th: "ออกแบบคู่หูจักรกลชีวภาพ (Cyber-Panther) สำหรับเกมแอ็กชัน",
     },
-    primaryCategory: "3D",
-    categories: ["Character", "3D", "Game Design"],
+    primaryCategory: "2D & 3D",
+    categories: ["Character Design", "2D & 3D", "Game Design"],
     timeline: "2026 · Year 1",
     summary: {
       en: "An agile stealth-recon cyber-panther companion designed with modular matte carbon armor, glowing optic visors, and clear animation joint landmarks.",
@@ -448,8 +459,8 @@ export const PROJECTS: ProjectItem[] = [
       en: "48-Hour Game Jam 2D Action Platformer",
       th: "เกม 2D Action Platformer สร้างเสร็จภายใน 48 ชั่วโมง (Game Jam)",
     },
-    primaryCategory: "Game Jam",
-    categories: ["Game Jam", "Game Design", "2D Art", "Character"],
+    primaryCategory: "Game Design",
+    categories: ["Game Design", "2D & 3D", "Character Design"],
     timeline: "Jan 2026 · 48h Jam",
     summary: {
       en: "Fast-paced rooftop dash platformer where players phase-shift between Neon Green (Speed) and Violet (Gravity) layers to escape a collapsing megacity.",
@@ -485,8 +496,8 @@ export const PROJECTS: ProjectItem[] = [
       en: "Diegetic Cyberpunk RPG Interface & Skill Tree UX",
       th: "ออกแบบระบบ UI/HUD เกม RPG และผังสกิลสไตล์ Cyberpunk",
     },
-    primaryCategory: "UI/UX",
-    categories: ["UI/UX", "Game Design"],
+    primaryCategory: "Other",
+    categories: ["Other", "Game Design"],
     timeline: "2026 · Year 1",
     summary: {
       en: "A translucent glassmorphic combat HUD and modular cyberware skill tree built for zero-clutter peripheral readability during intense firefights.",
@@ -507,100 +518,6 @@ export const PROJECTS: ProjectItem[] = [
     gallery: [
       "/images/project-hud-system.jpg",
       "/images/project-cyber-arena.jpg",
-    ],
-  },
-  {
-    id: "archon-v",
-    featured: true,
-    title: "ARCHON-V",
-    subtitle: {
-      en: "Endgame Raid Boss Concept & Multi-Phase Attack Design",
-      th: "ออกแบบบอสใหญ่ประจำเกมพร้อมท่าโจมตีหลายเฟส",
-    },
-    primaryCategory: "Character",
-    categories: ["Character", "2D Art", "Game Design"],
-    timeline: "2025 · Year 1",
-    summary: {
-      en: "Armored cyber-seraph boss featuring holographic violet energy wings and a plasma halberd, complete with visual telegraph cues for Phase 1 & Phase 2 combat.",
-      th: "ออกแบบบอสไซเบอร์เซราฟพร้อมปีกพลังงานโฮโลแกรมสีม่วงและง้าวพลาสมาสีเขียว โดยออกแบบการเปลี่ยนสีของปีกเป็นสัญญาณเตือนท่าโจมตี (Visual Telegraph) ให้ผู้เล่นหลบได้",
-    },
-    role: [
-      { en: "Boss & Combat Designer", th: "ออกแบบบอสและระบบต่อสู้" },
-      { en: "Concept Artist", th: "คอนเซปต์อาร์ต" },
-    ],
-    teamSize: { en: "2 Members", th: "ทีม 2 คน" },
-    tools: ["Clip Studio Paint", "Photoshop", "Google Docs (GDD)"],
-    whatILearned: {
-      en: "Boss design is half character art and half fairness. Tying the halberd’s neon glow intensity directly to attack wind-up frames makes hard fights feel fair and thrilling.",
-      th: "การออกแบบบอสคือศิลปะที่ต้องคู่กับความยุติธรรม การผูกความสว่างของอาวุธเข้ากับจังหวะง้างโจมตี ทำให้บอสที่ยากยังคงสนุกและผู้เล่นเรียนรู้การหลบได้",
-    },
-    hashtags: ["#BossDesign", "#CharacterConcept", "#CombatDesign", "#2DArt"],
-    coverImage: "/images/project-boss-concept.jpg",
-    gallery: [
-      "/images/project-boss-concept.jpg",
-      "/images/project-neon-drifter.jpg",
-      "/images/project-cyber-arena.jpg",
-    ],
-  },
-  {
-    id: "cyber-cards-gdd",
-    featured: false,
-    title: "OVERCLOCK DECK",
-    subtitle: {
-      en: "Tabletop-to-Digital Cyberpunk Deckbuilder Ruleset",
-      th: "ออกแบบระบบเกมการ์ด Deckbuilder แนว Cyberpunk จากบอร์ดเกมสู่ดิจิทัล",
-    },
-    primaryCategory: "Game Design",
-    categories: ["Game Design", "UI/UX"],
-    timeline: "2025 · Year 1",
-    summary: {
-      en: "Paper-prototyped roguelite card battler exploring risk-reward 'Overclock' heat mechanics, balanced across 36 custom cards and 3 starter archetypes.",
-      th: "โปรโตไทป์เกมการ์ด Roguelite ที่เริ่มทดสอบบนกระดาษจริง ใช้ระบบ 'Overclock' ที่ยิ่งเร่งพลังการ์ดยิ่งเสี่ยงเครื่องร้อน ปรับสมดุลการ์ดทั้งหมด 36 ใบและสายการเล่น 3 สาย",
-    },
-    role: [
-      { en: "Systems Designer", th: "ออกแบบระบบและสมดุล" },
-      { en: "Card UI Designer", th: "ออกแบบหน้าการ์ด" },
-    ],
-    teamSize: { en: "2 Members", th: "ทีม 2 คน" },
-    tools: ["Figma", "Google Sheets", "Miro"],
-    whatILearned: {
-      en: "Paper prototyping saved weeks of coding—watching classmates play physical cards immediately revealed broken combos and boring turns.",
-      th: "การทำโปรโตไทป์กระดาษช่วยประหยัดเวลาเขียนโค้ดไปได้หลายสัปดาห์ แค่ลองให้เพื่อนเล่นจริงก็เห็นจุดที่การ์ดโกงเกินไปหรือเทิร์นที่น่าเบื่อได้ทันที",
-    },
-    hashtags: ["#SystemsDesign", "#CardGame", "#PaperPrototype", "#Balancing"],
-    coverImage: "/images/project-hud-system.jpg",
-    gallery: [
-      "/images/project-hud-system.jpg",
-      "/images/project-pixel-jam.jpg",
-    ],
-  },
-  {
-    id: "night-market-npcs",
-    featured: false,
-    title: "NEON SOI NPC CAST",
-    subtitle: {
-      en: "Cyberpunk Bangkok NPC Cast & Expression Sheet",
-      th: "ชุดออกแบบตัวละคร NPC และสีหน้าอารมณ์ในตลาดกลางคืนอนาคต",
-    },
-    primaryCategory: "2D Art",
-    categories: ["Character", "2D Art"],
-    timeline: "2025 · Year 1",
-    summary: {
-      en: "A lively cast of 5 futuristic street-market NPCs—from a holographic noodle vendor to a drone mechanic—exploring shape language and silhouette contrast.",
-      th: "ออกแบบกลุ่มตัวละคร NPC 5 ตัวในตลาดกลางคืนยุคอนาคต ตั้งแต่แม่ค้าก๋วยเตี๋ยวโฮโลแกรมไปจนถึงช่างซ่อมโดรน ฝึกการใช้ Shape Language (วงกลม-สี่เหลี่ยม-สามเหลี่ยม) สื่อนิสัยตัวละคร",
-    },
-    role: [{ en: "Character Artist", th: "วาดและออกแบบตัวละคร" }],
-    teamSize: { en: "Solo Project", th: "ทำเดี่ยว (Solo)" },
-    tools: ["Procreate", "Clip Studio Paint"],
-    whatILearned: {
-      en: "Varying head-to-body proportions and geometric base shapes lets players instantly guess an NPC’s personality and shop role from across the street.",
-      th: "การเล่นกับสัดส่วนร่างกายและรูปทรงเรขาคณิตพื้นฐานทำให้ผู้เล่นเดานิสัยและบทบาทของ NPC แต่ละตัวได้ทันทีตั้งแต่แรกเห็น",
-    },
-    hashtags: ["#ShapeLanguage", "#NPCDesign", "#2DArt", "#CharacterSheet"],
-    coverImage: "/images/project-neon-drifter.jpg",
-    gallery: [
-      "/images/project-neon-drifter.jpg",
-      "/images/project-boss-concept.jpg",
     ],
   },
 ];
@@ -664,7 +581,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       en: "Ran 15+ live playtest sessions for Overclock Deck and iterated card balance in real time.",
       th: "เปิดโต๊ะทดสอบเกม Overclock Deck กว่า 15 รอบ และปรับสมดุลการ์ดตามฟีดแบ็กผู้เล่นแบบเรียลไทม์",
     },
-    linkedProjectId: "cyber-cards-gdd",
+    linkedProjectId: "k09-spectre",
   },
 ];
 

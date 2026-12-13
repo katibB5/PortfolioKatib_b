@@ -38,9 +38,6 @@ export default function EducationAndToolsSection() {
           <h2 className="font-display font-bold text-3xl sm:text-5xl text-[var(--text-primary)] tracking-tight">
             {t(UI_LABELS.tools.title)}
           </h2>
-          <p className="text-[var(--text-secondary)] text-sm sm:text-base mt-2.5">
-            {t(UI_LABELS.tools.subtitle)}
-          </p>
         </motion.div>
 
         {/* 3x2 Grid of Tool Groups with Overlapping Circular Badges */}
@@ -102,19 +99,6 @@ export default function EducationAndToolsSection() {
             );
           })}
         </div>
-
-        {/* Centered Pull Quote */}
-        <motion.blockquote
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.5 }}
-          className="mt-14 text-center max-w-2xl mx-auto"
-        >
-          <p className="font-display italic text-lg sm:text-xl text-[var(--text-primary)]">
-            {t(UI_LABELS.tools.quote)}
-          </p>
-        </motion.blockquote>
       </div>
     </section>
   );
