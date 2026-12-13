@@ -554,3 +554,16 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Theme 1: Layer-by-Layer Depth Walk Chamber Styling */
+.exterior-chamber section,
+.exterior-chamber footer {
+  background: transparent !important;
+  min-height: auto !important;
+  padding-top: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
+}
+
+.exterior-chamber .theme-divider {
+  display: none;
+}

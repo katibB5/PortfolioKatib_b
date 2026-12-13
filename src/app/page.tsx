@@ -8,7 +8,11 @@ import ProjectsSection from "@/components/ProjectsSection";
 import AchievementsSection from "@/components/AchievementsSection";
 import EducationAndToolsSection from "@/components/EducationAndToolsSection";
 import HowIWorkAndBeyondSection from "@/components/HowIWorkAndBeyondSection";
-import ResumeAndFooterSection from "@/components/ResumeAndFooterSection";
+import {
+  ResumeSection,
+  FooterSection,
+} from "@/components/ResumeAndFooterSection";
+import ExteriorDepthWalk from "@/components/ExteriorDepthWalk";
 import ProjectModal from "@/components/ProjectModal";
 import CommandPalette from "@/components/CommandPalette";
 import ThemeAtmosphere from "@/components/ThemeAtmosphere";
@@ -45,18 +49,68 @@ export default function HomePage() {
       {/* 100vh Dedicated Full-Screen Entry Cover: "The Creation of Katib" */}
       <CreationCover />
 
-      {/* Existing Hero Section ("HI! I'm Katib", tags, CTA) + Rest of Portfolio */}
-      <HeroSection onOpenCommand={() => setCommandOpen(true)} />
-
-      <ProjectsSection onSelectProject={(p) => setSelectedProject(p)} />
-
-      <AchievementsSection onSelectProject={(p) => setSelectedProject(p)} />
-
-      <EducationAndToolsSection />
-
-      <HowIWorkAndBeyondSection />
-
-      <ResumeAndFooterSection />
+      {/* Theme 1: Layer-by-Layer Depth Walk | Theme 2 & 3: Standard Vertical Flow */}
+      <ExteriorDepthWalk
+        chambers={[
+          {
+            id: "hero",
+            numeral: "I",
+            labelEn: "Threshold",
+            labelTh: "แนะนำตัว",
+            node: <HeroSection onOpenCommand={() => setCommandOpen(true)} />,
+          },
+          {
+            id: "projects",
+            numeral: "II",
+            labelEn: "Projects",
+            labelTh: "ผลงาน",
+            node: (
+              <ProjectsSection
+                onSelectProject={(p) => setSelectedProject(p)}
+              />
+            ),
+          },
+          {
+            id: "achievements",
+            numeral: "III",
+            labelEn: "Awards",
+            labelTh: "รางวัล",
+            node: (
+              <AchievementsSection
+                onSelectProject={(p) => setSelectedProject(p)}
+              />
+            ),
+          },
+          {
+            id: "tools",
+            numeral: "IV",
+            labelEn: "Atelier",
+            labelTh: "เครื่องมือ",
+            node: <EducationAndToolsSection />,
+          },
+          {
+            id: "beyond",
+            numeral: "V",
+            labelEn: "Beyond",
+            labelTh: "นอกเหนือจากงาน",
+            node: <HowIWorkAndBeyondSection />,
+          },
+          {
+            id: "resume",
+            numeral: "VI",
+            labelEn: "Resume",
+            labelTh: "เรซูเม่",
+            node: <ResumeSection />,
+          },
+          {
+            id: "contact",
+            numeral: "VII",
+            labelEn: "Contact",
+            labelTh: "ติดต่อ",
+            node: <FooterSection />,
+          },
+        ]}
+      />
 
       {/* Floating Chibi Theme Switcher + Corner Audio Toggle */}
       <FloatingControls />

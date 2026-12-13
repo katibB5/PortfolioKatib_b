@@ -51,8 +51,29 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
       if (el) observer.observe(el);
     });
 
-    return () => observer.disconnect();
-  }, []);
+    const handleChamberChange = (e: Event) => {
+      const custom = e as CustomEvent<string>;
+      if (custom.detail) {
+        setActiveSection(custom.detail);
+      }
+    };
+    window.addEventListener("exterior-chamber-change", handleChamberChange);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("exterior-chamber-change", handleChamberChange);
+    };
+  }, [theme]);
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
+    if (theme === "exterior" && typeof window !== "undefined" && window.innerWidth >= 768) {
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent("exterior-jump-to", { detail: id }));
+    }
+  };
 
   return (
     <>
@@ -106,6 +127,7 @@ export default function Navbar({ onOpenCommand }: NavbarProps) {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
+                  onClick={(e) => handleNavClick(e, item.id)}
                   className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
                     isActive
                       ? "text-[var(--accent-1)] bg-[var(--accent-1-soft)] border border-[var(--border-strong)]"

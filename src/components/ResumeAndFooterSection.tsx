@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Download,
@@ -175,11 +176,15 @@ function ResumePagePreview({ page }: { page: 1 | 2 }) {
   );
 }
 
-export default function ResumeAndFooterSection() {
+export function ResumeSection() {
   const { t } = useTheme();
   const [lightboxPage, setLightboxPage] = useState<1 | 2 | null>(null);
   const [zoom, setZoom] = useState(100);
-  const [copied, setCopied] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!lightboxPage) return;
@@ -196,30 +201,104 @@ export default function ResumeAndFooterSection() {
     };
   }, [lightboxPage]);
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(SITE_PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Ignore clipboard failures
-    }
-  };
+  const lightboxNode = (
+    <AnimatePresence>
+      {lightboxPage && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => setLightboxPage(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Resume Zoom Lightbox"
+          className="fixed inset-0 z-50 bg-black/88 backdrop-blur-lg flex flex-col items-center justify-center p-4 sm:p-8"
+        >
+          {/* Close Button */}
+          <button
+            type="button"
+            onClick={() => setLightboxPage(null)}
+            aria-label="Close resume zoom"
+            className="fixed top-5 right-5 z-50 w-10 h-10 rounded-full theme-glass border border-[var(--border-strong)] text-[var(--text-primary)] hover:text-[var(--accent-1)] flex items-center justify-center"
+          >
+            <X className="w-5 h-5" />
+          </button>
 
-  const renderSocialIcon = (key: string) => {
-    switch (key) {
-      case "instagram":
-        return <Instagram className="w-5 h-5" />;
-      case "artstation":
-        return <Palette className="w-5 h-5" />;
-      case "plooming":
-        return <Sparkles className="w-5 h-5" />;
-      case "github":
-        return <Github className="w-5 h-5" />;
-      default:
-        return <Mail className="w-5 h-5" />;
-    }
-  };
+          {/* Zoomable Sheet Container */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-4xl max-h-[82vh] overflow-auto flex justify-center p-2 no-scrollbar"
+          >
+            <div
+              style={{
+                width: `${Math.round((560 * zoom) / 100)}px`,
+                maxWidth: "none",
+              }}
+              className="rounded-2xl overflow-hidden shadow-2xl transition-all duration-200 shrink-0"
+            >
+              <ResumePagePreview page={lightboxPage} />
+            </div>
+          </div>
+
+          {/* Floating Bottom Frosted Toolbar (< 1 / 2 > and - 100% +) */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 theme-glass rounded-full px-4 py-2 border border-[var(--border-strong)] flex items-center gap-3 text-xs font-mono text-[var(--text-primary)]"
+          >
+            <div className="flex items-center gap-1.5 pr-3 border-r border-[var(--border-subtle)]">
+              <button
+                type="button"
+                onClick={() => setLightboxPage(1)}
+                disabled={lightboxPage === 1}
+                className="p-1.5 rounded-full hover:bg-[var(--surface-subtle)] disabled:opacity-35"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <span className="px-1.5">{lightboxPage} / 2</span>
+              <button
+                type="button"
+                onClick={() => setLightboxPage(2)}
+                disabled={lightboxPage === 2}
+                className="p-1.5 rounded-full hover:bg-[var(--surface-subtle)] disabled:opacity-35"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.max(70, z - 15))}
+                aria-label="Zoom out"
+                className="p-1.5 rounded-full hover:bg-[var(--surface-subtle)]"
+              >
+                <ZoomOut className="w-4 h-4" />
+              </button>
+              <span className="w-11 text-center text-[var(--accent-1)] font-bold">
+                {zoom}%
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoom((z) => Math.min(160, z + 15))}
+                aria-label="Zoom in"
+                className="p-1.5 rounded-full hover:bg-[var(--surface-subtle)]"
+              >
+                <ZoomIn className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setZoom(100)}
+                aria-label="Reset zoom"
+                className="p-1.5 rounded-full hover:bg-[var(--surface-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 
   return (
     <>
@@ -295,167 +374,115 @@ export default function ResumeAndFooterSection() {
         </div>
       </section>
 
-      {/* FULL-SCREEN RESUME ZOOM LIGHTBOX */}
-      <AnimatePresence>
-        {lightboxPage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightboxPage(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Resume Zoom Lightbox"
-            className="fixed inset-0 z-50 bg-black/88 backdrop-blur-lg flex flex-col items-center justify-center p-4 sm:p-8"
-          >
-            {/* Close Button */}
+      {/* FULL-SCREEN RESUME ZOOM LIGHTBOX (portaled to document.body so fixed positioning never breaks) */}
+      {mounted ? createPortal(lightboxNode, document.body) : null}
+    </>
+  );
+}
+
+export function FooterSection() {
+  const { t } = useTheme();
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_PROFILE.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard failures
+    }
+  };
+
+  const renderSocialIcon = (key: string) => {
+    switch (key) {
+      case "instagram":
+        return <Instagram className="w-5 h-5" />;
+      case "artstation":
+        return <Palette className="w-5 h-5" />;
+      case "plooming":
+        return <Sparkles className="w-5 h-5" />;
+      case "github":
+        return <Github className="w-5 h-5" />;
+      default:
+        return <Mail className="w-5 h-5" />;
+    }
+  };
+
+  return (
+    <footer
+      id="contact"
+      className="band-secondary relative z-10 pt-20 pb-20 px-5 sm:px-8"
+    >
+      <div className="theme-divider absolute top-0 inset-x-0" />
+
+      <div className="max-w-3xl mx-auto text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="theme-glass rounded-[2.2rem] p-8 sm:p-12 border border-[var(--border-strong)]"
+        >
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-theme-gradient">
+            {t(UI_LABELS.footer.heading)}
+          </h2>
+          <p className="text-[var(--text-secondary)] text-sm sm:text-base mt-3 max-w-lg mx-auto">
+            {t(UI_LABELS.footer.subheading)}
+          </p>
+
+          {/* Clickable Email with Copy Toast */}
+          <div className="mt-6 flex flex-col items-center gap-1.5">
             <button
               type="button"
-              onClick={() => setLightboxPage(null)}
-              aria-label="Close resume zoom"
-              className="fixed top-5 right-5 z-50 w-10 h-10 rounded-full theme-glass border border-[var(--border-strong)] text-[var(--text-primary)] hover:text-[var(--accent-1)] flex items-center justify-center"
+              onClick={handleCopyEmail}
+              className="spirit-hover inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--accent-1-soft)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-primary)] hover:text-[var(--accent-1)] font-mono text-xs sm:text-sm transition-all"
             >
-              <X className="w-5 h-5" />
-            </button>
-
-            {/* Zoomable Sheet Container */}
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-4xl max-h-[82vh] overflow-auto flex justify-center p-2 no-scrollbar"
-            >
-              <div
-                style={{
-                  width: `${Math.round((560 * zoom) / 100)}px`,
-                  maxWidth: "none",
-                }}
-                className="rounded-2xl overflow-hidden shadow-2xl transition-all duration-200 shrink-0"
-              >
-                <ResumePagePreview page={lightboxPage} />
-              </div>
-            </div>
-
-            {/* Floating Bottom Frosted Toolbar (< 1 / 2 > and - 100% +) */}
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="fixed bottom-6 left-1/2 -translate-x-1/2 theme-glass rounded-full px-4 py-2 border border-[var(--border-strong)] flex items-center gap-3 text-xs font-mono text-[var(--text-primary)]"
-            >
-              <div className="flex items-center gap-1.5 pr-3 border-r border-[var(--border-subtle)]">
-                <button
-                  type="button"
-                  onClick={() => setLightboxPage(1)}
-                  disabled={lightboxPage === 1}
-                  className="p-1.5 rounded-full hover:bg-[var(--surface-subtle)] disabled:opacity-35"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <span className="px-1.5">{lightboxPage} / 2</span>
-                <button
-                  type="button"
-                  onClick={() => setLightboxPage(2)}
-                  disabled={lightboxPage === 2}
-                  className="p-1.5 rounded-full hover:bg-[var(--surface-subtle)] disabled:opacity-35"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setZoom((z) => Math.max(70, z - 15))}
-                  aria-label="Zoom out"
-                  className="p-1.5 rounded-full hover:bg-[var(--surface-subtle)]"
-                >
-                  <ZoomOut className="w-4 h-4" />
-                </button>
-                <span className="w-11 text-center text-[var(--accent-1)] font-bold">
-                  {zoom}%
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setZoom((z) => Math.min(160, z + 15))}
-                  aria-label="Zoom in"
-                  className="p-1.5 rounded-full hover:bg-[var(--surface-subtle)]"
-                >
-                  <ZoomIn className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setZoom(100)}
-                  aria-label="Reset zoom"
-                  className="p-1.5 rounded-full hover:bg-[var(--surface-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* FOOTER SECTION */}
-      <footer className="band-secondary relative z-10 pt-20 pb-20 px-5 sm:px-8">
-        <div className="theme-divider absolute top-0 inset-x-0" />
-
-        <div className="max-w-3xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5 }}
-            className="theme-glass rounded-[2.2rem] p-8 sm:p-12 border border-[var(--border-strong)]"
-          >
-            <h2 className="font-display font-bold text-3xl sm:text-4xl text-theme-gradient">
-              {t(UI_LABELS.footer.heading)}
-            </h2>
-            <p className="text-[var(--text-secondary)] text-sm sm:text-base mt-3 max-w-lg mx-auto">
-              {t(UI_LABELS.footer.subheading)}
-            </p>
-
-            {/* Clickable Email with Copy Toast */}
-            <div className="mt-6 flex flex-col items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="spirit-hover inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--accent-1-soft)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-primary)] hover:text-[var(--accent-1)] font-mono text-xs sm:text-sm transition-all"
-              >
-                {copied ? (
-                  <Check className="w-4 h-4 text-[var(--accent-1)]" />
-                ) : (
-                  <Mail className="w-4 h-4 text-[var(--accent-2)]" />
-                )}
-                <span>
-                  {copied ? t(UI_LABELS.footer.copied) : SITE_PROFILE.email}
-                </span>
-              </button>
-              <span className="font-mono text-[10px] text-[var(--text-muted)]">
-                {t(UI_LABELS.footer.copyHint)}
+              {copied ? (
+                <Check className="w-4 h-4 text-[var(--accent-1)]" />
+              ) : (
+                <Mail className="w-4 h-4 text-[var(--accent-2)]" />
+              )}
+              <span>
+                {copied ? t(UI_LABELS.footer.copied) : SITE_PROFILE.email}
               </span>
-            </div>
+            </button>
+            <span className="font-mono text-[10px] text-[var(--text-muted)]">
+              {t(UI_LABELS.footer.copyHint)}
+            </span>
+          </div>
 
-            {/* 5 Circular Social Buttons */}
-            <div className="mt-8 flex flex-wrap justify-center items-center gap-3.5">
-              {SITE_PROFILE.socials.map((soc) => (
-                <a
-                  key={soc.label}
-                  href={soc.href}
-                  target={soc.key === "email" ? undefined : "_blank"}
-                  rel="noreferrer"
-                  aria-label={soc.label}
-                  title={soc.label}
-                  className="spirit-hover w-12 h-12 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-1)] text-[var(--text-primary)] hover:text-[var(--accent-1)] flex items-center justify-center transition-all duration-200 hover:-translate-y-1 hover:scale-105 shadow-md"
-                >
-                  {renderSocialIcon(soc.key)}
-                </a>
-              ))}
-            </div>
-          </motion.div>
+          {/* 5 Circular Social Buttons */}
+          <div className="mt-8 flex flex-wrap justify-center items-center gap-3.5">
+            {SITE_PROFILE.socials.map((soc) => (
+              <a
+                key={soc.label}
+                href={soc.href}
+                target={soc.key === "email" ? undefined : "_blank"}
+                rel="noreferrer"
+                aria-label={soc.label}
+                title={soc.label}
+                className="spirit-hover w-12 h-12 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-1)] text-[var(--text-primary)] hover:text-[var(--accent-1)] flex items-center justify-center transition-all duration-200 hover:-translate-y-1 hover:scale-105 shadow-md"
+              >
+                {renderSocialIcon(soc.key)}
+              </a>
+            ))}
+          </div>
+        </motion.div>
 
-          <p className="mt-8 font-mono text-xs text-[var(--text-muted)]">
-            © 2026 {SITE_PROFILE.nickname} — {SITE_PROFILE.fullName}
-          </p>
-        </div>
-      </footer>
+        <p className="mt-8 font-mono text-xs text-[var(--text-muted)]">
+          © 2026 {SITE_PROFILE.nickname} — {SITE_PROFILE.fullName}
+        </p>
+      </div>
+    </footer>
+  );
+}
+
+export default function ResumeAndFooterSection() {
+  return (
+    <>
+      <ResumeSection />
+      <FooterSection />
     </>
   );
 }
