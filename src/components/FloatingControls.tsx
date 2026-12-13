@@ -166,15 +166,58 @@ export default function FloatingControls() {
                       <span className="font-display font-bold text-xs text-[var(--text-primary)] truncate">
                         {meta.shortCode}. {t(meta.name)}
                       </span>
-                      <span className="shrink-0 px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-[var(--accent-1-soft)] text-[var(--accent-1)]">
-                        {id === "exterior"
-                          ? exteriorLang.toUpperCase()
-                          : meta.langBadge}
-                      </span>
+                      {id !== "exterior" && (
+                        <span className="shrink-0 px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-[var(--accent-1-soft)] text-[var(--accent-1)]">
+                          {meta.langBadge}
+                        </span>
+                      )}
                     </div>
                     <p className="text-[11px] text-[var(--text-muted)] mt-1 leading-snug">
                       {t(meta.subtitle)}
                     </p>
+
+                    {/* Theme 1 EN / TH Language Switcher INSIDE Chibi 1 hover card */}
+                    {id === "exterior" && (
+                      <div className="mt-2.5 pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                          LANGUAGE
+                        </span>
+                        <div
+                          role="group"
+                          aria-label="Theme 1 Language Toggle"
+                          className="flex items-center rounded-full bg-[var(--bg-primary)]/80 border border-[var(--border-strong)] p-0.5 text-[10px] font-mono"
+                        >
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setExteriorLang("en");
+                            }}
+                            className={`px-2.5 py-0.5 rounded-full font-bold transition-all ${
+                              theme === "exterior" && exteriorLang === "en"
+                                ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)] shadow-sm"
+                                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                            }`}
+                          >
+                            EN
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setExteriorLang("th");
+                            }}
+                            className={`px-2.5 py-0.5 rounded-full font-bold transition-all ${
+                              theme === "exterior" && exteriorLang === "th"
+                                ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)] shadow-sm"
+                                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                            }`}
+                          >
+                            TH
+                          </button>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               )}
@@ -207,40 +250,8 @@ export default function FloatingControls() {
               />
             </motion.button>
 
-            {/* Always-Visible EN / TH Language Toggle directly under Theme 1 Chibi when Theme 1 is active */}
-            {id === "exterior" && isActive && (
-              <div
-                role="group"
-                aria-label="Theme 1 Language Toggle"
-                className="mt-1 theme-glass rounded-full p-0.5 border border-[var(--border-strong)] flex items-center gap-0.5 text-[10px] font-mono shadow-lg"
-              >
-                <button
-                  type="button"
-                  onClick={() => setExteriorLang("en")}
-                  className={`px-2.5 py-0.5 rounded-full font-bold transition-all ${
-                    exteriorLang === "en"
-                      ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)] shadow-sm"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  EN
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setExteriorLang("th")}
-                  className={`px-2.5 py-0.5 rounded-full font-bold transition-all ${
-                    exteriorLang === "th"
-                      ? "bg-[var(--accent-1)] text-[var(--accent-1-fg)] shadow-sm"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  TH
-                </button>
-              </div>
-            )}
-
-            {/* Tiny active dot under Theme 2 / Theme 3 center Chibi */}
-            {id !== "exterior" && isActive && (
+            {/* Tiny active dot under the center Chibi */}
+            {isActive && (
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-1)] -mt-1 shadow-[0_0_8px_var(--accent-1)]" />
             )}
           </div>
