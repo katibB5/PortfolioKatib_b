@@ -202,8 +202,8 @@ export default function ThemeAtmosphere() {
           </svg>
         </motion.div>
 
-        {/* Brainwave telemetry badge (bottom-center subtle HUD) */}
-        <div className="hidden md:flex fixed bottom-5 left-1/2 -translate-x-1/2 items-center gap-2 px-3 py-1 rounded-full bg-[#061009]/80 border border-[#32e875]/30 font-mono text-[10px] tracking-widest text-[#32e875]/80">
+        {/* Brainwave telemetry badge (top-right, clear of bottom-center Chibi) */}
+        <div className="hidden md:flex fixed top-5 right-5 items-center gap-2 px-3 py-1 rounded-full bg-[#061009]/80 border border-[#32e875]/30 font-mono text-[10px] tracking-widest text-[#32e875]/80">
           <span
             className={`w-1.5 h-1.5 rounded-full bg-[#32e875] ${
               isGammaZone ? "animate-ping" : "animate-pulse"
@@ -284,11 +284,11 @@ export default function ThemeAtmosphere() {
         )}
       </div>
 
-      {/* Subtle [F] Flashlight Toggle Hint Pill (elevated above bottom corner buttons on mobile) */}
+      {/* Subtle [F] Flashlight Toggle Hint Pill (top-right, clear of bottom-center Chibi) */}
       <button
         type="button"
         onClick={() => setFlashlightOn((prev) => !prev)}
-        className="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 theme-glass px-3.5 py-1.5 rounded-full border border-[var(--border-subtle)] hover:border-[var(--border-strong)] font-mono text-[10px] tracking-widest uppercase text-[var(--text-secondary)] hover:text-[#fff3c4] flex items-center gap-2 transition-all whitespace-nowrap"
+        className="fixed top-[4.6rem] right-4 lg:top-5 lg:right-5 z-40 theme-glass px-3.5 py-1.5 rounded-full border border-[var(--border-subtle)] hover:border-[var(--border-strong)] font-mono text-[10px] tracking-widest uppercase text-[var(--text-secondary)] hover:text-[#fff3c4] flex items-center gap-2 transition-all whitespace-nowrap"
       >
         <span
           className={`w-2 h-2 rounded-full transition-all ${
