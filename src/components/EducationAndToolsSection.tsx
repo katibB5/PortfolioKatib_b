@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { Cpu } from "lucide-react";
 import { TOOL_GROUPS, UI_LABELS } from "@/data/portfolio";
 import { useTheme } from "@/context/LanguageContext";
-import BrainwaveSection from "@/components/BrainwaveSection";
 
 export default function EducationAndToolsSection() {
   const { theme, t } = useTheme();
@@ -24,7 +23,7 @@ export default function EducationAndToolsSection() {
     >
       <div className="theme-divider absolute top-0 inset-x-0" />
 
-      <BrainwaveSection index={3} className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <motion.div
           initial={cardInitial}
           whileInView={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
@@ -100,7 +99,7 @@ export default function EducationAndToolsSection() {
             );
           })}
         </div>
-      </BrainwaveSection>
+      </div>
     </section>
   );
 }
