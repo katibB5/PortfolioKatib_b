@@ -180,9 +180,9 @@ export const SITE_PROFILE = {
     th: "นักศึกษาปี 1 สาขา Games & Interactive Media เชี่ยวชาญด้าน Game Design, Game Artist และ Character Design",
     th_heart: "นักศึกษาปี 1 สาขา Games & Interactive Media — Game Designer, Game Artist, Character Designer",
   },
-  heroAvatar: "/images/profile-exterior.png",
+  heroAvatar: "/images/profile-exterior.jpg",
   heroAvatars: {
-    exterior: "/images/profile-exterior.png",
+    exterior: "/images/profile-exterior.jpg",
     creator: "/images/profile-creator.jpg",
     realme: "/images/profile-realme.jpg",
   } as Record<ThemeId, string>,
